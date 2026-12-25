@@ -255,14 +255,14 @@ def _web_get_default(url, timeout=12):
         return None, ""
 
 
-def _fetch_shop_all_pages(origin, shop_no, post_json, sleeper, referer_url):
+def _fetch_shop_all_pages(origin, shop_no, post_json, sleeper, referer_url, req_timeout=8, retries=1):
     items, seen_pages = [], []
     api = f"{origin}/shopApi/goods/list"
     for page in (1, 2, 3):
         j = stockcheck._call_with_retry(
-            post_json, api, sleeper,
+            post_json, api, sleeper, retries=retries,
             payload={"shop_no": shop_no, "page": page, "limit": 100},
-            referer=referer_url, timeout=20)
+            referer=referer_url, timeout=req_timeout)
         if not isinstance(j, dict) or j.get("code") != 1 or not isinstance(j.get("data"), dict):
             raise ValueError(f"shop list bad response code={getattr(j, 'get', lambda k: None)('code')}")
         page_items = j["data"].get("list") or []
@@ -287,7 +287,8 @@ def _default_list_runner(src, sleeper):
 
 def run_stock_watch(data_dir="data", post_json=stockcheck.default_post_json,
                     get_json=stockcheck.default_get_json, list_runner=None, web_get=None,
-                    sleeper=time.sleep, now_iso=None, if_stale_minutes=None, dry_run=False):
+                    sleeper=time.sleep, now_iso=None, if_stale_minutes=None, dry_run=False,
+                    clock=time.monotonic, budget_seconds=600.0, req_timeout=8, retries=1):
     data_dir = pathlib.Path(data_dir)
     now_iso = now_iso or now_iso_cn()
     today = now_iso[:10]
@@ -313,9 +314,17 @@ def run_stock_watch(data_dir="data", post_json=stockcheck.default_post_json,
     if not targets:
         return {"skipped": True, "reason": "no active or unlisted targets"}
 
-    t0 = time.monotonic()
+    t0 = clock()
     observations = {}
     per_route = collections.defaultdict(lambda: collections.Counter())
+    budget_state = {"cutoff": False}
+
+    def budget_ok():
+        return (clock() - t0) < budget_seconds
+
+    def over_budget_obs():
+        budget_state["cutoff"] = True
+        return _obs("unknown", reason="本轮时间预算用尽，未发起新查询，保留上次结果", source="预算保护")
 
     def assign(o, obs):
         oid = o["id"]
@@ -368,10 +377,13 @@ def run_stock_watch(data_dir="data", post_json=stockcheck.default_post_json,
 
     # 2) 16688 商品详情核验
     for o, origin, gno, ref in b_detail:
+        if not budget_ok():
+            assign(o, over_budget_obs())
+            continue
         api = f"{origin}/shopApi/goods/detail"
         try:
-            j = stockcheck._call_with_retry(post_json, api, sleeper, payload={"goods_no": gno},
-                                            referer=ref, timeout=15)
+            j = stockcheck._call_with_retry(post_json, api, sleeper, retries=retries, payload={"goods_no": gno},
+                                            referer=ref, timeout=req_timeout)
             obs = obs_16688_response(j)
         except Exception as e:
             obs = _obs("unknown", reason=f"请求异常 {type(e).__name__}", source="16688 商品接口")
@@ -381,25 +393,32 @@ def run_stock_watch(data_dir="data", post_json=stockcheck.default_post_json,
     if b_melody:
         origin = b_melody[0][2]
         cat = None
-        try:
-            api = f"{origin}/user/api/index/commodity?categoryId=0"
-            j = stockcheck._call_with_retry(get_json, api, sleeper, referer=origin + "/", timeout=20)
-            if isinstance(j, dict) and j.get("code") == 200 and isinstance(j.get("data"), list):
-                cat = {str(x.get("id")): x for x in j["data"] if isinstance(x, dict) and x.get("id") is not None}
-        except Exception:
-            cat = None
+        if budget_ok():
+            try:
+                api = f"{origin}/user/api/index/commodity?categoryId=0"
+                j = stockcheck._call_with_retry(get_json, api, sleeper, retries=retries, referer=origin + "/", timeout=req_timeout)
+                if isinstance(j, dict) and j.get("code") == 200 and isinstance(j.get("data"), list):
+                    cat = {str(x.get("id")): x for x in j["data"] if isinstance(x, dict) and x.get("id") is not None}
+            except Exception:
+                cat = None
         for o, iid, _ in b_melody:
             if cat is None:
-                assign(o, _obs("unknown", reason="商家目录接口未成功响应", source="ai_melody 接口"))
+                if not budget_ok():
+                    assign(o, over_budget_obs())
+                else:
+                    assign(o, _obs("unknown", reason="商家目录接口未成功响应", source="ai_melody 接口"))
             else:
                 assign(o, obs_melody_item(cat.get(iid)))
 
     # 4) wzyp 商品接口核验
     for o, key, ref in b_wzyp:
+        if not budget_ok():
+            assign(o, over_budget_obs())
+            continue
         api = "https://wzyp.cn/shopApi/Shop/goodsInfo"
         try:
-            j = stockcheck._call_with_retry(post_json, api, sleeper, payload={"goods_key": key},
-                                            referer=ref, timeout=15)
+            j = stockcheck._call_with_retry(post_json, api, sleeper, retries=retries, payload={"goods_key": key},
+                                            referer=ref, timeout=req_timeout)
             obs = obs_wzyp_response(j)
         except Exception as e:
             obs = _obs("unknown", reason=f"请求异常 {type(e).__name__}", source="wzyp 商品接口")
@@ -408,13 +427,17 @@ def run_stock_watch(data_dir="data", post_json=stockcheck.default_post_json,
     # 5) 16688 店铺列表匹配（升级直达商品链接 + 精确件数）
     for (origin, shop_no, shop_url), group in b_shops.items():
         shop_items = None
-        try:
-            shop_items = _fetch_shop_all_pages(origin, shop_no, post_json, sleeper, shop_url)
-        except Exception:
-            shop_items = None
+        if budget_ok():
+            try:
+                shop_items = _fetch_shop_all_pages(origin, shop_no, post_json, sleeper, shop_url, req_timeout, retries)
+            except Exception:
+                shop_items = None
         for o in group:
             if shop_items is None:
-                assign(o, _obs("unknown", reason="店铺商品列表接口未成功响应", source="16688 店铺接口"))
+                if not budget_ok():
+                    assign(o, over_budget_obs())
+                else:
+                    assign(o, _obs("unknown", reason="店铺商品列表接口未成功响应", source="16688 店铺接口"))
                 continue
             matched = match_shop_goods(o, shop_items)
             if matched is None:
@@ -431,6 +454,10 @@ def run_stock_watch(data_dir="data", post_json=stockcheck.default_post_json,
 
     # 6) 列表型来源重抓列表比对在架
     for skey, group in b_lists.items():
+        if not budget_ok():
+            for o in group:
+                assign(o, over_budget_obs())
+            continue
         src = sources_by_key[skey]
         try:
             lr = (list_runner or _default_list_runner)(src, sleeper)
@@ -466,8 +493,11 @@ def run_stock_watch(data_dir="data", post_json=stockcheck.default_post_json,
                 assign(o, _obs("listed", "源站在售·未标库存数", reason="ok", source=f"{skey} 列表在架"))
 
     # 7) 普通外链可达性核验
-    getter = web_get or (lambda u: _web_get_default(u, timeout=12))
+    getter = web_get or (lambda u: _web_get_default(u, timeout=req_timeout))
     for o in b_web:
+        if not budget_ok():
+            assign(o, over_budget_obs())
+            continue
         try:
             code, _body = getter(o.get("source_url") or "")
         except Exception:
@@ -507,7 +537,8 @@ def run_stock_watch(data_dir="data", post_json=stockcheck.default_post_json,
         "active_by_stock_kind": dict(by_kind),
         "events": dict(events),
         "per_source_route": {k: dict(v) for k, v in per_route.items()},
-        "duration_seconds": round(time.monotonic() - t0, 1),
+        "duration_seconds": round(clock() - t0, 1),
+        "budget_cutoff": bool(budget_state["cutoff"]),
         "dry_run": bool(dry_run),
     }
 

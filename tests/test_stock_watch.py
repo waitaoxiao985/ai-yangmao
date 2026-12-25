@@ -311,6 +311,28 @@ class TestRunStockWatch(unittest.TestCase):
             after = (pathlib.Path(d) / "offers.json").read_bytes()
             self.assertEqual(before, after)  # 磁盘文件字节级未变
 
+    def test_budget_seconds_cutoff_keeps_remaining_unverified_and_finishes(self):
+        offers = [base_offer(f"w{i}", source="aiapiprice", source_url=f"https://wzyp.cn/item/key{i}") for i in range(5)]
+        with tempfile.TemporaryDirectory() as d:
+            run_inputs(d, offers, self.sources)
+            fake_clock = [1000.0]
+            calls = []
+            def slow_post(url, payload=None, referer=None, timeout=15):
+                calls.append(payload)
+                fake_clock[0] += 400.0  # 每次请求模拟耗时 400 秒
+                return {"code": 1, "data": {"status": 1}}
+            res = self.sw.run_stock_watch(
+                data_dir=d, post_json=slow_post, sleeper=lambda s: None,
+                now_iso=NOW, clock=lambda: fake_clock[0], budget_seconds=300)
+            self.assertTrue(res.get("budget_cutoff"))
+            self.assertEqual(len(calls), 1)  # 第 1 条查完后已超 300s 预算，后 4 条不再发请求
+            self.assertEqual(res["answered"], 1)
+            saved = json.loads((pathlib.Path(d) / "offers.json").read_text(encoding="utf-8"))
+            self.assertTrue(saved[0]["stock_kind"] == "listed")
+            for o in saved[1:]:
+                self.assertNotIn("stock_kind", o)  # 预算截断的条目不被编造状态
+                self.assertTrue(o.get("stock_unverified"))
+
     def test_dry_run_does_not_write_and_if_stale_minutes_skips(self):
         offers = [base_offer("j1", source="jiayl", source_url="https://www.16688.com.cn/goods/G1")]
         with tempfile.TemporaryDirectory() as d:
