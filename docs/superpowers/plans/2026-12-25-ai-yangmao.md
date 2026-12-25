@@ -591,6 +591,8 @@ Expected: 各源 count>0（hh8 可 0 带 parse-zero/robots 记录）；data/offe
 
 ### Task 5: 静态生成器 build.py（TDD）
 
+**执行顺序裁定（2026-12-25）：** 先执行 Task 6 再执行 Task 5（build 需复制 scripts/assets/，而 assets 由 Task 6 创建）；本地预览 HTTP 校验在 Task 5 末执行。
+
 **Files:** Create: `scripts/build.py`, `tests/test_build.py`
 
 **Interfaces:** Consumes: store 枚举/标签/DISCLAIMER/HIGH_RISK_NOTE、data 三文件。Produces: `build.build(data_dir="data", out_dir="site")->dict 页面清单`；生成 `index.html`、`c/<line>.html`、`c/<type>.html`（仅有 offer 的枚举）、`sources.html`、`updates.html`、`about.html`、`assets/*`（复制 scripts/assets）、`data/offers.json`（全量含 archived）。页面 body 带 `data-line`/`data-type` 初始过滤属性；卡片含风险徽章与 high 附注；footer 含 DISCLAIMER 逐字。
@@ -679,6 +681,8 @@ Expected: OK
 ---
 
 ### Task 6: 前端 assets（filter.js 纯函数 TDD + app.js/style.css）与本地预览
+
+**执行顺序裁定（2026-12-25）：** 本任务先于 Task 5 执行；Step 6 预览校验移至 Task 5 末，本任务跳过 Step 6。
 
 **Files:** Create: `scripts/assets/filter.js`, `scripts/assets/app.js`, `scripts/assets/style.css`, `tests/test_filter.mjs`
 
@@ -773,7 +777,7 @@ Expected: pass 5
 
 app.js：`import {applyFilters,sortOffers} from "./filter.js"`；启动 fetch("data/offers.json")；状态从 body dataset 与控件初值；render() 用与 build.card 同结构的模板字符串（escape 函数本地实现）；监听 input/change；显示计数"共 N 条"；空结果提示。style.css：CSS 变量配色（深色头部+浅色卡片）、grid auto-fill minmax(260px,1fr)、徽章色 low绿/medium橙/high红、stale 灰边、移动端单列、筛选条 sticky。无外部字体/CDN。
 
-- [ ] **Step 6: 本地预览 HTTP 校验**
+- [ ] **Step 6: 本地预览 HTTP 校验（裁定：移至 Task 5 末执行；本任务跳过）**
 
 Run: `& $py scripts/build.py`；后台 job `& $py -m http.server 8710 -d site`；
 `Invoke-WebRequest http://127.0.0.1:8710/ -UseBasicParsing | Select-Object StatusCode` 与 `/data/offers.json`、`/c/gemini.html`、`/assets/app.js`
