@@ -51,6 +51,7 @@ __pycache__/
 *.pyc
 site/
 .pytest_cache/
+.superpowers/
 ```
 
 - [ ] **Step 2: 写 README.md**
