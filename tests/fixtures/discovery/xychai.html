@@ -1,0 +1,189 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="console"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>价格 · XYAI</title><meta name="description" content="所有在售套餐的价格、周期和规则。"><meta name="keywords" content="ChatGPT镜像,Claude镜像,Grok镜像,Gemini镜像,Codex,国内使用ChatGPT"><link rel="canonical" href="https://www.xychatai.com/pricing"><link rel="icon" type="image/svg+xml" href="/themes/icons/console.svg"><meta property="og:type" content="website"><meta property="og:title" content="价格 · XYAI"><meta property="og:description" content="所有在售套餐的价格、周期和规则。"><meta property="og:url" content="https://www.xychatai.com/pricing"><meta property="og:image" content="https://www.xychatai.com/opengraph.jpg"><script type="application/json" id="x-activity">{"id":"chatgpt-full-new-pool-2026-12","style":"bar","start":"2026-12-21","end":"","badge":"规则更新","title":"ChatGPT 已全面切换为统一新池（5 小时 + 7 天滚动窗口）","text":"取消旧固定计次与 GPT-6-Pro 周限；新增 Instant 免扣车队（限 40 次/h）与余量优先排序；Plus 车 Astra 仅支持轻度；不含 Codex。","cta":"查看限速与参考次数","href":"/limits"}</script><script type="module">const e=JSON.parse(document.getElementById("x-activity").textContent||"{}"),s="xy-activity-seen",l={get:a=>{try{return localStorage.getItem(a)}catch{return null}},set:(a,c)=>{try{localStorage.setItem(a,c)}catch{}}},n=a=>a.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]),r=new Date().toLocaleDateString("sv-SE"),b=(!e.start||r>=e.start)&&(!e.end||r<=e.end),u=location.pathname.replace(/\/$/,"")===e.href.replace(/\/$/,""),o=e.style;b&&(u?l.set(s,e.id):l.get(s)!==e.id&&document.querySelectorAll(`a[href="${e.href}"]`).forEach(a=>a.classList.add("x-activity-dot")));if(b&&!u&&l.get(s)!==e.id){const a=e.end?`<small>活动截至 ${+e.end.slice(5,7)} 月 ${+e.end.slice(8,10)} 日</small>`:"",c=`
+          ${e.badge?`<span class="x-act-badge">${n(e.badge)}</span>`:""}
+          <b class="x-act-title" id="x-act-title">${n(e.title)}</b>
+          ${e.text?`<p class="x-act-text">${n(e.text)}</p>`:""}
+          <div class="x-act-actions">
+            <a class="btn btn-solid" href="${n(e.href)}">${n(e.cta)}</a>
+            <button type="button" class="x-act-later" data-act-close>${o==="bar"?"关闭":"以后再说"}</button>
+            ${a}
+          </div>`,i=t=>{l.set(s,e.id),t.remove()};if(o==="modal"){const t=document.createElement("dialog");t.className="x-act x-act-modal",t.setAttribute("aria-labelledby","x-act-title"),t.innerHTML=`<button type="button" class="x-act-x" data-act-close aria-label="关闭">×</button>${c}`,t.addEventListener("click",d=>{(d.target===t||d.target.closest("[data-act-close]"))&&t.close()}),t.addEventListener("close",()=>i(t)),t.querySelector("a").addEventListener("click",()=>l.set(s,e.id)),document.body.append(t),setTimeout(()=>t.showModal(),600)}else{const t=document.createElement("aside");t.className=`x-act x-act-${o==="bar"?"bar":"corner"}`,t.setAttribute("aria-labelledby","x-act-title"),t.innerHTML=o==="bar"?`<div class="wrap">${c}</div>`:`<button type="button" class="x-act-x" data-act-close aria-label="关闭">×</button>${c}`,t.addEventListener("click",d=>{d.target.closest("[data-act-close]")&&i(t)}),t.querySelector("a").addEventListener("click",()=>l.set(s,e.id)),o==="bar"?document.body.prepend(t):(document.body.append(t),setTimeout(()=>t.classList.add("is-in"),600))}}</script><style is:global>
+      .x-act { box-sizing: border-box; color: CanvasText; background: Canvas; font-family: inherit; line-height: 1.6; }
+      .x-act *, .x-act *::before { box-sizing: border-box; }
+      .x-act-badge { display: inline-block; padding: .2em .7em; border-radius: 99px; font-size: .78rem; font-weight: 600;
+        background: #e8402f; color: #fff; }
+      .x-act-title { display: block; margin: .6rem 0 .3rem; font-size: 1.35rem; line-height: 1.35; font-weight: 700; }
+      .x-act-text { margin: 0 0 1.1rem; opacity: .78; font-size: .95rem; }
+      .x-act-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; }
+      .x-act-actions small { flex-basis: 100%; opacity: .6; font-size: .8rem; }
+      .x-act-later, .x-act-x { all: unset; cursor: pointer; color: inherit; opacity: .65; font-size: .9rem; }
+      .x-act-later:hover, .x-act-x:hover { opacity: 1; }
+      .x-act-later:focus-visible, .x-act-x:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 4px; }
+      .x-act-x { position: absolute; top: .55rem; right: .8rem; font-size: 1.5rem; line-height: 1; padding: .2rem .35rem; }
+
+      /* 居中弹窗 */
+      .x-act-modal { position: fixed; width: min(26rem, calc(100vw - 32px)); padding: 1.8rem 1.6rem 1.5rem; border: 0; border-radius: 16px;
+        box-shadow: 0 24px 64px rgb(0 0 0 / .3); }
+      .x-act-modal::backdrop { background: rgb(10 12 18 / .55); }
+      .x-act-modal[open] { animation: x-act-pop .28s cubic-bezier(.2, .9, .3, 1.2); }
+      @keyframes x-act-pop { from { opacity: 0; transform: translateY(12px) scale(.96); } }
+
+      /* 右下角卡片 */
+      .x-act-corner { position: fixed; z-index: 90; right: 16px; bottom: 16px; width: min(22rem, calc(100vw - 32px)); padding: 1.3rem 1.3rem 1.2rem;
+        border-radius: 14px; border-top: 4px solid #e8402f; box-shadow: 0 12px 40px rgb(0 0 0 / .22);
+        transform: translateY(calc(100% + 24px)); transition: transform .4s cubic-bezier(.2, .9, .3, 1.1); }
+      .x-act-corner.is-in { transform: none; }
+      .x-act-corner .x-act-title { font-size: 1.1rem; padding-right: 1.4rem; }
+
+      /* 顶部横幅：一行排开，手机上换行 */
+      .x-act-bar { position: relative; z-index: 60; background: #e8402f; color: #fff; padding: .55rem 0; font-size: .9rem; }
+      .x-act-bar .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem 1rem; }
+      .x-act-bar .x-act-badge { background: #fff; color: #e8402f; }
+      .x-act-bar .x-act-title { margin: 0; font-size: 1rem; }
+      .x-act-bar .x-act-text { display: none; }
+      .x-act-bar .x-act-actions { margin-left: auto; gap: .8rem; }
+      .x-act-bar .x-act-actions small { display: none; }
+      .x-act-bar .btn { all: unset; cursor: pointer; padding: .25rem .9rem; border-radius: 99px; background: #fff; color: #c22d1d; font-weight: 600; }
+      .x-act-bar .btn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+      @media (min-width: 1100px) { .x-act-bar .x-act-text { display: block; margin: 0; opacity: .9; } }
+
+      /* 导航里的活动入口 */
+      .x-activity-dot { position: relative; }
+      .x-activity-dot::after { content: ""; position: absolute; top: .1em; right: -.5em; width: .45em; height: .45em; border-radius: 50%; background: #e8402f; }
+
+      @media (prefers-reduced-motion: reduce) {
+        .x-act-modal[open] { animation: none; }
+        .x-act-corner { transition: none; }
+      }
+    </style><link rel="stylesheet" href="/themes/console.css?v=mxyy03mo"><link rel="stylesheet" href="/_astro/_page_.wsVohlol.css"></head> <body> <a class="skip" href="#main">跳到正文</a> <header class="top"> <div class="wrap top-row"> <a class="mark" href="/" aria-label="XYAI 首页"> <svg class="mark-icon" viewBox="0 0 32 32" fill="none" aria-hidden="true" data-brand-mark><rect width="32" height="32" rx="9" fill="currentColor"></rect><path d="m8 11 5 5-5 5m9 0h7" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg> <span>XYAI</span> </a> <nav class="nav" aria-label="主导航"> <a href="/#products">产品</a><a href="/pricing" aria-current="page">价格</a><a href="/membership-guide">使用说明</a><a href="/faq">常见问题</a><a href="/limits">规则查询</a><a href="/blog">博客</a><a href="/contact">联系我们</a> </nav> <a class="btn btn-solid top-cta" href="https://new.xychatai.com" target="_blank" rel="noopener">打开入口站 <span aria-hidden="true">↗</span></a> <button class="menu" type="button" data-menu-toggle aria-expanded="false" aria-controls="mnav">菜单 <span aria-hidden="true">☰</span></button> </div> <nav id="mnav" aria-label="移动端导航"> <a href="/#products">产品</a><a href="/pricing" aria-current="page">价格</a><a href="/membership-guide">使用说明</a><a href="/faq">常见问题</a><a href="/limits">规则查询</a><a href="/blog">博客</a><a href="/contact">联系我们</a> <a href="https://new.xychatai.com" target="_blank" rel="noopener">打开入口站 ↗</a> </nav> </header> <main id="main"> <article class="pricing"> <header class="doc-head wrap"> <h1>价格</h1> <p class="lede"> 所有套餐都可以按天、周、月购买。不确定的话先买天卡试用，叠加购买时剩余天数会保留。 </p> <nav class="pricing-jump" aria-label="按产品跳转"> <a href="#chatgpt" style="--accent:#10A37F">ChatGPT</a><a href="#claude" style="--accent:#C4683F">Claude</a><a href="#grok" style="--accent:#3B3F4A">Grok</a><a href="#gemini" style="--accent:#4B6BF5">Gemini</a><a href="#bundle" style="--accent:#E0A100">组合套餐</a><a href="#codex" style="--accent:#7B4AE2">Codex</a> </nav> </header> <section class="pricing-group wrap" id="chatgpt" style="--accent:#10A37F"> <div class="sec-head"> <h2>ChatGPT</h2> <a class="more" href="/sites/gpt">ChatGPT 介绍</a> </div> <div class="x-plans"><article class="x-plan is-featured" data-product="chatgpt" style="--accent:#10A37F">
+  <header class="x-plan-head">
+    <span class="x-plan-tag">ChatGPT</span>
+    <h3 class="x-plan-title">ChatGPT 标准</h3>
+    <p class="x-plan-fit">日常主力用 ChatGPT，想用高级 Plus 站点</p>
+  </header>
+  <ul class="x-plan-services"><li><b>ChatGPT</b><span>5 小时 + 7 天滚动窗口</span></li></ul>
+  <ul class="x-plan-periods"><li><span class="x-period">天卡</span><span class="x-price"><small>¥</small>4.99</span></li><li><span class="x-period">周卡</span><span class="x-price"><small>¥</small>29.9</span></li><li><span class="x-period">月卡</span><span class="x-price"><small>¥</small>59.9</span><span class="x-perday">约 ¥2/天</span></li><li><span class="x-period">季卡</span><span class="x-price"><small>¥</small>159.9</span><span class="x-perday">约 ¥1.78/天</span></li><li><span class="x-period">年卡</span><span class="x-price"><small>¥</small>598.98</span><span class="x-perday">约 ¥1.64/天</span></li></ul>
+  
+  <ul class="x-plan-points"><li>可用高级 Plus 站点和主站 Plus 站点</li><li>统一新池：5 小时 + 7 天滚动窗口动态计费（提供 Instant 免扣车队，纯文本限 40 次/h）</li><li>Plus 车 Astra 仅支持轻度思考（不含 Codex，详情见规则查询）</li></ul>
+  <a class="x-plan-buy" href="https://new.xychatai.com/subscribe" target="_blank" rel="noopener">去入口站购买</a>
+</article><article class="x-plan" data-product="chatgpt" style="--accent:#10A37F">
+  <header class="x-plan-head">
+    <span class="x-plan-tag">ChatGPT</span>
+    <h3 class="x-plan-title">ChatGPT 轻量</h3>
+    <p class="x-plan-fit">只在主站 GPT 站点聊天，预算优先</p>
+  </header>
+  <ul class="x-plan-services"><li><b>ChatGPT</b><span>5 小时 + 7 天滚动窗口</span></li></ul>
+  <ul class="x-plan-periods"><li><span class="x-period">天卡</span><span class="x-price"><small>¥</small>3.99</span></li><li><span class="x-period">周卡</span><span class="x-price"><small>¥</small>19.99</span></li><li><span class="x-period">月卡</span><span class="x-price"><small>¥</small>39.9</span><span class="x-perday">约 ¥1.33/天</span></li><li><span class="x-period">季卡</span><span class="x-price"><small>¥</small>119.9</span><span class="x-perday">约 ¥1.33/天</span></li><li><span class="x-period">年卡</span><span class="x-price"><small>¥</small>398.99</span><span class="x-perday">约 ¥1.09/天</span></li></ul>
+  
+  <ul class="x-plan-points"><li>仅可使用主站 GPT 站点，不可用高级 Plus 站点</li><li>统一新池：5 小时 + 7 天滚动窗口动态计费（提供 Instant 免扣车队，纯文本限 40 次/h）</li><li>Plus 车 Astra 仅支持轻度思考（不含 Codex，详情见规则查询）</li></ul>
+  <a class="x-plan-buy" href="https://new.xychatai.com/subscribe" target="_blank" rel="noopener">去入口站购买</a>
+</article><article class="x-plan" data-product="chatgpt" style="--accent:#10A37F">
+  <header class="x-plan-head">
+    <span class="x-plan-tag">ChatGPT</span>
+    <h3 class="x-plan-title">ChatGPT Pro</h3>
+    <p class="x-plan-fit">需要 Pro 级账号、Astra 高档思考和 Pro 模型</p>
+  </header>
+  <ul class="x-plan-services"><li><b>ChatGPT</b><span>5 小时 + 7 天滚动窗口（普通档 5 倍）</span></li></ul>
+  <ul class="x-plan-periods"><li><span class="x-period">天卡</span><span class="x-price"><small>¥</small>24.9</span></li><li><span class="x-period">周卡</span><span class="x-price"><small>¥</small>99.9</span></li><li><span class="x-period">月卡</span><span class="x-price"><small>¥</small>249.9</span><span class="x-perday">约 ¥8.33/天</span></li></ul>
+  
+  <ul class="x-plan-points"><li>统一新池 5 小时 + 7 天个人额度为本站普通档 5 倍，已取消 GPT-6-Pro 每周 20 次限制</li><li>支持 Pro 专属模型；选 Pro 车可用 Astra 全档位、Work 超高思考与 Fast 快速模式</li><li>不含 Codex（规则详情见规则查询）</li></ul>
+  <a class="x-plan-buy" href="https://new.xychatai.com/subscribe" target="_blank" rel="noopener">去入口站购买</a>
+</article></div> </section><section class="pricing-group wrap" id="claude" style="--accent:#C4683F"> <div class="sec-head"> <h2>Claude</h2> <a class="more" href="/sites/claude">Claude 介绍</a> </div> <div class="x-plans"><article class="x-plan is-featured" data-product="claude" style="--accent:#C4683F">
+  <header class="x-plan-head">
+    <span class="x-plan-tag">Claude</span>
+    <h3 class="x-plan-title">Claude</h3>
+    <p class="x-plan-fit">写作、长文分析、读文档</p>
+  </header>
+  <ul class="x-plan-services"><li><b>Claude</b><span>按模型分别限速</span></li></ul>
+  <ul class="x-plan-periods"><li><span class="x-period">天卡</span><span class="x-price"><small>¥</small>9.9</span></li><li><span class="x-period">周卡</span><span class="x-price"><small>¥</small>29.9</span></li><li><span class="x-period">月卡</span><span class="x-price"><small>¥</small>69.9</span><span class="x-perday">约 ¥2.33/天</span></li><li><span class="x-period">季卡</span><span class="x-price"><small>¥</small>199.9</span><span class="x-perday">约 ¥2.22/天</span></li><li><span class="x-period">年卡</span><span class="x-price"><small>¥</small>699</span><span class="x-perday">约 ¥1.92/天</span></li></ul>
+  
+  <ul class="x-plan-points"><li>使用新版 Claude 站点，具体限速以站内公告为准</li><li>这是 Claude 网页镜像，不是 Claude Code</li></ul>
+  <a class="x-plan-buy" href="https://new.xychatai.com/subscribe" target="_blank" rel="noopener">去入口站购买</a>
+</article></div> </section><section class="pricing-group wrap" id="grok" style="--accent:#3B3F4A"> <div class="sec-head"> <h2>Grok</h2> <a class="more" href="/sites/grok">Grok 介绍</a> </div> <div class="x-plans"><article class="x-plan" data-product="grok" style="--accent:#3B3F4A">
+  <header class="x-plan-head">
+    <span class="x-plan-tag">Grok</span>
+    <h3 class="x-plan-title">Grok Super</h3>
+    <p class="x-plan-fit">实时信息、图片和视频生成</p>
+  </header>
+  <ul class="x-plan-services"><li><b>Grok</b><span>按周额度计</span></li></ul>
+  <ul class="x-plan-periods"><li><span class="x-period">天卡</span><span class="x-price"><small>¥</small>3.99</span></li><li><span class="x-period">周卡</span><span class="x-price"><small>¥</small>19.99</span></li><li><span class="x-period">月卡</span><span class="x-price"><small>¥</small>59.9</span><span class="x-perday">约 ¥2/天</span></li></ul>
+  
+  <ul class="x-plan-points"><li>Super 级账号，支持图片和视频</li><li>周卡及以上的周额度为官网 Super 账号的 1/2，天卡按周额度的 1/7 计算</li><li>只含 Grok</li></ul>
+  <a class="x-plan-buy" href="https://new.xychatai.com/subscribe" target="_blank" rel="noopener">去入口站购买</a>
+</article></div> </section><section class="pricing-group wrap" id="gemini" style="--accent:#4B6BF5"> <div class="sec-head"> <h2>Gemini</h2> <a class="more" href="/sites/gemini">Gemini 介绍</a> </div> <div class="x-plans"><article class="x-plan" data-product="gemini" style="--accent:#4B6BF5">
+  <header class="x-plan-head">
+    <span class="x-plan-tag">Gemini</span>
+    <h3 class="x-plan-title">Gemini</h3>
+    <p class="x-plan-fit">想试试 Google 的模型，或需要它的多模态能力</p>
+  </header>
+  <ul class="x-plan-services"><li><b>Gemini</b><span>每小时 40 次</span></li></ul>
+  <ul class="x-plan-periods"><li><span class="x-period">天卡</span><span class="x-price"><small>¥</small>4.99</span></li><li><span class="x-period">周卡</span><span class="x-price"><small>¥</small>29.9</span></li><li><span class="x-period">月卡</span><span class="x-price"><small>¥</small>59.9</span><span class="x-perday">约 ¥2/天</span></li></ul>
+  
+  <ul class="x-plan-points"><li>每小时 40 次</li><li>只含 Gemini</li></ul>
+  <a class="x-plan-buy" href="https://new.xychatai.com/subscribe" target="_blank" rel="noopener">去入口站购买</a>
+</article></div> </section><section class="pricing-group wrap" id="bundle" style="--accent:#E0A100"> <div class="sec-head"> <h2>组合套餐</h2>  </div> <div class="x-plans"><article class="x-plan is-featured" data-product="bundle" style="--accent:#E0A100">
+  <header class="x-plan-head">
+    <span class="x-plan-tag">组合套餐</span>
+    <h3 class="x-plan-title">三合一：ChatGPT + Grok + Gemini</h3>
+    <p class="x-plan-fit">三个模型轮着用，比分开买划算</p>
+  </header>
+  <ul class="x-plan-services"><li><b>ChatGPT</b><span>5 小时 + 7 天滚动窗口</span></li><li><b>Grok</b><span>按周额度计</span></li><li><b>Gemini</b><span>每小时 40 次</span></li></ul>
+  <ul class="x-plan-periods"><li><span class="x-period">天卡</span><span class="x-price"><small>¥</small>5.99</span></li><li><span class="x-period">周卡</span><span class="x-price"><small>¥</small>49.9</span></li><li><span class="x-period">月卡</span><span class="x-price"><small>¥</small>119.9</span><span class="x-perday">约 ¥4/天</span></li><li><span class="x-period">季卡</span><span class="x-price"><small>¥</small>349.9</span><span class="x-perday">约 ¥3.89/天</span></li><li><span class="x-period">年卡</span><span class="x-price"><small>¥</small>1199</span><span class="x-perday">约 ¥3.28/天</span></li></ul>
+  
+  <ul class="x-plan-points"><li>ChatGPT 统一新池（5h + 7 天滚动窗，Plus 车 Astra 仅支持轻度），Gemini 每小时 40 次</li><li>不含 Claude，ChatGPT 不含 Pro 级账号与 Codex</li><li>Grok 周额度为官网 Super 账号的 1/2</li></ul>
+  <a class="x-plan-buy" href="https://new.xychatai.com/subscribe" target="_blank" rel="noopener">去入口站购买</a>
+</article></div> </section><section class="pricing-group wrap" id="codex" style="--accent:#7B4AE2"> <div class="sec-head"> <h2>Codex</h2> <a class="more" href="/sites/codex">Codex 介绍</a> </div> <div class="x-plans"><article class="x-plan" data-product="codex" style="--accent:#7B4AE2">
+  <header class="x-plan-head">
+    <span class="x-plan-tag">Codex</span>
+    <h3 class="x-plan-title">Codex 体验卡</h3>
+    <p class="x-plan-fit">第一次用 Codex，先跑一天看看</p>
+  </header>
+  <ul class="x-plan-services"><li><b>Codex</b><span>每日 10 美元额度</span></li></ul>
+  <ul class="x-plan-periods"><li><span class="x-period">天卡</span><span class="x-price"><small>¥</small>3.01</span></li></ul>
+  
+  <ul class="x-plan-points"><li>当日 10 美元 Codex 额度，有效期 1 天</li></ul>
+  <a class="x-plan-buy" href="https://new.xychatai.com/vibe-code/dashboard" target="_blank" rel="noopener">去入口站购买</a>
+</article><article class="x-plan" data-product="codex" style="--accent:#7B4AE2">
+  <header class="x-plan-head">
+    <span class="x-plan-tag">Codex</span>
+    <h3 class="x-plan-title">Codex 轻量</h3>
+    <p class="x-plan-fit">每天写一点代码，小项目和脚本</p>
+  </header>
+  <ul class="x-plan-services"><li><b>Codex</b><span>每日 25 美元额度</span></li></ul>
+  <ul class="x-plan-periods"><li><span class="x-period">月卡</span><span class="x-price"><small>¥</small>89.9</span><span class="x-perday">约 ¥3/天</span></li></ul>
+  
+  <ul class="x-plan-points"><li>每日 25 美元 Codex 额度，每天凌晨重置</li></ul>
+  <a class="x-plan-buy" href="https://new.xychatai.com/vibe-code/dashboard" target="_blank" rel="noopener">去入口站购买</a>
+</article><article class="x-plan is-featured" data-product="codex" style="--accent:#7B4AE2">
+  <header class="x-plan-head">
+    <span class="x-plan-tag">Codex</span>
+    <h3 class="x-plan-title">Codex 标准</h3>
+    <p class="x-plan-fit">每天都在用 Codex 做正经项目</p>
+  </header>
+  <ul class="x-plan-services"><li><b>Codex</b><span>每日 60 美元额度</span></li></ul>
+  <ul class="x-plan-periods"><li><span class="x-period">月卡</span><span class="x-price"><small>¥</small>219.9</span><span class="x-perday">约 ¥7.33/天</span></li></ul>
+  
+  <ul class="x-plan-points"><li>每日 60 美元 Codex 额度，每天凌晨重置</li></ul>
+  <a class="x-plan-buy" href="https://new.xychatai.com/vibe-code/dashboard" target="_blank" rel="noopener">去入口站购买</a>
+</article><article class="x-plan" data-product="codex" style="--accent:#7B4AE2">
+  <header class="x-plan-head">
+    <span class="x-plan-tag">Codex</span>
+    <h3 class="x-plan-title">Codex 畅享</h3>
+    <p class="x-plan-fit">一天里大部分时间都开着 Codex</p>
+  </header>
+  <ul class="x-plan-services"><li><b>Codex</b><span>每日 100 美元额度</span></li></ul>
+  <ul class="x-plan-periods"><li><span class="x-period">月卡</span><span class="x-price"><small>¥</small>349</span><span class="x-perday">约 ¥11.63/天</span></li></ul>
+  
+  <ul class="x-plan-points"><li>每日 100 美元 Codex 额度，每天凌晨重置</li></ul>
+  <a class="x-plan-buy" href="https://new.xychatai.com/vibe-code/dashboard" target="_blank" rel="noopener">去入口站购买</a>
+</article><article class="x-plan" data-product="codex" style="--accent:#7B4AE2">
+  <header class="x-plan-head">
+    <span class="x-plan-tag">Codex</span>
+    <h3 class="x-plan-title">Codex 超重度</h3>
+    <p class="x-plan-fit">多任务并行、长时间跑大型重构</p>
+  </header>
+  <ul class="x-plan-services"><li><b>Codex</b><span>每日 200 美元额度</span></li></ul>
+  <ul class="x-plan-periods"><li><span class="x-period">月卡</span><span class="x-price"><small>¥</small>599.9</span><span class="x-perday">约 ¥20/天</span></li></ul>
+  
+  <ul class="x-plan-points"><li>每日 200 美元 Codex 额度，每天凌晨重置</li></ul>
+  <a class="x-plan-buy" href="https://new.xychatai.com/vibe-code/dashboard" target="_blank" rel="noopener">去入口站购买</a>
+</article></div> </section> <p class="wrap pricing-note">价格同步自入口站，更新于 2026-12-21。实际以入口站购买页为准。</p> </article> </main> <footer class="foot"> <div class="wrap foot-grid"> <div class="foot-intro"> <a class="mark" href="/"><span class="foot-symbol" aria-hidden="true">›_</span>XYAI</a> <p class="foot-note">自 2024 年 3 月 运营至今，已 2 年 9 个月。</p> <a class="foot-entry" href="https://new.xychatai.com" target="_blank" rel="noopener">new.xychatai.com <span aria-hidden="true">↗</span></a> </div> <div><p class="foot-label">入口与帮助</p><ul> <li><a href="https://new.xychatai.com" target="_blank" rel="noopener">入口站 new.xychatai.com</a></li>  <li><a href="/limits">规则查询</a></li> </ul></div> <div><p class="foot-label">站点导航</p><ul class="foot-nav"> <li><a href="/pricing">价格</a></li><li><a href="/membership-guide">使用说明</a></li><li><a href="/faq">常见问题</a></li><li><a href="/limits">规则查询</a></li><li><a href="/blog">博客</a></li><li><a href="/contact">联系我们</a></li><li><a href="/agent-guide">代理指南</a></li> </ul></div> </div> <div class="wrap foot-bottom"><p>© 2026 XYAI</p><span class="foot-console" aria-hidden="true">CONSOLE <i></i></span></div> </footer>  <!-- Keep the shared client in an asset so show HTML contains no currency literals. --> <script type="module" src="/_astro/Layout.astro_astro_type_script_index_0_lang.XHZndAAX.js"></script> </body> </html>

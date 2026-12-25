@@ -33,9 +33,10 @@ def parse_price(text):
 def guess_line(title):
     t = title.lower()
     # Round 5 授权扩展（超出逐字 brief）：中文别名 反重力→antigravity、别名 gpt→chatgpt。
-    for key, kw in (("gemini", "gemini"), ("chatgpt", "chatgpt"), ("chatgpt", "gpt"), ("claude", "claude"),
-                    ("antigravity", "antigravity"), ("antigravity", "反重力"), ("cursor", "cursor"), ("grok", "grok"),
-                    ("midjourney", "midjourney"), ("api_relay", "api")):
+    # Task 9 brief 批准扩展（沿用 Round 5 antigravity/gpt 先例）：codex→chatgpt（Codex 属 OpenAI）。
+    for key, kw in (("gemini", "gemini"), ("chatgpt", "chatgpt"), ("chatgpt", "gpt"), ("chatgpt", "codex"),
+                    ("claude", "claude"), ("antigravity", "antigravity"), ("antigravity", "反重力"),
+                    ("cursor", "cursor"), ("grok", "grok"), ("midjourney", "midjourney"), ("api_relay", "api")):
         if kw in t: return key
     return "other"
 
@@ -316,5 +317,198 @@ def hh8_public(text, base):
     return []
 
 
+# ============== Task 9 Discovery Wave：4 个纯解析适配器（无网络、无副作用；空/畸形→[]） ==============
+# aiapiprice 周边/非 AI 品类黑名单（brief：邮箱/接码/Apple ID/社交/虚拟卡/KYC/指纹/IP/Telegram/学生资料等）。
+# 不用 _ai_related 白名单：aiapiprice 周边行带 AI 品牌名（Claude KYC、OpenAI 接码）会被白名单误留，
+# 且 Kiro/Notion 等 AI 工具不在 AI_TITLE_KEYWORDS 会被白名单误剔——故按 brief 用周边黑名单。
+# CapCut/剪映（项目 AI_TITLE_KEYWORDS 既定 AI 相关）、中转站额度(API relay)、多模态创作(生成式 AI)、短时号(AI 账号) 保留。
+AI_APIPRICE_SKIP = re.compile(
+    r"邮箱|接码|验证码|Apple\s*ID|社交|社媒|虚拟卡|KYC|真人认证|人脸|指纹|Telegram|飞机|学生资料|IP\s*代理", re.I)
+
+def aiapiprice(text, base_url):
+    """AI API Price /channels：SSR 比价表，每品类最低实付价一条。纯解析、无网络。
+    title=品类名；price+库存标记取「最低价」列；seller/url 取「最低渠道」列外部店铺链接（仅 http/https）。
+    质保最低价是另一条报价 → warranty 留空，仅 notes 透明标注「质保最低」列文本 + 品类详情 abs_url。
+    跳过非 AI/周边品类、缺货行、无外部店铺链接行。deal_type 经 make_offer→guess_type；risk 由 store.RISK_BY_TYPE 派生。"""
+    if not (text or "").strip():
+        return []
+    try:
+        doc = LH.fromstring(text)
+    except Exception:
+        return []
+    offers = []
+    for r in doc.xpath("//table//tr"):
+        c = r.xpath("./td")
+        if len(c) < 9:
+            continue
+        title = clean(c[0].text_content())
+        if not title or AI_APIPRICE_SKIP.search(title):
+            continue
+        min_text = clean(c[2].text_content())
+        stock_text = clean(c[4].text_content())
+        if re.search(r"缺货|无货|售罄|库存\s*0", min_text + stock_text):
+            continue
+        ext = [a for a in c[6].xpath(".//a[@href]") if (a.get("href") or "").startswith(("http://", "https://"))]
+        if not ext:
+            continue
+        url = ext[0].get("href")
+        seller = clean(ext[0].text_content())
+        price, pnote = parse_price(min_text)
+        cat = c[0].xpath(".//a[@href]")
+        cat_url = abs_url(base_url, cat[0].get("href")) if cat else base_url
+        wmin = clean(c[3].text_content())
+        notes = f"质保最低 {wmin} · 详情 {cat_url}"
+        tags = ["现货"] if ("有货" in min_text or "有货" in stock_text) else []
+        offers.append(make_offer(title, price, pnote, url, "comparison",
+                                 seller=seller, tags=tags, notes=notes, warranty=""))
+    return offers
+
+
+def gpthubs(text, base_url):
+    """GPTHubs /mirror（镜像卡 article.mp-pass）与 /recharge（shop-compare 比较表）。纯解析、无网络。
+    deal_type 按 base_url path（brief 二选一之路径判定）：含 /mirror → mirror_relay，否则 recharge。
+    mirror：库存 N 张 → 库存 0 跳过、tags[现货]、notes「库存 N 件·源站口径」；排除页内 Plus 交叉推销。
+    recharge：比较表中有购买链接且价格可解析的行（Pro500「客服报价」无链接跳过）；无库存数据不编造现货。"""
+    if not (text or "").strip():
+        return []
+    try:
+        doc = LH.fromstring(text)
+    except Exception:
+        return []
+    offers = []
+    if "/mirror" in urlsplit(base_url).path:
+        for art in doc.xpath("//article[contains(@class,'mp-pass')]"):
+            buy = art.xpath(".//a[starts-with(@href,'/buy/')]")
+            if not buy:
+                continue
+            title = ""
+            lid = art.get("aria-labelledby")
+            if lid:
+                tel = doc.xpath(f"//*[@id='{lid}']")
+                if tel:
+                    title = clean(tel[0].text_content())
+            if not title:
+                h = art.xpath(".//h1|.//h2|.//h3|.//h4")
+                title = clean(h[0].text_content()) if h else ""
+            if not title:
+                continue
+            pe = art.xpath(".//strong[contains(text(),'¥') or contains(text(),'￥')]")
+            price, pnote = parse_price(clean(pe[0].text_content()) if pe else "")
+            se = art.xpath(".//span[contains(text(),'库存')]")
+            stock_n = None
+            if se:
+                m = re.search(r"库存\s*(\d+)", clean(se[0].text_content()))
+                if m:
+                    stock_n = int(m.group(1))
+            if stock_n == 0:
+                continue
+            url = abs_url(base_url, buy[0].get("href"))
+            tags = ["现货"] if stock_n else []
+            notes = f"库存 {stock_n} 件·源站口径" if stock_n is not None else "源站口径"
+            offers.append(make_offer(title, price, pnote, url, "shop",
+                                     deal_type="mirror_relay", tags=tags, notes=notes))
+    else:
+        for tr in doc.xpath("//table[contains(@class,'shop-compare')]//tr"):
+            cells = tr.xpath("./th|./td")
+            if len(cells) < 3:
+                continue
+            buy = cells[0].xpath(".//a[starts-with(@href,'/buy/')]")
+            if not buy:
+                continue
+            name = clean(cells[0].text_content())
+            price, pnote = parse_price(clean(cells[2].text_content()))
+            if not name or pnote:
+                continue
+            url = abs_url(base_url, buy[0].get("href"))
+            way = clean(cells[3].text_content()) if len(cells) > 3 else ""
+            notes = f"{way}·源站口径" if way else "源站口径"
+            offers.append(make_offer(f"ChatGPT {name} 代充", price, pnote, url, "shop",
+                                     deal_type="recharge", tags=[], notes=notes))
+    return offers
+
+
+def mygpt(text, base_url):
+    """MY-GPT /plans（catalog-card：Go/Plus/Pro 三档 + Codex 额度入口）与 /gemini（gm-plan 三档）。
+    纯解析、无网络。deal_type=recharge；warranty=「充值失败全额退款」（站方明示，gemini 页作「没开通成功全额退款」）；
+    notes「直充本人账号·不动密码·无自动续费」。套餐卡为按钮无独立链接 → url=页面 url；
+    Codex 额度入口有 /codex-credits 链接 → url=该链接，价格「¥98 起」为起始价（多档在源站 /codex-credits）。"""
+    if not (text or "").strip():
+        return []
+    try:
+        doc = LH.fromstring(text)
+    except Exception:
+        return []
+    offers = []
+    for art in doc.xpath("//article[contains(@class,'catalog-card') or contains(@class,'gm-plan')]"):
+        h2 = art.xpath(".//h2")
+        if not h2:
+            continue
+        base_title = clean(h2[0].text_content())
+        if not base_title:
+            continue
+        tiers = art.xpath(".//fieldset[contains(@class,'tier-picker')]//label")
+        if tiers:
+            for lab in tiers:
+                ne = lab.xpath(".//span[not(@class)]")
+                tier = clean(ne[0].text_content()) if ne else ""
+                se = lab.xpath(".//strong[contains(text(),'¥') or contains(text(),'￥')]")
+                price, pnote = parse_price(clean(se[0].text_content()) if se else "")
+                offers.append(make_offer(f"{base_title} {tier}".strip(), price, pnote, base_url, "shop",
+                                         deal_type="recharge", tags=[], warranty="充值失败全额退款",
+                                         notes="直充本人账号·不动密码·无自动续费"))
+        else:
+            se = art.xpath(".//div[contains(@class,'catalog-price') or contains(@class,'gm-price')]"
+                           "//strong[contains(text(),'¥') or contains(text(),'￥')]")
+            if not se:
+                se = art.xpath(".//strong[contains(text(),'¥') or contains(text(),'￥')]")
+            price, pnote = parse_price(clean(se[0].text_content()) if se else "")
+            offers.append(make_offer(base_title, price, pnote, base_url, "shop",
+                                     deal_type="recharge", tags=[], warranty="充值失败全额退款",
+                                     notes="直充本人账号·不动密码·无自动续费"))
+    for a in doc.xpath("//a[contains(@class,'plans-destination-credits')]"):
+        h2 = a.xpath(".//h2")
+        if not h2:
+            continue
+        p = a.xpath(".//p")
+        ptxt = clean(p[0].text_content()) if p else ""
+        m = re.search(r"[¥￥]\s*(\d+(?:\.\d+)?)", ptxt)  # 「¥98 起」取 ¥ 后价格，非点数 250/500…
+        price, pnote = (float(m.group(1)), "") if m else parse_price(ptxt)
+        offers.append(make_offer(clean(h2[0].text_content()), price, pnote, abs_url(base_url, a.get("href")),
+                                 "shop", deal_type="recharge", tags=[], warranty="充值失败全额退款",
+                                 notes="直充本人账号·不动密码·无自动续费 · ¥98 起，多档见源站"))
+    return offers
+
+
+def xychai(text, base_url):
+    """XYAI /pricing：每 (档位 x-plan-title, 卡型 x-period) 一条。纯解析、无网络。
+    title=f"XYAI {档位} {卡型}"；deal_type=mirror_relay（镜像，risk high 由 store.RISK_BY_TYPE 派生）；
+    url=「去入口站购买」abs（允许重复 url，不同标题→不同 id）。无库存数据 → 不编造现货标签；
+    notes「额度/规则以入口站为准；售后按问题时长补偿，不保整号」。"""
+    if not (text or "").strip():
+        return []
+    try:
+        doc = LH.fromstring(text)
+    except Exception:
+        return []
+    offers = []
+    for art in doc.xpath("//article[contains(@class,'x-plan')]"):
+        te = art.xpath(".//*[contains(@class,'x-plan-title')]")
+        buy = art.xpath(".//a[contains(@class,'x-plan-buy')]")
+        if not te or not buy:
+            continue
+        tier = clean(te[0].text_content())
+        url = abs_url(base_url, buy[0].get("href"))
+        for li in art.xpath(".//li[.//*[contains(@class,'x-period')]]"):
+            pe = li.xpath(".//*[contains(@class,'x-period')]")
+            xe = li.xpath(".//*[contains(@class,'x-price')]")
+            if not pe or not xe:
+                continue
+            price, pnote = parse_price(clean(xe[0].text_content()))
+            title = f"XYAI {tier} {clean(pe[0].text_content())}"
+            offers.append(make_offer(title, price, pnote, url, "shop", deal_type="mirror_relay", tags=[],
+                                     notes="额度/规则以入口站为准；售后按问题时长补偿，不保整号"))
+    return offers
+
 REGISTRY = {"jiayl": jiayl, "parity": parity, "ai_melody": ai_melody,
-            "suzhe": suzhe, "hh8_public": hh8_public}
+            "suzhe": suzhe, "hh8_public": hh8_public,
+            "aiapiprice": aiapiprice, "gpthubs": gpthubs, "mygpt": mygpt, "xychai": xychai}
