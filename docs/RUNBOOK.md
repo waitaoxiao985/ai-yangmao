@@ -26,19 +26,20 @@ $env:HTTPS_PROXY = "http://127.0.0.1:7897"
 ## ⓪ 网络自检（必须的第一步）
 
 直连或经代理 `127.0.0.1:7897` 至少一条路径返回 **HTTP 200** 才能继续；两条都失败 → **报告 blocker 并停止，不得编造数据**。
+判据：**collect.fetch 不抛异常（源站真实可达）**。用采集器自己的 fetch（同 UA + 2s 限速）探测固定源站，不要探测 google.com——google 直连被 GFW 阻断、代理节点可能已死而源站实际可达，bot-UA 探测 google/jiayl 会误阻断。
 
 ```powershell
-# 直连探测（期望输出 200）
-& $py -c "import urllib.request as u; print(u.build_opener(u.ProxyHandler({})).open('https://www.google.com/', timeout=15).status)"
-# 直连失败再试代理（期望输出 200）
-& $py -c "import urllib.request as u; print(u.build_opener(u.ProxyHandler({'https':'http://127.0.0.1:7897','http':'http://127.0.0.1:7897'})).open('https://www.google.com/', timeout=15).status)"
+# 直连（期望输出 OK；抛异常即失败）
+& $py -c "import sys; sys.path.insert(0,'scripts'); import collect; collect.fetch('https://jiayl.cc/'); print('OK')"
+# 直连失败再设代理 env 后重跑同一条命令（期望 OK）
 ```
 
-探测 URL 可换成任一固定源站；判据是 HTTP 200。仅代理可用时，先设置上面的代理环境变量再采集。
+仅代理可用时，先设置上面的代理环境变量再采集。
 
 ## ① 固定源采集
 
 ```powershell
+git pull --rebase origin main    # 避免基于过期数据采集、减少 ⑥ rebase 冲突
 & $py scripts/collect.py --data-dir data
 ```
 
@@ -46,9 +47,9 @@ $env:HTTPS_PROXY = "http://127.0.0.1:7897"
 - **失败源绝不清空数据**：采集失败保留既有 offers；`last_success` 只在成功时更新。任何情况下不得因采集失败而清空 `data/offers.json` 或删除既有报价。
 - 云端兜底：`.github/workflows/daily-fallback.yml`（cron `0 4 * * *` UTC = 北京 12:00）跑 `collect.py --sources-only --if-stale`（当天已采过则跳过）+ build，仅当 data 有变化才提交。本机成功采集后兜底自动空转。
 
-## ② 全网发现（每天 ≤5 个查询，轮换）
+## ② 全网发现（每天 3–5 个查询，轮换）
 
-查询池（按日轮换：以一年中的第几天 mod 池长度取起点，顺序取 ≤5 个；用过的查询记入汇报，避免连续重复）：
+查询池（按日轮换：以一年中的第几天 mod 池长度取起点，顺序取 3–5 个；用过的查询记入汇报，避免连续重复）：
 
 1. "Gemini Pro 代充 卡密"
 2. "ChatGPT Plus 合租 价格"
@@ -119,7 +120,7 @@ gh api repos/waitaoxiao985/ai-yangmao/pages --jq .html_url
 - 网络自检：直连 / 代理结果
 - 各固定源成功/失败（失败原因）
 - 新增 offers / 价格变动 / 疑似下架（stale）
-- 发现查询（当日所用的 ≤5 个）；新登记源站
+- 发现查询（当日所用的 3–5 个）；新登记源站
 - 风险标注摘要（low/medium/high 计数）
 - commit hash、deploy run id + conclusion、站点 URL
 - blockers 与明日建议
