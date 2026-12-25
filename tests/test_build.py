@@ -354,5 +354,172 @@ class TestAboutUA(unittest.TestCase):
             about = (out / "about.html").read_text(encoding="utf-8")
             self.assertIn("采集使用模拟浏览器 User-Agent 以通过源站 bot 过滤；仅抓取公开页面，遵守 robots.txt，不登录、不绕付费墙。", about)
 
+def seed_many(d, n=40):
+    """n 条非归档报价（价格 0..n-1，last_seen 相同 → updated 按价格升序 m00..m39），外加 1 条归档。"""
+    offers = []
+    for i in range(n):
+        offers.append(dict(
+            id=f"m{i:02d}", title=f"批量报价-{i:02d}", line="chatgpt" if i % 2 == 0 else "gemini",
+            deal_type="card_key", risk="medium", price_cny=float(i), source="jiayl",
+            source_url=f"https://jiayl.cc/p/{i}", seller="商家A", warranty="质保30天",
+            duration="1月", delivery="卡密", price_note="",
+            tags=["现货已核"] if i in (0, 5, 15) else [],
+            notes="备注" + str(i) if i == 1 else "",
+            first_seen="2026-12-25", last_seen="2026-12-25", status="active",
+            price_history=[]))
+    offers.append(dict(
+        id="arch1", title="归档专用标题XYZ", line="chatgpt", deal_type="card_key",
+        risk="low", price_cny=1.0, source="jiayl", source_url="https://jiayl.cc/arch",
+        seller="", warranty="", duration="", delivery="", price_note="", tags=[],
+        notes="", first_seen="2026-12-01", last_seen="2026-12-01", status="archived",
+        price_history=[]))
+    store.save_json(os.path.join(d, "offers.json"), offers)
+    store.save_json(os.path.join(d, "sources.json"), {"sources": [
+        {"key": "jiayl", "name": "价引力", "url": "https://jiayl.cc/", "kind": "comparison",
+         "adapter": "jiayl", "tier": "fixed", "last_success": "2026-12-25T08:00:00+08:00", "note": ""}]})
+    store.save_json(os.path.join(d, "meta.json"), {
+        "last_collect_iso": "2026-12-25T08:00:00+08:00", "last_collect_date_cn": "2026-12-25",
+        "sources": {}, "last_changes": {"added": [], "price_changed": [], "revived": [], "pruned": []}})
+
+
+class TestUIRedesign(unittest.TestCase):
+    def build_many(self, n=40):
+        self._tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self._tmp.cleanup)
+        seed_many(self._tmp.name, n)
+        out = os.path.join(self._tmp.name, "site")
+        build.build(self._tmp.name, out)
+        return pathlib.Path(out)
+
+    def test_index_renders_only_first_30_cards_and_load_more_bar(self):
+        import re
+        out = self.build_many(40)
+        idx = (out / "index.html").read_text(encoding="utf-8")
+        m = re.search(r'<main id="list">(.*?)</main>', idx, re.S)
+        self.assertIsNotNone(m)
+        body = m.group(1)
+        self.assertEqual(body.count("<article"), 30)
+        self.assertIn('data-id="m00"', body)
+        self.assertIn('data-id="m29"', body)
+        self.assertNotIn('data-id="m30"', body)
+        self.assertNotIn("批量报价-30", idx)          # 第 31 条不进首屏 HTML
+        self.assertNotIn("归档专用标题XYZ", idx)       # archived 不预渲染
+        self.assertIn('id="load-more-bar"', idx)
+        self.assertIn('id="load-more"', idx)
+        self.assertIn("已显示 30 / 40 条", idx)
+        self.assertNotRegex(idx, r'id="load-more-bar"[^>]*hidden')
+
+    def test_load_more_hidden_when_total_fits_first_page(self):
+        out = self.build_many(12)
+        idx = (out / "index.html").read_text(encoding="utf-8")
+        self.assertEqual(idx.count("<article"), 12)
+        self.assertIn('id="load-more-bar" hidden', idx)
+
+    def test_theme_bootstrap_before_stylesheet_and_switcher_buttons(self):
+        out = self.build_many(5)
+        for name in ("index.html", "c/chatgpt.html", "sources.html", "updates.html", "about.html"):
+            h = (out / name).read_text(encoding="utf-8")
+            self.assertIn('data-theme-choice="light"', h, name)
+            self.assertIn('data-theme-choice="auto"', h, name)
+            self.assertIn('data-theme-choice="dark"', h, name)
+            head = h.split("</head>")[0]
+            css_pos = head.find("assets/style.css")
+            boot_pos = head.find("aym_theme")
+            self.assertGreater(boot_pos, 0, f"{name} head 缺内联防闪烁主题脚本")
+            self.assertLess(boot_pos, css_pos, f"{name} 主题脚本必须在 CSS 之前执行")
+            self.assertIn("prefers-color-scheme", head)
+
+    def test_shell_wraps_filters_and_list_with_controls(self):
+        out = self.build_many(40)
+        idx = (out / "index.html").read_text(encoding="utf-8")
+        i_shell = idx.find('<div class="shell')
+        i_filters = idx.find('class="filters')
+        i_main = idx.find('<main id="list">')
+        self.assertTrue(0 < i_shell < i_filters < i_main, "筛选区必须在 .shell 容器内且在列表上方")
+        for fid in ('id="q"', 'id="line"', 'id="type"', 'id="risk"', 'id="band"',
+                    'id="sort"', 'id="archived"', 'id="count"'):
+            self.assertIn(fid, idx)
+        for key in ("updated", "price_asc", "price_desc", "free_first"):
+            self.assertIn(f'data-sort="{key}"', idx)
+        self.assertIn('data-view="grid"', idx)
+        self.assertIn('data-view="list"', idx)
+        self.assertIn('data-field="line"', idx)
+        self.assertIn('data-line-chip="chatgpt"', idx)
+        self.assertIn('data-line-chip="gemini"', idx)
+
+    def test_quick_tiles_have_real_dynamic_counts(self):
+        import re
+        out = self.build_many(40)
+        idx = (out / "index.html").read_text(encoding="utf-8")
+        def block(attr):
+            m = re.search(r'<button[^>]*' + attr + r'[^>]*>.*?</button>', idx, re.S)
+            self.assertIsNotNone(m, attr)
+            return m.group(0)
+        self.assertRegex(block('data-quick-band="le10"'), r'data-tile-count="le10">11<')
+        self.assertRegex(block('data-quick-verified="1"'), r'data-tile-count="verified">3<')
+        self.assertRegex(block('data-quick-band="le50"'), r'data-tile-count="le50">40<')
+        # 快捷磁贴是按钮而非跳转链接，不污染空态页的 href="c/ 检查
+
+    def test_seen_controls_and_badge_placeholder(self):
+        out = self.build_many(3)
+        idx = (out / "index.html").read_text(encoding="utf-8")
+        self.assertIn('id="hide-seen"', idx)
+        self.assertIn('id="clear-seen"', idx)
+        self.assertIn('class="badge seen-badge" hidden', idx)
+        self.assertIn('data-id="m00"', idx)
+
+    def test_card_html_structure_and_order_unified(self):
+        o = dict(id="x1", title="测试免费", line="gemini", deal_type="card_key", risk="high",
+                 price_cny=0, source="jiayl", source_url="https://jiayl.cc/a", seller="店",
+                 warranty="", duration="unknown", delivery="卡密", price_note="底价",
+                 tags=["现货已核"], notes="注意", last_seen="2026-12-25", status="active")
+        h = build.card_html(o, {"jiayl": "价引力"})
+        self.assertIn('data-id="x1"', h)
+        self.assertIn('<p class="price free">免费 <span class="price-note">底价</span></p>', h)
+        self.assertNotIn("unknown", h)  # 空/unknown 时长统一显示未注明
+        self.assertIn("未注明", h)
+        self.assertIn('class="badge seen-badge" hidden', h)
+        self.assertIn('<p class="notes muted">注意</p>', h)
+        order = ['class="badges"', 'class="title"', 'class="price', 'class="meta"',
+                 'class="tags"', 'class="notes muted"', 'class="risk-note"', 'class="card-foot"']
+        positions = [h.find(k) for k in order]
+        self.assertTrue(all(p >= 0 for p in positions), f"缺少结构片段: {positions}")
+        self.assertEqual(positions, sorted(positions), "卡片结构顺序必须与 app.js 完全一致")
+
+    def test_category_pages_prefix_pagination_and_locked_field(self):
+        import re
+        out = self.build_many(40)
+        c = (out / "c/chatgpt.html").read_text(encoding="utf-8")
+        self.assertIn('data-prefix="../"', c)
+        m = re.search(r'<main id="list">(.*?)</main>', c, re.S)
+        self.assertEqual(m.group(1).count("<article"), 20)  # chatgpt 偶数下标 0..38 共 20 条
+        self.assertIn('data-field="line" hidden', c)
+        self.assertIn('href="../index.html"', c)
+        self.assertIn('src="../assets/app.js"', c)
+        self.assertIn('href="../index.html#categories"', c)
+        idx = (out / "index.html").read_text(encoding="utf-8")
+        self.assertIn('data-prefix=""', idx)
+
+    def test_tables_wrapped_and_about_prose(self):
+        out = self.build_many(5)
+        self.assertIn('class="table-wrap"', (out / "sources.html").read_text(encoding="utf-8"))
+        self.assertIn('class="prose"', (out / "about.html").read_text(encoding="utf-8"))
+
+
+class TestAppJsContract(unittest.TestCase):
+    def test_app_js_matches_redesign_contract(self):
+        appjs = (pathlib.Path(build.ASSETS_DIR, "app.js")).read_text(encoding="utf-8")
+        for token in ('PAGE_SIZE', 'beforeend', 'aym_seen_v1', 'aym_theme', 'aym_view',
+                      'aym_hide_seen', 'data-sort', 'data-view', 'data-theme-choice',
+                      'data-quick-band', 'data-quick-verified', 'data-line-chip',
+                      'hide-seen', 'clear-seen', 'load-more', 'seen-badge', 'is-seen',
+                      'dataset.prefix', 'free_first', 'data-id=', 'class="title"'):
+            self.assertIn(token, appjs, f"app.js 缺少契约片段: {token}")
+        css = (pathlib.Path(build.ASSETS_DIR, "style.css")).read_text(encoding="utf-8")
+        for token in (':root[data-theme="dark"]', 'prefers-color-scheme', '.card.is-seen',
+                      '.seen-badge', 'view-list', 'bento-tiles', 'quick-tile', '.shell',
+                      '.table-wrap', 'focus-visible', 'prefers-reduced-motion', '.price-note'):
+            self.assertIn(token, css, f"style.css 缺少契约片段: {token}")
+
 if __name__ == "__main__":
     unittest.main()
