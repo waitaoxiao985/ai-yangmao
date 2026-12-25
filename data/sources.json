@@ -7,7 +7,7 @@
    "kind": "comparison",
    "adapter": "jiayl",
    "tier": "fixed",
-   "last_success": "2026-12-25T15:50:19+08:00",
+   "last_success": "2026-12-25T15:57:33+08:00",
    "note": "比价站，聚合多卡网报价"
   },
   {
@@ -27,7 +27,7 @@
    "kind": "shop",
    "adapter": "ai_melody",
    "tier": "fixed",
-   "last_success": "2026-12-25T15:50:19+08:00",
+   "last_success": "2026-12-25T15:57:33+08:00",
    "note": "卡密自助站；公开 API 目录（首页为 JS shell），经 commodity API(categoryId=0) 提供含价格；跳过接码/kyc/邮箱等周边"
   },
   {

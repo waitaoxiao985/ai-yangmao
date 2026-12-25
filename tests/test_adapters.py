@@ -92,3 +92,34 @@ class TestAdapters(unittest.TestCase):
         self.assertTrue(real)
         for o in real:
             self.assertFalse(adapters.AI_MELODY_SKIP.search(o["title"]), o["title"])
+
+    def test_chinese_aliases_and_mother_account(self):
+        # Round 5 裁定：反重力→antigravity（line 且 AI 口径保留）；gpt→chatgpt；母号→finished_account。
+        self.assertEqual(adapters.guess_line("反重力 ulrta 企业team版母号"), "antigravity")
+        self.assertEqual(adapters.guess_line("GPT PLUS 官方直充"), "chatgpt")
+        self.assertEqual(adapters.guess_type("企业team版母号"), "finished_account")
+        self.assertEqual(adapters.guess_type("团队版账号"), "finished_account")
+        title = "【请下预定单】反重力 ulrta 企业team版母号"
+        self.assertTrue(adapters._ai_related(title, adapters.guess_line(title)))
+        payload = {"code": 200, "data": [
+            {"id": 1084, "name": title, "price": "207.00",
+             "category": {"name": "谷歌会员"}, "tags": "成品账号"}]}
+        offers = adapters.ai_melody(json.dumps(payload), "https://ai-melody.shop/")
+        self.assertEqual(len(offers), 1)
+        self.assertEqual(offers[0]["line"], "antigravity")
+        self.assertEqual(offers[0]["deal_type"], "finished_account")
+
+    def test_default_line_override(self):
+        # Round 5 裁定：other 标题 + default_line gemini → gemini；无 default_line 保持 other。
+        t = "三个月 pro 包绑卡 过不了可退"
+        self.assertEqual(adapters.guess_line(t), "other")
+        o = adapters.make_offer(t, 7.15, "", "https://jiayl.cc/x", "comparison", default_line="gemini")
+        self.assertEqual(o["line"], "gemini")
+        o2 = adapters.make_offer(t, 7.15, "", "https://jiayl.cc/x", "comparison")
+        self.assertEqual(o2["line"], "other")
+
+    def test_jiayl_page_context_line(self):
+        # Round 5：gemini-pro 页面语境把 other 覆盖为 gemini（修复 18 条误归 other）。
+        offers = adapters.jiayl((FIX / "jiayl.html").read_text(encoding="utf-8"), CASES[0][1])
+        self.assertTrue(offers)
+        self.assertFalse(any(o["line"] == "other" for o in offers), "gemini-pro 页不应有 other")

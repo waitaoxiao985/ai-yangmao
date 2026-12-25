@@ -20,7 +20,7 @@ from urllib.parse import urljoin, urlsplit
 from lxml import html as LH
 import store
 
-# ===================== 公共助手（brief Step 5 逐字，勿改） =====================
+# ============== 公共助手（brief Step 5 逐字为基础；Round 5 控制器授权扩展见各注释） ==============
 def abs_url(base, href):
     return urljoin(base, href or "")
 
@@ -30,15 +30,17 @@ def parse_price(text):
 
 def guess_line(title):
     t = title.lower()
-    for key, kw in (("gemini", "gemini"), ("chatgpt", "chatgpt"), ("claude", "claude"),
-                    ("antigravity", "antigravity"), ("cursor", "cursor"), ("grok", "grok"),
+    # Round 5 授权扩展（超出逐字 brief）：中文别名 反重力→antigravity、别名 gpt→chatgpt。
+    for key, kw in (("gemini", "gemini"), ("chatgpt", "chatgpt"), ("chatgpt", "gpt"), ("claude", "claude"),
+                    ("antigravity", "antigravity"), ("antigravity", "反重力"), ("cursor", "cursor"), ("grok", "grok"),
                     ("midjourney", "midjourney"), ("api_relay", "api")):
         if kw in t: return key
     return "other"
 
 def guess_type(text):
     t = (text or "").lower()
-    for key, kws in (("finished_account", ("成品号", "成品", "独享号")),
+    # Round 5 授权扩展：finished_account 增「母号」（团队版/企业版母号归成品账号）。
+    for key, kws in (("finished_account", ("成品号", "成品", "独享号", "母号")),
                      ("shared_account", ("合租", "共享")),
                      ("mirror_relay", ("镜像", "relay", "中转")),
                      ("recharge", ("直充", "代充", "充值")),
@@ -47,14 +49,21 @@ def guess_type(text):
                      ("official_discount", ("教育", "学生", "优惠", "地区价")),
                      ("promo_code", ("促销码", "优惠码"))):
         if any(k in t for k in kws): return key
+    # Round 5 授权扩展：团队版/企业版 与 号/母号 组合归 finished_account（仅在上列未命中时）。
+    if ("团队版" in t or "企业版" in t) and "号" in t:
+        return "finished_account"
     return None
 
-def make_offer(title, price, price_note, url, kind, **kw):
+def make_offer(title, price, price_note, url, kind, default_line=None, **kw):
     dt = guess_type(title + " " + kw.get("delivery", ""))
     defaulted = dt is None
     if defaulted:
         dt = "card_key" if kind == "shop" else "finished_account"
-    o = dict(title=store.norm_title(title), line=guess_line(title), deal_type=dt,
+    line = guess_line(title)
+    # Round 5 授权扩展：标题判为 other 且提供页面语境 default_line 时，用语境线（修复误归 other）。
+    if line == "other" and default_line:
+        line = default_line
+    o = dict(title=store.norm_title(title), line=line, deal_type=dt,
              price_cny=price, price_note=price_note, source_url=url,
              notes="类型待人工核对" if defaulted else "")
     o.update(kw)
@@ -99,7 +108,7 @@ AI_LINES = {"gemini", "chatgpt", "claude", "antigravity", "cursor", "grok", "mid
 AI_TITLE_KEYWORDS = ("AI", "人工智能", "大模型", "GPT", "Gemini", "Claude", "Copilot", "Midjourney",
                      "Sora", "Runway", "Pika", "Kling", "可灵", "CapCut", "剪映", "muse", "Suno",
                      "Udio", "ElevenLabs", "Stable Diffusion", "Comfy", "LoRA", "绘画", "视频生成",
-                     "语音合成", "Antigravity", "Cursor", "Grok")
+                     "语音合成", "Antigravity", "反重力", "Cursor", "Grok")  # Round 5 增「反重力」（GPT 已含）
 
 def _ai_related(title, line):
     if line in AI_LINES:
@@ -115,6 +124,16 @@ def _ai_related(title, line):
     return False
 
 
+def _jiayl_default_line(base):
+    # Round 5：页面语境线（URL slug）——gemini-pro→gemini 等；覆盖标题判 other 的误归（修复 18 条）。
+    path = urlsplit(base).path.lower()
+    for kw, line in (("gemini", "gemini"), ("antigravity", "antigravity"),
+                     ("claude", "claude"), ("chatgpt", "chatgpt")):
+        if kw in path:
+            return line
+    return None
+
+
 def jiayl(text, base):
     """价引力比价页（comparison）：lxml 解析 + 校准正则逐条抽取，经 make_offer 构造。"""
     doc = LH.fromstring(text or "")
@@ -125,6 +144,7 @@ def jiayl(text, base):
             delivery_page = b
             break
     offers = []
+    default_line = _jiayl_default_line(base)  # Round 5 页面语境线
     # 站点专用抽取：按商家链接切块（内部文本工具，非 brief 逐字）。
     chunks = [c for c in re.split(JIAYL_ROW_SPLIT, text or "") if c.startswith('<a href="/merchants/')]
     for c in chunks:
@@ -152,7 +172,8 @@ def jiayl(text, base):
             if comp:
                 price_note = (price_note + " " + comp).strip()
         # 不传 delivery 给 make_offer：jiayl 行内无逐条交付文本，类型由标题判定（保留 official_trial/默认类型）。
-        o = make_offer(title, price, price_note, url, "comparison", seller=seller, duration=duration)
+        o = make_offer(title, price, price_note, url, "comparison", default_line=default_line,
+                       seller=seller, duration=duration)
         o["delivery"] = delivery_page  # 页面级交付事实（make_offer 已按标题定型，此处置字段不影响类型）
         if status:
             o["notes"] = (o["notes"] + " " + status).strip()

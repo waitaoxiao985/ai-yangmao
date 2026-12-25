@@ -131,7 +131,7 @@
  },
  {
   "title": "哈基米三个月 支持反重力",
-  "line": "other",
+  "line": "antigravity",
   "deal_type": "finished_account",
   "price_cny": 6.6,
   "source_url": "https://jiayl.cc/go/667",
@@ -183,7 +183,7 @@
  },
  {
   "title": "哈基米三个月 支持反重力",
-  "line": "other",
+  "line": "antigravity",
   "deal_type": "finished_account",
   "price_cny": 6.69,
   "source_url": "https://jiayl.cc/go/867",
@@ -807,7 +807,7 @@
  },
  {
   "title": "反重力(帮过)",
-  "line": "other",
+  "line": "antigravity",
   "deal_type": "finished_account",
   "price_cny": 33.0,
   "source_url": "https://jiayl.cc/go/724",
@@ -1015,7 +1015,7 @@
  },
  {
   "title": "反重力 pro成品账号(包反重力）带RT 质保一小时内首登！从购买时间开始计算",
-  "line": "other",
+  "line": "antigravity",
   "deal_type": "finished_account",
   "price_cny": 37.53,
   "source_url": "https://jiayl.cc/go/1423",
@@ -1727,7 +1727,7 @@
  },
  {
   "title": "反重力pro成品号3个月（带RT，随机地区，质保首登）｜已解锁全部模型｜到手即用",
-  "line": "other",
+  "line": "antigravity",
   "deal_type": "finished_account",
   "price_cny": 60.5,
   "source_url": "https://jiayl.cc/go/291",
@@ -1779,7 +1779,7 @@
  },
  {
   "title": "反重力pro成品号3个月（带RT，美区，质保首登）｜需要自己扫码验证",
-  "line": "other",
+  "line": "antigravity",
   "deal_type": "finished_account",
   "price_cny": 64.25,
   "source_url": "https://jiayl.cc/subscriptions/gemini-pro-any-account",
@@ -1913,7 +1913,7 @@
  },
  {
   "title": "反重力pro成品号3个月（带RT，美区，质保首登）｜需要自己扫码验证",
-  "line": "other",
+  "line": "antigravity",
   "deal_type": "finished_account",
   "price_cny": 66.0,
   "source_url": "https://jiayl.cc/go/293",
@@ -2039,6 +2039,14 @@
   "last_seen": "2026-12-25",
   "status": "active",
   "price_history": [
+   {
+    "date": "2026-12-25",
+    "price": 69.39
+   },
+   {
+    "date": "2026-12-25",
+    "price": 95.09
+   },
    {
     "date": "2026-12-25",
     "price": 69.39
@@ -2267,7 +2275,7 @@
  },
  {
   "title": "【高品质不易封】高质量反重力3/6个月Pro成品号 | opus5.5和4 模型全开（高品质不易封不易被dao号扫号）",
-  "line": "other",
+  "line": "antigravity",
   "deal_type": "finished_account",
   "price_cny": 77.0,
   "source_url": "https://jiayl.cc/go/167",
@@ -2293,7 +2301,7 @@
  },
  {
   "title": "可反重力首登｜3 或 6 个月｜已验证｜带 JS 和 RT｜可用 4 和 Opus 5.5",
-  "line": "other",
+  "line": "antigravity",
   "deal_type": "finished_account",
   "price_cny": 77.0,
   "source_url": "https://jiayl.cc/go/290",
@@ -2391,6 +2399,14 @@
   "last_seen": "2026-12-25",
   "status": "active",
   "price_history": [
+   {
+    "date": "2026-12-25",
+    "price": 79.67
+   },
+   {
+    "date": "2026-12-25",
+    "price": 82.5
+   },
    {
     "date": "2026-12-25",
     "price": 79.67
@@ -2515,7 +2531,7 @@
  },
  {
   "title": "反重力pro成品号3个月（带RT，随机地区，质保首登）｜已解锁全部模型｜已过二验",
-  "line": "other",
+  "line": "antigravity",
   "deal_type": "finished_account",
   "price_cny": 83.79,
   "source_url": "https://jiayl.cc/subscriptions/gemini-pro-any-account",
@@ -3760,6 +3776,14 @@
    {
     "date": "2026-12-25",
     "price": 103.39
+   },
+   {
+    "date": "2026-12-25",
+    "price": 99.2
+   },
+   {
+    "date": "2026-12-25",
+    "price": 103.39
    }
   ]
  },
@@ -3889,6 +3913,14 @@
   "last_seen": "2026-12-25",
   "status": "active",
   "price_history": [
+   {
+    "date": "2026-12-25",
+    "price": 99.89
+   },
+   {
+    "date": "2026-12-25",
+    "price": 104.13
+   },
    {
     "date": "2026-12-25",
     "price": 99.89
@@ -4227,7 +4259,7 @@
  },
  {
   "title": "【高质量】 自营全网最稳高品质反重力1年Pro成品号 | 模型全开（2h内首登质保·自动发卡）",
-  "line": "other",
+  "line": "antigravity",
   "deal_type": "finished_account",
   "price_cny": 115.5,
   "source_url": "https://jiayl.cc/go/489",
@@ -4253,7 +4285,7 @@
  },
  {
   "title": "【高质量】 自营全网最稳高品质反重力1年Pro成品号 | 模型全开（2h内首登质保·自动发卡）",
-  "line": "other",
+  "line": "antigravity",
   "deal_type": "finished_account",
   "price_cny": 115.5,
   "source_url": "https://jiayl.cc/go/272",
@@ -4279,7 +4311,7 @@
  },
  {
   "title": "【高质量】 自营全网最稳高品质反重力1年Pro成品号 | 模型全开（含2FA·2h内首登质保·自动发卡）",
-  "line": "other",
+  "line": "antigravity",
   "deal_type": "finished_account",
   "price_cny": 115.5,
   "source_url": "https://jiayl.cc/go/142",
@@ -4305,7 +4337,7 @@
  },
  {
   "title": "【高质量】 自营全网最稳高品质反重力1年Pro成品号 | 模型全开（2h内首登质保·自动发卡）",
-  "line": "other",
+  "line": "antigravity",
   "deal_type": "finished_account",
   "price_cny": 115.5,
   "source_url": "https://jiayl.cc/go/473",
@@ -4597,7 +4629,7 @@
  },
  {
   "title": "高质量反重力2年Pro成品号 | 模型全开（含2FA·2h内首登质保·自动发卡）",
-  "line": "other",
+  "line": "antigravity",
   "deal_type": "finished_account",
   "price_cny": 176.0,
   "source_url": "https://jiayl.cc/go/136",
@@ -4623,7 +4655,7 @@
  },
  {
   "title": "【马上绝版】日区学生pro成品号 已过学生认证 已过反重力 带RT 已订阅首月",
-  "line": "other",
+  "line": "antigravity",
   "deal_type": "finished_account",
   "price_cny": 187.1,
   "source_url": "https://jiayl.cc/subscriptions/gemini-pro-any-account",
@@ -4705,7 +4737,7 @@
  },
  {
   "title": "【需预定｜反重力尊享款】反重力Pro 3个月独享｜1对1人工协助登录配置 包正常使用+30天掉号补发1次（急用勿拍）",
-  "line": "other",
+  "line": "antigravity",
   "deal_type": "finished_account",
   "price_cny": 272.8,
   "source_url": "https://jiayl.cc/go/3263",
@@ -4865,7 +4897,7 @@
  },
  {
   "title": "Google AI Pixel Pro 成品号（27年5月到期）｜带RT·实测可用反重力",
-  "line": "other",
+  "line": "antigravity",
   "deal_type": "finished_account",
   "price_cny": 128.0,
   "source_url": "https://jiayl.cc/go/2851",
@@ -4945,7 +4977,7 @@
  },
  {
   "title": "GPT PLUS【官方直充｜月卡｜质保30天订阅】",
-  "line": "other",
+  "line": "chatgpt",
   "deal_type": "recharge",
   "price_cny": 110.0,
   "source_url": "https://ai-melody.shop/#commodity-51",
@@ -5474,7 +5506,7 @@
  },
  {
   "title": "GPT GO 官方直充月卡【真实付费开通！保证正规充值】",
-  "line": "other",
+  "line": "chatgpt",
   "deal_type": "recharge",
   "price_cny": 35.0,
   "source_url": "https://ai-melody.shop/#commodity-152",
