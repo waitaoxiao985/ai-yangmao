@@ -9,7 +9,8 @@
 现实可达性（2026-12-25 实测，详见 task-4-report.md）：
   jiayl      200，公开比价页；仅采集 #obl 参与排名的报价并逐条核验商家端库存，
              排除 #exl「不参与排名的报价」（缺货/超期未核验/费用未知/更贵重复 SKU）。
-  ai_melody  首页为 JS 壳；公开目录经 /user/api/index/commodity?categoryId=0 提供（含价格）→ 解析该 JSON。
+  ai_melody  异次元发卡：公开目录 API /user/api/index/commodity?categoryId=0 提供价格与库存；
+             商品真实详情页为 /item/<id>（剔除已售罄/停售/隐藏项）。
   parity     robots.txt 对 * 全站 Disallow: / → 不采集，返回 []（live 记 robots 失败）。
   suzhe      /store 与首页 / 均 Cloudflare 403 挑战（2026-12-25 探测）→ 无公开目录，返回 []。
   hh8        TLS 握手被切断（UNEXPECTED_EOF，直连/代理均失败）→ 无公开内容，返回 []。
@@ -215,8 +216,34 @@ def jiayl(text, base):
     return offers
 
 
+AI_MELODY_OUT_STOCK_TEXT = ("已售罄", "缺货", "售罄")
+
+
+def _melody_deal_type(title, tag_str):
+    """按 异次元发卡 标题与 tags 判断交付类型（优先级：成品 > 卡密/CDK > 直充 > 账号/普号）。"""
+    tl = (title or "").lower()
+    ts = (tag_str or "").lower()
+    if any(k in (title or "") for k in ("成品号", "成品", "独享号", "母号")) or "成品" in ts:
+        return "finished_account", "商家提供成品账号"
+    if re.search(r"cdk|卡密|卡券|兑换码", tl):
+        return "card_key", "卡密/CDK 自助交付"
+    if any(k in (title or "") for k in ("直充", "代充", "充值", "代开通", "官方订阅")) or "充值" in ts:
+        return "recharge", "商家直充/代充"
+    if any(k in (title or "") for k in ("账号", "普号")) or "账号" in ts:
+        return "finished_account", "商家提供成品账号"
+    guessed = guess_type(title + " " + (tag_str or ""))
+    if guessed:
+        return guessed, "见商品页说明"
+    return "card_key", "见商品页说明"
+
+
 def ai_melody(text, base):
-    """April-Melody-AI（shop）：解析公开目录 API JSON；周边/AI 口径过滤后经 make_offer 构造。"""
+    """April-Melody-AI（异次元发卡 shop）：公开目录 API 解析，剔除缺货/停售/隐藏项并生成真实 /item/<id> 链接。
+
+    注意：源站商品页 URL 是 https://<host>/item/<id>（服务端渲染 200、title 与商品一致），
+    绝不使用旧版猜测的 #commodity-<id> 哈希（点击只会落在首页而非该商品）。
+    stock_state=0 或 stock='已售罄'、status=0（停售）、hide=1（隐藏）、无 id 的商品不上架。
+    """
     try:
         payload = json.loads(text)
     except (ValueError, TypeError):
@@ -230,6 +257,14 @@ def ai_melody(text, base):
     for it in items:
         if not isinstance(it, dict):
             continue
+        iid = it.get("id")
+        if iid in (None, ""):
+            continue
+        # 缺货 / 停售 / 隐藏 一律不上架（兼容测试 fixture 中未显式给出 stock_state 的项）
+        stock = clean(str(it.get("stock") or ""))
+        if it.get("stock_state") == 0 or it.get("status") == 0 or it.get("hide") == 1 \
+                or stock in AI_MELODY_OUT_STOCK_TEXT:
+            continue
         title = clean(it.get("name", ""))
         if not title:
             continue
@@ -239,12 +274,17 @@ def ai_melody(text, base):
         if not _ai_related(title, guess_line(title)):
             continue
         price, price_note = parse_price(str(it.get("user_price") or it.get("price") or ""))
-        url = f"{origin}/#commodity-{it.get('id')}"
+        if price <= 0:
+            continue
+        url = f"{origin}/item/{iid}"
         tag_list = it.get("tags_list") or ([t.strip() for t in tags.split(",") if t.strip()] if tags else [])
+        tag_str = " ".join(tag_list) if tag_list else str(tags)
+        dt, delivery = _melody_deal_type(title, tag_str)
         o = make_offer(title, price, price_note, url, "shop", tags=tag_list)
-        stock = clean(str(it.get("stock") or ""))
-        if stock:
-            o["notes"] = (o["notes"] + " 库存:" + stock).strip()
+        o["deal_type"] = dt
+        o["delivery"] = delivery
+        # 不展示内部开发备注「类型待人工核对」，只展示真实的库存状态
+        o["notes"] = f"库存:{stock}" if stock else ""
         offers.append(o)
     return offers
 

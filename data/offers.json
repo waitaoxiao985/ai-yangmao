@@ -1,646 +1,5 @@
 [
  {
-  "title": "Claude pro【官方直充｜月卡｜风控变低，但请看清楚商品介绍】",
-  "line": "claude",
-  "deal_type": "recharge",
-  "price_cny": 142.0,
-  "source_url": "https://ai-melody.shop/#commodity-46",
-  "tags": [
-   "官方充值"
-  ],
-  "notes": "库存:一般",
-  "source": "ai_melody",
-  "risk": "medium",
-  "seller": "",
-  "warranty": "未注明",
-  "duration": "unknown",
-  "delivery": "",
-  "price_note": "",
-  "id": "32b86eb56a83",
-  "first_seen": "2026-12-25",
-  "last_seen": "2026-12-25",
-  "status": "active",
-  "price_history": [
-   {
-    "date": "2026-12-25",
-    "price": 142.0
-   }
-  ]
- },
- {
-  "title": "GPT PLUS【官方直充｜月卡｜质保30天订阅】",
-  "line": "chatgpt",
-  "deal_type": "recharge",
-  "price_cny": 110.0,
-  "source_url": "https://ai-melody.shop/#commodity-51",
-  "tags": [],
-  "notes": "库存:非常多",
-  "source": "ai_melody",
-  "risk": "medium",
-  "seller": "",
-  "warranty": "未注明",
-  "duration": "unknown",
-  "delivery": "",
-  "price_note": "",
-  "id": "1ab70ba0d301",
-  "first_seen": "2026-12-25",
-  "last_seen": "2026-12-25",
-  "status": "active",
-  "price_history": [
-   {
-    "date": "2026-12-25",
-    "price": 110.0
-   }
-  ]
- },
- {
-  "title": "GROK 专属普号（没有会员的普通号 适合用来开通 grok 会员）",
-  "line": "grok",
-  "deal_type": "card_key",
-  "price_cny": 5.8,
-  "source_url": "https://ai-melody.shop/#commodity-285",
-  "tags": [
-   "成品账号"
-  ],
-  "notes": "类型待人工核对 库存:非常多",
-  "source": "ai_melody",
-  "risk": "medium",
-  "seller": "",
-  "warranty": "未注明",
-  "duration": "unknown",
-  "delivery": "",
-  "price_note": "",
-  "id": "aef49c4b12ca",
-  "first_seen": "2026-12-25",
-  "last_seen": "2026-12-25",
-  "status": "active",
-  "price_history": [
-   {
-    "date": "2026-12-25",
-    "price": 5.8
-   }
-  ]
- },
- {
-  "title": "muse成品账号｜10/300亿额度｜仅质保发货后1小时内",
-  "line": "other",
-  "deal_type": "finished_account",
-  "price_cny": 7.8,
-  "source_url": "https://ai-melody.shop/#commodity-442",
-  "tags": [
-   "成品账号"
-  ],
-  "notes": "库存:即将售罄",
-  "source": "ai_melody",
-  "risk": "high",
-  "seller": "",
-  "warranty": "未注明",
-  "duration": "unknown",
-  "delivery": "",
-  "price_note": "",
-  "id": "c94d86b7fad2",
-  "first_seen": "2026-12-25",
-  "last_seen": "2026-12-25",
-  "status": "active",
-  "price_history": [
-   {
-    "date": "2026-12-25",
-    "price": 7.8
-   }
-  ]
- },
- {
-  "title": "Grok·X推特·Cursor 8 美刀三合一订阅 Plus 月卡",
-  "line": "cursor",
-  "deal_type": "card_key",
-  "price_cny": 54.0,
-  "source_url": "https://ai-melody.shop/#commodity-499",
-  "tags": [
-   "官方充值"
-  ],
-  "notes": "类型待人工核对 库存:充足",
-  "source": "ai_melody",
-  "risk": "medium",
-  "seller": "",
-  "warranty": "未注明",
-  "duration": "unknown",
-  "delivery": "",
-  "price_note": "",
-  "id": "05923229123f",
-  "first_seen": "2026-12-25",
-  "last_seen": "2026-12-25",
-  "status": "active",
-  "price_history": [
-   {
-    "date": "2026-12-25",
-    "price": 54.0
-   }
-  ]
- },
- {
-  "title": "Grok·X·Cursor 三合一订阅 30美刀 Premium 月卡",
-  "line": "cursor",
-  "deal_type": "card_key",
-  "price_cny": 207.0,
-  "source_url": "https://ai-melody.shop/#commodity-501",
-  "tags": [
-   "官方充值"
-  ],
-  "notes": "类型待人工核对 库存:充足",
-  "source": "ai_melody",
-  "risk": "medium",
-  "seller": "",
-  "warranty": "未注明",
-  "duration": "unknown",
-  "delivery": "",
-  "price_note": "",
-  "id": "c6ae33611536",
-  "first_seen": "2026-12-25",
-  "last_seen": "2026-12-25",
-  "status": "active",
-  "price_history": [
-   {
-    "date": "2026-12-25",
-    "price": 207.0
-   }
-  ]
- },
- {
-  "title": "🔥Gemini正规充值pro1个月成品账号（ 反重力封禁可换，可用最新模型）",
-  "line": "gemini",
-  "deal_type": "finished_account",
-  "price_cny": 92.0,
-  "source_url": "https://ai-melody.shop/#commodity-513",
-  "tags": [
-   "1210已降价"
-  ],
-  "notes": "库存:非常多",
-  "source": "ai_melody",
-  "risk": "high",
-  "seller": "",
-  "warranty": "未注明",
-  "duration": "unknown",
-  "delivery": "",
-  "price_note": "",
-  "id": "14292ced26fb",
-  "first_seen": "2026-12-25",
-  "last_seen": "2026-12-25",
-  "status": "active",
-  "price_history": [
-   {
-    "date": "2026-12-25",
-    "price": 92.0
-   }
-  ]
- },
- {
-  "title": "CapCut（国际剪映）个人版 pro 账号 1 个月会员",
-  "line": "other",
-  "deal_type": "card_key",
-  "price_cny": 10.0,
-  "source_url": "https://ai-melody.shop/#commodity-515",
-  "tags": [
-   "成品账号"
-  ],
-  "notes": "类型待人工核对 库存:即将售罄",
-  "source": "ai_melody",
-  "risk": "medium",
-  "seller": "",
-  "warranty": "未注明",
-  "duration": "unknown",
-  "delivery": "",
-  "price_note": "",
-  "id": "5d165e985e3d",
-  "first_seen": "2026-12-25",
-  "last_seen": "2026-12-25",
-  "status": "active",
-  "price_history": [
-   {
-    "date": "2026-12-25",
-    "price": 10.0
-   }
-  ]
- },
- {
-  "title": "Claude pro 1个月官方直充免k美区成品账号（稳定）",
-  "line": "claude",
-  "deal_type": "finished_account",
-  "price_cny": 258.0,
-  "source_url": "https://ai-melody.shop/#commodity-597",
-  "tags": [
-   "成品账号",
-   "官方充值"
-  ],
-  "notes": "库存:一般",
-  "source": "ai_melody",
-  "risk": "high",
-  "seller": "",
-  "warranty": "未注明",
-  "duration": "unknown",
-  "delivery": "",
-  "price_note": "",
-  "id": "c01552c4b9b1",
-  "first_seen": "2026-12-25",
-  "last_seen": "2026-12-25",
-  "status": "active",
-  "price_history": [
-   {
-    "date": "2026-12-25",
-    "price": 258.0
-   }
-  ]
- },
- {
-  "title": "grok 一个月 plus 成品账号（质保7天）",
-  "line": "grok",
-  "deal_type": "finished_account",
-  "price_cny": 43.0,
-  "source_url": "https://ai-melody.shop/#commodity-1089",
-  "tags": [
-   "成品账号"
-  ],
-  "notes": "库存:即将售罄",
-  "source": "ai_melody",
-  "risk": "high",
-  "seller": "",
-  "warranty": "未注明",
-  "duration": "unknown",
-  "delivery": "",
-  "price_note": "",
-  "id": "291f14a8aa11",
-  "first_seen": "2026-12-25",
-  "last_seen": "2026-12-25",
-  "status": "active",
-  "price_history": [
-   {
-    "date": "2026-12-25",
-    "price": 43.0
-   }
-  ]
- },
- {
-  "title": "Super Grok 3月 CDK （旧版丨非3合1）仅Grok 用不了cursor和推特会员",
-  "line": "cursor",
-  "deal_type": "card_key",
-  "price_cny": 270.0,
-  "source_url": "https://ai-melody.shop/#commodity-1119",
-  "tags": [
-   "官方充值"
-  ],
-  "notes": "类型待人工核对 库存:一般",
-  "source": "ai_melody",
-  "risk": "medium",
-  "seller": "",
-  "warranty": "未注明",
-  "duration": "unknown",
-  "delivery": "",
-  "price_note": "",
-  "id": "a9f16aabbcf1",
-  "first_seen": "2026-12-25",
-  "last_seen": "2026-12-25",
-  "status": "active",
-  "price_history": [
-   {
-    "date": "2026-12-25",
-    "price": 270.0
-   }
-  ]
- },
- {
-  "title": "Claude MAX5x/20x IOS 渠道官方订阅到你账号【 cdk自动充值】",
-  "line": "claude",
-  "deal_type": "recharge",
-  "price_cny": 778.0,
-  "source_url": "https://ai-melody.shop/#commodity-127",
-  "tags": [],
-  "notes": "库存:即将售罄",
-  "source": "ai_melody",
-  "risk": "medium",
-  "seller": "",
-  "warranty": "未注明",
-  "duration": "unknown",
-  "delivery": "",
-  "price_note": "",
-  "id": "574b63dee8af",
-  "first_seen": "2026-12-25",
-  "last_seen": "2026-12-25",
-  "status": "active",
-  "price_history": [
-   {
-    "date": "2026-12-25",
-    "price": 778.0
-   }
-  ]
- },
- {
-  "title": "ChatGPT 5X 100 美刀官方充值",
-  "line": "chatgpt",
-  "deal_type": "recharge",
-  "price_cny": 598.0,
-  "source_url": "https://ai-melody.shop/#commodity-267",
-  "tags": [
-   "官方充值"
-  ],
-  "notes": "库存:非常多",
-  "source": "ai_melody",
-  "risk": "medium",
-  "seller": "",
-  "warranty": "未注明",
-  "duration": "unknown",
-  "delivery": "",
-  "price_note": "",
-  "id": "481dc452d3fc",
-  "first_seen": "2026-12-25",
-  "last_seen": "2026-12-25",
-  "status": "active",
-  "price_history": [
-   {
-    "date": "2026-12-25",
-    "price": 598.0
-   }
-  ]
- },
- {
-  "title": "Kling可灵 AI Standard 账号 1 个月 — 660–1000 积分（质保 2 天）",
-  "line": "other",
-  "deal_type": "card_key",
-  "price_cny": 45.0,
-  "source_url": "https://ai-melody.shop/#commodity-752",
-  "tags": [
-   "成品账号"
-  ],
-  "notes": "类型待人工核对 库存:即将售罄",
-  "source": "ai_melody",
-  "risk": "medium",
-  "seller": "",
-  "warranty": "未注明",
-  "duration": "unknown",
-  "delivery": "",
-  "price_note": "",
-  "id": "5eef970a26d4",
-  "first_seen": "2026-12-25",
-  "last_seen": "2026-12-25",
-  "status": "active",
-  "price_history": [
-   {
-    "date": "2026-12-25",
-    "price": 45.0
-   }
-  ]
- },
- {
-  "title": "Gemini Pro代开通",
-  "line": "gemini",
-  "deal_type": "card_key",
-  "price_cny": 110.0,
-  "source_url": "https://ai-melody.shop/#commodity-1039",
-  "tags": [
-   "官方充值"
-  ],
-  "notes": "类型待人工核对 库存:充足",
-  "source": "ai_melody",
-  "risk": "medium",
-  "seller": "",
-  "warranty": "未注明",
-  "duration": "unknown",
-  "delivery": "",
-  "price_note": "",
-  "id": "7723fcaa6118",
-  "first_seen": "2026-12-25",
-  "last_seen": "2026-12-25",
-  "status": "active",
-  "price_history": [
-   {
-    "date": "2026-12-25",
-    "price": 110.0
-   }
-  ]
- },
- {
-  "title": "【请下预定单】反重力 ulrta 企业team版母号 5x 额度（包反重力首登）",
-  "line": "antigravity",
-  "deal_type": "finished_account",
-  "price_cny": 558.0,
-  "source_url": "https://ai-melody.shop/#commodity-1084",
-  "tags": [
-   "成品账号"
-  ],
-  "notes": "库存:一般",
-  "source": "ai_melody",
-  "risk": "high",
-  "seller": "",
-  "warranty": "未注明",
-  "duration": "unknown",
-  "delivery": "",
-  "price_note": "",
-  "id": "200deb3f83a5",
-  "first_seen": "2026-12-25",
-  "last_seen": "2026-12-25",
-  "status": "active",
-  "price_history": [
-   {
-    "date": "2026-12-25",
-    "price": 558.0
-   }
-  ]
- },
- {
-  "title": "ChatGPT 200 美刀官方充值",
-  "line": "chatgpt",
-  "deal_type": "recharge",
-  "price_cny": 988.0,
-  "source_url": "https://ai-melody.shop/#commodity-268",
-  "tags": [
-   "官方充值"
-  ],
-  "notes": "库存:非常多",
-  "source": "ai_melody",
-  "risk": "medium",
-  "seller": "",
-  "warranty": "未注明",
-  "duration": "unknown",
-  "delivery": "",
-  "price_note": "",
-  "id": "19a996785c9b",
-  "first_seen": "2026-12-25",
-  "last_seen": "2026-12-25",
-  "status": "active",
-  "price_history": [
-   {
-    "date": "2026-12-25",
-    "price": 988.0
-   }
-  ]
- },
- {
-  "title": "Grok·X·Cursor 三合一订阅 100美刀 Super 月卡",
-  "line": "cursor",
-  "deal_type": "card_key",
-  "price_cny": 668.0,
-  "source_url": "https://ai-melody.shop/#commodity-502",
-  "tags": [
-   "官方充值"
-  ],
-  "notes": "类型待人工核对 库存:充足",
-  "source": "ai_melody",
-  "risk": "medium",
-  "seller": "",
-  "warranty": "未注明",
-  "duration": "unknown",
-  "delivery": "",
-  "price_note": "",
-  "id": "c7e18453b6d8",
-  "first_seen": "2026-12-25",
-  "last_seen": "2026-12-25",
-  "status": "active",
-  "price_history": [
-   {
-    "date": "2026-12-25",
-    "price": 668.0
-   }
-  ]
- },
- {
-  "title": "最新ChatGPT 50X 500 美刀官方充值",
-  "line": "chatgpt",
-  "deal_type": "recharge",
-  "price_cny": 2968.0,
-  "source_url": "https://ai-melody.shop/#commodity-348",
-  "tags": [
-   "官方充值"
-  ],
-  "notes": "库存:非常多",
-  "source": "ai_melody",
-  "risk": "medium",
-  "seller": "",
-  "warranty": "未注明",
-  "duration": "unknown",
-  "delivery": "",
-  "price_note": "",
-  "id": "3d31b0ee283f",
-  "first_seen": "2026-12-25",
-  "last_seen": "2026-12-25",
-  "status": "active",
-  "price_history": [
-   {
-    "date": "2026-12-25",
-    "price": 2968.0
-   }
-  ]
- },
- {
-  "title": "Grok·X·Cursor 三合一订阅 200美刀 Ultra 月卡",
-  "line": "cursor",
-  "deal_type": "card_key",
-  "price_cny": 1288.0,
-  "source_url": "https://ai-melody.shop/#commodity-503",
-  "tags": [
-   "官方充值"
-  ],
-  "notes": "类型待人工核对 库存:充足",
-  "source": "ai_melody",
-  "risk": "medium",
-  "seller": "",
-  "warranty": "未注明",
-  "duration": "unknown",
-  "delivery": "",
-  "price_note": "",
-  "id": "310d760bd858",
-  "first_seen": "2026-12-25",
-  "last_seen": "2026-12-25",
-  "status": "active",
-  "price_history": [
-   {
-    "date": "2026-12-25",
-    "price": 1288.0
-   }
-  ]
- },
- {
-  "title": "GPT GO 官方直充月卡【真实付费开通！保证正规充值】",
-  "line": "chatgpt",
-  "deal_type": "recharge",
-  "price_cny": 35.0,
-  "source_url": "https://ai-melody.shop/#commodity-152",
-  "tags": [
-   "官方充值"
-  ],
-  "notes": "库存:非常多",
-  "source": "ai_melody",
-  "risk": "medium",
-  "seller": "",
-  "warranty": "未注明",
-  "duration": "unknown",
-  "delivery": "",
-  "price_note": "",
-  "id": "1ebb22d8e477",
-  "first_seen": "2026-12-25",
-  "last_seen": "2026-12-25",
-  "status": "active",
-  "price_history": [
-   {
-    "date": "2026-12-25",
-    "price": 35.0
-   }
-  ]
- },
- {
-  "title": "ChatGPT 年PLUS会员 官方代充值",
-  "line": "chatgpt",
-  "deal_type": "recharge",
-  "price_cny": 1278.0,
-  "source_url": "https://ai-melody.shop/#commodity-269",
-  "tags": [
-   "官方充值"
-  ],
-  "notes": "库存:已售罄",
-  "source": "ai_melody",
-  "risk": "medium",
-  "seller": "",
-  "warranty": "未注明",
-  "duration": "unknown",
-  "delivery": "",
-  "price_note": "",
-  "id": "386426db228a",
-  "first_seen": "2026-12-25",
-  "last_seen": "2026-12-25",
-  "status": "active",
-  "price_history": [
-   {
-    "date": "2026-12-25",
-    "price": 1278.0
-   }
-  ]
- },
- {
-  "title": "ChatGPT的Codex 点数充值（下单后卡密自助充值）",
-  "line": "chatgpt",
-  "deal_type": "recharge",
-  "price_cny": 90.0,
-  "source_url": "https://ai-melody.shop/#commodity-510",
-  "tags": [
-   "官方充值"
-  ],
-  "notes": "库存:充足",
-  "source": "ai_melody",
-  "risk": "medium",
-  "seller": "",
-  "warranty": "未注明",
-  "duration": "unknown",
-  "delivery": "",
-  "price_note": "",
-  "id": "20e08d7ec58a",
-  "first_seen": "2026-12-25",
-  "last_seen": "2026-12-25",
-  "status": "active",
-  "price_history": [
-   {
-    "date": "2026-12-25",
-    "price": 90.0
-   }
-  ]
- },
- {
   "title": "【反重力】美区尖货 Antigravity 带RT 已过二验 2FA 成品号 谷歌 Google",
   "line": "antigravity",
   "deal_type": "finished_account",
@@ -695,6 +54,643 @@
    {
     "date": "2026-12-25",
     "price": 63.8
+   }
+  ]
+ },
+ {
+  "title": "Claude pro【官方直充｜月卡｜风控变低，但请看清楚商品介绍】",
+  "line": "claude",
+  "deal_type": "recharge",
+  "price_cny": 142.0,
+  "price_note": "",
+  "source_url": "https://ai-melody.shop/item/46",
+  "notes": "库存:即将售罄",
+  "tags": [
+   "官方充值",
+   "现货已核"
+  ],
+  "delivery": "商家直充/代充",
+  "source": "ai_melody",
+  "risk": "medium",
+  "seller": "",
+  "warranty": "未注明",
+  "duration": "unknown",
+  "id": "d89a7c9d44c5",
+  "first_seen": "2026-12-25",
+  "last_seen": "2026-12-25",
+  "status": "active",
+  "price_history": [
+   {
+    "date": "2026-12-25",
+    "price": 142.0
+   }
+  ]
+ },
+ {
+  "title": "GPT PLUS【官方直充｜月卡｜质保30天订阅】",
+  "line": "chatgpt",
+  "deal_type": "recharge",
+  "price_cny": 110.0,
+  "price_note": "",
+  "source_url": "https://ai-melody.shop/item/51",
+  "notes": "库存:非常多",
+  "tags": [
+   "现货已核"
+  ],
+  "delivery": "商家直充/代充",
+  "source": "ai_melody",
+  "risk": "medium",
+  "seller": "",
+  "warranty": "未注明",
+  "duration": "unknown",
+  "id": "d0bcc38378c4",
+  "first_seen": "2026-12-25",
+  "last_seen": "2026-12-25",
+  "status": "active",
+  "price_history": [
+   {
+    "date": "2026-12-25",
+    "price": 110.0
+   }
+  ]
+ },
+ {
+  "title": "GROK 专属普号（没有会员的普通号 适合用来开通 grok 会员）",
+  "line": "grok",
+  "deal_type": "finished_account",
+  "price_cny": 5.8,
+  "price_note": "",
+  "source_url": "https://ai-melody.shop/item/285",
+  "notes": "库存:非常多",
+  "tags": [
+   "成品账号",
+   "现货已核"
+  ],
+  "delivery": "商家提供成品账号",
+  "source": "ai_melody",
+  "risk": "high",
+  "seller": "",
+  "warranty": "未注明",
+  "duration": "unknown",
+  "id": "812da6bb95c8",
+  "first_seen": "2026-12-25",
+  "last_seen": "2026-12-25",
+  "status": "active",
+  "price_history": [
+   {
+    "date": "2026-12-25",
+    "price": 5.8
+   }
+  ]
+ },
+ {
+  "title": "muse成品账号｜10/300亿额度｜仅质保发货后1小时内",
+  "line": "other",
+  "deal_type": "finished_account",
+  "price_cny": 7.8,
+  "price_note": "",
+  "source_url": "https://ai-melody.shop/item/442",
+  "notes": "库存:即将售罄",
+  "tags": [
+   "成品账号",
+   "现货已核"
+  ],
+  "delivery": "商家提供成品账号",
+  "source": "ai_melody",
+  "risk": "high",
+  "seller": "",
+  "warranty": "未注明",
+  "duration": "unknown",
+  "id": "26098ed8a1b0",
+  "first_seen": "2026-12-25",
+  "last_seen": "2026-12-25",
+  "status": "active",
+  "price_history": [
+   {
+    "date": "2026-12-25",
+    "price": 7.8
+   }
+  ]
+ },
+ {
+  "title": "Grok·X推特·Cursor 8 美刀三合一订阅 Plus 月卡",
+  "line": "cursor",
+  "deal_type": "recharge",
+  "price_cny": 54.0,
+  "price_note": "",
+  "source_url": "https://ai-melody.shop/item/499",
+  "notes": "库存:充足",
+  "tags": [
+   "官方充值",
+   "现货已核"
+  ],
+  "delivery": "商家直充/代充",
+  "source": "ai_melody",
+  "risk": "medium",
+  "seller": "",
+  "warranty": "未注明",
+  "duration": "unknown",
+  "id": "7112ac9bd4e4",
+  "first_seen": "2026-12-25",
+  "last_seen": "2026-12-25",
+  "status": "active",
+  "price_history": [
+   {
+    "date": "2026-12-25",
+    "price": 54.0
+   }
+  ]
+ },
+ {
+  "title": "Grok·X·Cursor 三合一订阅 30美刀 Premium 月卡",
+  "line": "cursor",
+  "deal_type": "recharge",
+  "price_cny": 207.0,
+  "price_note": "",
+  "source_url": "https://ai-melody.shop/item/501",
+  "notes": "库存:充足",
+  "tags": [
+   "官方充值",
+   "现货已核"
+  ],
+  "delivery": "商家直充/代充",
+  "source": "ai_melody",
+  "risk": "medium",
+  "seller": "",
+  "warranty": "未注明",
+  "duration": "unknown",
+  "id": "707aea5433bd",
+  "first_seen": "2026-12-25",
+  "last_seen": "2026-12-25",
+  "status": "active",
+  "price_history": [
+   {
+    "date": "2026-12-25",
+    "price": 207.0
+   }
+  ]
+ },
+ {
+  "title": "🔥Gemini正规充值pro1个月成品账号（ 反重力封禁可换，可用最新模型）",
+  "line": "gemini",
+  "deal_type": "finished_account",
+  "price_cny": 92.0,
+  "price_note": "",
+  "source_url": "https://ai-melody.shop/item/513",
+  "notes": "库存:非常多",
+  "tags": [
+   "1210已降价",
+   "现货已核"
+  ],
+  "delivery": "商家提供成品账号",
+  "source": "ai_melody",
+  "risk": "high",
+  "seller": "",
+  "warranty": "未注明",
+  "duration": "unknown",
+  "id": "9f4aebd0b36b",
+  "first_seen": "2026-12-25",
+  "last_seen": "2026-12-25",
+  "status": "active",
+  "price_history": [
+   {
+    "date": "2026-12-25",
+    "price": 92.0
+   }
+  ]
+ },
+ {
+  "title": "CapCut（国际剪映）个人版 pro 账号 1 个月会员",
+  "line": "other",
+  "deal_type": "finished_account",
+  "price_cny": 10.0,
+  "price_note": "",
+  "source_url": "https://ai-melody.shop/item/515",
+  "notes": "库存:即将售罄",
+  "tags": [
+   "成品账号",
+   "现货已核"
+  ],
+  "delivery": "商家提供成品账号",
+  "source": "ai_melody",
+  "risk": "high",
+  "seller": "",
+  "warranty": "未注明",
+  "duration": "unknown",
+  "id": "004a27942db6",
+  "first_seen": "2026-12-25",
+  "last_seen": "2026-12-25",
+  "status": "active",
+  "price_history": [
+   {
+    "date": "2026-12-25",
+    "price": 10.0
+   }
+  ]
+ },
+ {
+  "title": "Claude pro 1个月官方直充免k美区成品账号（稳定）",
+  "line": "claude",
+  "deal_type": "finished_account",
+  "price_cny": 258.0,
+  "price_note": "",
+  "source_url": "https://ai-melody.shop/item/597",
+  "notes": "库存:即将售罄",
+  "tags": [
+   "成品账号",
+   "官方充值",
+   "现货已核"
+  ],
+  "delivery": "商家提供成品账号",
+  "source": "ai_melody",
+  "risk": "high",
+  "seller": "",
+  "warranty": "未注明",
+  "duration": "unknown",
+  "id": "58bcda345b79",
+  "first_seen": "2026-12-25",
+  "last_seen": "2026-12-25",
+  "status": "active",
+  "price_history": [
+   {
+    "date": "2026-12-25",
+    "price": 258.0
+   }
+  ]
+ },
+ {
+  "title": "grok 一个月 plus 成品账号（质保7天）",
+  "line": "grok",
+  "deal_type": "finished_account",
+  "price_cny": 43.0,
+  "price_note": "",
+  "source_url": "https://ai-melody.shop/item/1089",
+  "notes": "库存:即将售罄",
+  "tags": [
+   "成品账号",
+   "现货已核"
+  ],
+  "delivery": "商家提供成品账号",
+  "source": "ai_melody",
+  "risk": "high",
+  "seller": "",
+  "warranty": "未注明",
+  "duration": "unknown",
+  "id": "cb91b410068f",
+  "first_seen": "2026-12-25",
+  "last_seen": "2026-12-25",
+  "status": "active",
+  "price_history": [
+   {
+    "date": "2026-12-25",
+    "price": 43.0
+   }
+  ]
+ },
+ {
+  "title": "Super Grok 3月 CDK （旧版丨非3合1）仅Grok 用不了cursor和推特会员",
+  "line": "cursor",
+  "deal_type": "card_key",
+  "price_cny": 270.0,
+  "price_note": "",
+  "source_url": "https://ai-melody.shop/item/1119",
+  "notes": "库存:一般",
+  "tags": [
+   "官方充值",
+   "现货已核"
+  ],
+  "delivery": "卡密/CDK 自助交付",
+  "source": "ai_melody",
+  "risk": "medium",
+  "seller": "",
+  "warranty": "未注明",
+  "duration": "unknown",
+  "id": "dfdc30c62740",
+  "first_seen": "2026-12-25",
+  "last_seen": "2026-12-25",
+  "status": "active",
+  "price_history": [
+   {
+    "date": "2026-12-25",
+    "price": 270.0
+   }
+  ]
+ },
+ {
+  "title": "Claude MAX5x/20x IOS 渠道官方订阅到你账号【 cdk自动充值】",
+  "line": "claude",
+  "deal_type": "card_key",
+  "price_cny": 778.0,
+  "price_note": "",
+  "source_url": "https://ai-melody.shop/item/127",
+  "notes": "库存:即将售罄",
+  "tags": [
+   "现货已核"
+  ],
+  "delivery": "卡密/CDK 自助交付",
+  "source": "ai_melody",
+  "risk": "medium",
+  "seller": "",
+  "warranty": "未注明",
+  "duration": "unknown",
+  "id": "142aa72b2930",
+  "first_seen": "2026-12-25",
+  "last_seen": "2026-12-25",
+  "status": "active",
+  "price_history": [
+   {
+    "date": "2026-12-25",
+    "price": 778.0
+   }
+  ]
+ },
+ {
+  "title": "ChatGPT 5X 100 美刀官方充值",
+  "line": "chatgpt",
+  "deal_type": "recharge",
+  "price_cny": 598.0,
+  "price_note": "",
+  "source_url": "https://ai-melody.shop/item/267",
+  "notes": "库存:非常多",
+  "tags": [
+   "官方充值",
+   "现货已核"
+  ],
+  "delivery": "商家直充/代充",
+  "source": "ai_melody",
+  "risk": "medium",
+  "seller": "",
+  "warranty": "未注明",
+  "duration": "unknown",
+  "id": "3f6c8a43c14f",
+  "first_seen": "2026-12-25",
+  "last_seen": "2026-12-25",
+  "status": "active",
+  "price_history": [
+   {
+    "date": "2026-12-25",
+    "price": 598.0
+   }
+  ]
+ },
+ {
+  "title": "Kling可灵 AI Standard 账号 1 个月 — 660–1000 积分（质保 2 天）",
+  "line": "other",
+  "deal_type": "finished_account",
+  "price_cny": 45.0,
+  "price_note": "",
+  "source_url": "https://ai-melody.shop/item/752",
+  "notes": "库存:即将售罄",
+  "tags": [
+   "成品账号",
+   "现货已核"
+  ],
+  "delivery": "商家提供成品账号",
+  "source": "ai_melody",
+  "risk": "high",
+  "seller": "",
+  "warranty": "未注明",
+  "duration": "unknown",
+  "id": "589b386e4edd",
+  "first_seen": "2026-12-25",
+  "last_seen": "2026-12-25",
+  "status": "active",
+  "price_history": [
+   {
+    "date": "2026-12-25",
+    "price": 45.0
+   }
+  ]
+ },
+ {
+  "title": "Gemini Pro代开通",
+  "line": "gemini",
+  "deal_type": "recharge",
+  "price_cny": 110.0,
+  "price_note": "",
+  "source_url": "https://ai-melody.shop/item/1039",
+  "notes": "库存:充足",
+  "tags": [
+   "官方充值",
+   "现货已核"
+  ],
+  "delivery": "商家直充/代充",
+  "source": "ai_melody",
+  "risk": "medium",
+  "seller": "",
+  "warranty": "未注明",
+  "duration": "unknown",
+  "id": "e0e435b292a5",
+  "first_seen": "2026-12-25",
+  "last_seen": "2026-12-25",
+  "status": "active",
+  "price_history": [
+   {
+    "date": "2026-12-25",
+    "price": 110.0
+   }
+  ]
+ },
+ {
+  "title": "【请下预定单】反重力 ulrta 企业team版母号 5x 额度（包反重力首登）",
+  "line": "antigravity",
+  "deal_type": "finished_account",
+  "price_cny": 558.0,
+  "price_note": "",
+  "source_url": "https://ai-melody.shop/item/1084",
+  "notes": "库存:一般",
+  "tags": [
+   "成品账号",
+   "现货已核"
+  ],
+  "delivery": "商家提供成品账号",
+  "source": "ai_melody",
+  "risk": "high",
+  "seller": "",
+  "warranty": "未注明",
+  "duration": "unknown",
+  "id": "63088f60e373",
+  "first_seen": "2026-12-25",
+  "last_seen": "2026-12-25",
+  "status": "active",
+  "price_history": [
+   {
+    "date": "2026-12-25",
+    "price": 558.0
+   }
+  ]
+ },
+ {
+  "title": "ChatGPT 200 美刀官方充值",
+  "line": "chatgpt",
+  "deal_type": "recharge",
+  "price_cny": 988.0,
+  "price_note": "",
+  "source_url": "https://ai-melody.shop/item/268",
+  "notes": "库存:非常多",
+  "tags": [
+   "官方充值",
+   "现货已核"
+  ],
+  "delivery": "商家直充/代充",
+  "source": "ai_melody",
+  "risk": "medium",
+  "seller": "",
+  "warranty": "未注明",
+  "duration": "unknown",
+  "id": "e6462838d839",
+  "first_seen": "2026-12-25",
+  "last_seen": "2026-12-25",
+  "status": "active",
+  "price_history": [
+   {
+    "date": "2026-12-25",
+    "price": 988.0
+   }
+  ]
+ },
+ {
+  "title": "Grok·X·Cursor 三合一订阅 100美刀 Super 月卡",
+  "line": "cursor",
+  "deal_type": "recharge",
+  "price_cny": 668.0,
+  "price_note": "",
+  "source_url": "https://ai-melody.shop/item/502",
+  "notes": "库存:充足",
+  "tags": [
+   "官方充值",
+   "现货已核"
+  ],
+  "delivery": "商家直充/代充",
+  "source": "ai_melody",
+  "risk": "medium",
+  "seller": "",
+  "warranty": "未注明",
+  "duration": "unknown",
+  "id": "a877039f6795",
+  "first_seen": "2026-12-25",
+  "last_seen": "2026-12-25",
+  "status": "active",
+  "price_history": [
+   {
+    "date": "2026-12-25",
+    "price": 668.0
+   }
+  ]
+ },
+ {
+  "title": "最新ChatGPT 50X 500 美刀官方充值",
+  "line": "chatgpt",
+  "deal_type": "recharge",
+  "price_cny": 2968.0,
+  "price_note": "",
+  "source_url": "https://ai-melody.shop/item/348",
+  "notes": "库存:非常多",
+  "tags": [
+   "官方充值",
+   "现货已核"
+  ],
+  "delivery": "商家直充/代充",
+  "source": "ai_melody",
+  "risk": "medium",
+  "seller": "",
+  "warranty": "未注明",
+  "duration": "unknown",
+  "id": "e6ae4fa19430",
+  "first_seen": "2026-12-25",
+  "last_seen": "2026-12-25",
+  "status": "active",
+  "price_history": [
+   {
+    "date": "2026-12-25",
+    "price": 2968.0
+   }
+  ]
+ },
+ {
+  "title": "Grok·X·Cursor 三合一订阅 200美刀 Ultra 月卡",
+  "line": "cursor",
+  "deal_type": "recharge",
+  "price_cny": 1288.0,
+  "price_note": "",
+  "source_url": "https://ai-melody.shop/item/503",
+  "notes": "库存:充足",
+  "tags": [
+   "官方充值",
+   "现货已核"
+  ],
+  "delivery": "商家直充/代充",
+  "source": "ai_melody",
+  "risk": "medium",
+  "seller": "",
+  "warranty": "未注明",
+  "duration": "unknown",
+  "id": "8f19f3ef7a86",
+  "first_seen": "2026-12-25",
+  "last_seen": "2026-12-25",
+  "status": "active",
+  "price_history": [
+   {
+    "date": "2026-12-25",
+    "price": 1288.0
+   }
+  ]
+ },
+ {
+  "title": "GPT GO 官方直充月卡【真实付费开通！保证正规充值】",
+  "line": "chatgpt",
+  "deal_type": "recharge",
+  "price_cny": 35.0,
+  "price_note": "",
+  "source_url": "https://ai-melody.shop/item/152",
+  "notes": "库存:非常多",
+  "tags": [
+   "官方充值",
+   "现货已核"
+  ],
+  "delivery": "商家直充/代充",
+  "source": "ai_melody",
+  "risk": "medium",
+  "seller": "",
+  "warranty": "未注明",
+  "duration": "unknown",
+  "id": "785deca8892e",
+  "first_seen": "2026-12-25",
+  "last_seen": "2026-12-25",
+  "status": "active",
+  "price_history": [
+   {
+    "date": "2026-12-25",
+    "price": 35.0
+   }
+  ]
+ },
+ {
+  "title": "ChatGPT的Codex 点数充值（下单后卡密自助充值）",
+  "line": "chatgpt",
+  "deal_type": "card_key",
+  "price_cny": 90.0,
+  "price_note": "",
+  "source_url": "https://ai-melody.shop/item/510",
+  "notes": "库存:充足",
+  "tags": [
+   "官方充值",
+   "现货已核"
+  ],
+  "delivery": "卡密/CDK 自助交付",
+  "source": "ai_melody",
+  "risk": "medium",
+  "seller": "",
+  "warranty": "未注明",
+  "duration": "unknown",
+  "id": "25573a075ac5",
+  "first_seen": "2026-12-25",
+  "last_seen": "2026-12-25",
+  "status": "active",
+  "price_history": [
+   {
+    "date": "2026-12-25",
+    "price": 90.0
    }
   ]
  }

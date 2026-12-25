@@ -34,6 +34,8 @@ _LAST_HIT = {}
 
 M_16688 = re.compile(r"^/goods/([A-Za-z0-9]+)")
 M_GUITAI = re.compile(r"^/products/([A-Za-z0-9_-]+)")
+M_MELODY_ITEM = re.compile(r"^/item/(\d+)")
+MELODY_OUT_STOCK_TEXT = ("已售罄", "缺货", "售罄")
 
 
 class _NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -207,16 +209,61 @@ def _check_guitai(merchant_url, get_json, sleeper, timeout):
             "price": price, "stock_note": note}
 
 
+def _check_melody(merchant_url, get_json, sleeper, timeout, cache):
+    """核验 ai-melody.shop 商品详情页对应商品是否在架且有货（同轮目录 API 只拉取一次并缓存）。"""
+    p = urlsplit(merchant_url)
+    m = M_MELODY_ITEM.match(p.path)
+    if not m:
+        return _no("unverified_merchant_url", merchant_url)
+    iid = m.group(1)
+    canonical = f"{p.scheme}://{p.netloc}/item/{iid}"
+    cache_key = f"melody_catalog::{p.scheme}://{p.netloc}"
+    if cache_key not in cache:
+        api = f"{p.scheme}://{p.netloc}/user/api/index/commodity?categoryId=0"
+        try:
+            j = _call_with_retry(get_json, api, sleeper,
+                                 referer=f"{p.scheme}://{p.netloc}/", timeout=timeout)
+            if isinstance(j, dict) and j.get("code") == 200 and isinstance(j.get("data"), list):
+                cache[cache_key] = {str(x.get("id")): x for x in j["data"]
+                                    if isinstance(x, dict) and x.get("id") is not None}
+            else:
+                cache[cache_key] = "BAD_RESPONSE"
+        except Exception:
+            cache[cache_key] = "ERROR"
+    cat = cache[cache_key]
+    if cat == "ERROR":
+        return _err("network_error")
+    if cat == "BAD_RESPONSE":
+        return _err("bad_json_response")
+    it = cat.get(iid)
+    if it is None:
+        return _no("merchant_not_exists", canonical)
+    stock = str(it.get("stock") or "").strip()
+    if it.get("stock_state") == 0 or it.get("status") == 0 or it.get("hide") == 1 \
+            or stock in MELODY_OUT_STOCK_TEXT:
+        return _no("merchant_out_of_stock", canonical)
+    price = _to_float(it.get("user_price") or it.get("price"))
+    note = f"库存:{stock}" if stock else "库存已核验"
+    return {"in_stock": True, "reason": "ok", "merchant_url": canonical,
+            "price": price, "stock_note": note}
+
+
 def verify_offer_stock(offer, open_no_redirect=None, post_json=None, get_json=None,
-                       sleeper=time.sleep, timeout=15):
+                       sleeper=time.sleep, timeout=15, cache=None):
     """核验单条报价的跳转目标在商家端是否真实存在且有货（不修改入参）。"""
     open_no_redirect = open_no_redirect or default_open_no_redirect
     post_json = post_json or default_post_json
     get_json = get_json or default_get_json
+    cache = {} if cache is None else cache
 
     src = offer.get("source_url") or ""
     if not src.startswith(("http://", "https://")):
         return _no("no_direct_link")
+    # ai-melody.shop 商品页本身即商家商品直达地址（/item/<id>），直接查该店商品目录核实库存
+    sp = urlsplit(src)
+    shost = (sp.netloc or "").lower()
+    if (shost == "ai-melody.shop" or shost.endswith(".ai-melody.shop")) and M_MELODY_ITEM.match(sp.path):
+        return _check_melody(src, get_json, sleeper, timeout, cache)
     try:
         status, loc = _call_with_retry(open_no_redirect, src, sleeper, timeout=timeout)
     except Exception:
@@ -237,6 +284,8 @@ def verify_offer_stock(offer, open_no_redirect=None, post_json=None, get_json=No
         return _check_16688(merchant_url, post_json, sleeper, timeout)
     if mhost == "guitai.cc" or mhost.endswith(".guitai.cc"):
         return _check_guitai(merchant_url, get_json, sleeper, timeout)
+    if mhost == "ai-melody.shop" or mhost.endswith(".ai-melody.shop"):
+        return _check_melody(merchant_url, get_json, sleeper, timeout, cache)
     # 其他商家平台暂无公开库存接口可自动核实：宁可不上架，也不展示无货源/未核实商品
     return _no("unverified_merchant_domain", merchant_url)
 
@@ -259,7 +308,11 @@ def _enrich(offer, verdict):
     base_notes = offer.get("notes") or ""
     if base_notes == "类型待人工核对":
         base_notes = ""
-    o["notes"] = "；".join(x for x in (base_notes, verdict.get("stock_note") or "") if x)
+    stock_note = verdict.get("stock_note") or ""
+    if stock_note:
+        base_parts = [p for p in base_notes.split("；") if p and not p.startswith("库存:")]
+        base_notes = "；".join(base_parts)
+    o["notes"] = "；".join(x for x in (base_notes, stock_note) if x)
     return o
 
 
@@ -273,8 +326,9 @@ def filter_verified_in_stock(offers, verify_fn=None, sleeper=time.sleep, **kw):
     kept = []
     reasons = {}
     report = {"checked": 0, "kept": 0, "removed": 0, "errors": 0, "reasons": reasons}
+    cache = {}  # 单轮内共享商家目录缓存（如 ai_melody 目录 API 只请求一次）
     for raw in offers:
-        v = verify_fn(raw, sleeper=sleeper, **kw)
+        v = verify_fn(raw, sleeper=sleeper, cache=cache, **kw)
         report["checked"] += 1
         st = v.get("in_stock")
         r = v.get("reason", "")

@@ -129,6 +129,51 @@ class TestAdapters(unittest.TestCase):
         self.assertTrue(offers)
         self.assertFalse(any(o["line"] == "other" for o in offers), "gemini-pro 页不应有 other")
 
+    def test_ai_melody_real_item_urls_and_no_sold_out(self):
+        base = "https://ai-melody.shop/user/api/index/commodity?categoryId=0"
+        payload = {"code": 200, "data": [
+            {"id": 285, "name": "GROK 专属普号（没有会员的普通号）", "price": "5.80", "user_price": "5.80",
+             "stock": "非常多", "stock_state": 4, "status": 1, "hide": 0, "tags": "成品账号"},
+            {"id": 201, "name": "CapCut 个人版 pro 账号 1 个月会员", "price": "10.00", "user_price": "10.00",
+             "stock": "即将售罄", "stock_state": 1, "status": 1, "hide": 0, "tags": "成品账号"},
+            {"id": 299, "name": "GPT 已售罄商品", "price": "20.00", "user_price": "20.00",
+             "stock": "已售罄", "stock_state": 0, "status": 1, "hide": 0, "tags": "成品账号"},
+            {"id": 300, "name": "Claude 停售商品", "price": "20.00", "user_price": "20.00",
+             "stock": "充足", "stock_state": 3, "status": 0, "hide": 0, "tags": "成品账号"},
+            {"id": 301, "name": "Gemini 隐藏商品", "price": "20.00", "user_price": "20.00",
+             "stock": "充足", "stock_state": 3, "status": 1, "hide": 1, "tags": "成品账号"},
+            {"name": "GPT 无 id 商品", "price": "20.00", "stock": "充足", "status": 1},
+        ]}
+        offers = adapters.ai_melody(json.dumps(payload), base)
+        by_url = {o["source_url"]: o for o in offers}
+        self.assertEqual(len(offers), 2, [o["title"] for o in offers])
+        self.assertIn("https://ai-melody.shop/item/285", by_url)
+        self.assertIn("https://ai-melody.shop/item/201", by_url)
+        # 即将售罄（stock_state=1）仍有货可拍，应保留并直达商品页
+        self.assertEqual(by_url["https://ai-melody.shop/item/201"]["deal_type"], "finished_account")
+        g = by_url["https://ai-melody.shop/item/285"]
+        self.assertEqual(g["deal_type"], "finished_account", "成品账号不能标成卡密")
+        self.assertNotIn("类型待人工核对", g["notes"])
+        self.assertIn("非常多", g["notes"])
+
+        # 真实 fixture 全部直达 /item/<id>，无 #commodity 假锚点、无已售罄、无「类型待人工核对」
+        real = adapters.ai_melody((FIX / "ai_melody.html").read_text(encoding="utf-8"), base)
+        self.assertTrue(real)
+        for o in real:
+            self.assertRegex(o["source_url"], r"^https://ai-melody\.shop/item/\d+$")
+            self.assertNotIn("已售罄", o.get("notes") or "")
+            self.assertNotIn("类型待人工核对", o.get("notes") or "")
+
+    def test_ai_melody_recharge_and_cdk_types(self):
+        base = "https://ai-melody.shop/"
+        payload = {"code": 200, "data": [
+            {"id": 46, "name": "Claude pro【官方直充｜月卡】", "price": "148", "tags": "官方充值", "stock": "一般"},
+            {"id": 1119, "name": "Super Grok 3月 CDK（卡密兑换）", "price": "95", "tags": "", "stock": "充足"},
+        ]}
+        offers = {o["source_url"]: o for o in adapters.ai_melody(json.dumps(payload), base)}
+        self.assertEqual(offers["https://ai-melody.shop/item/46"]["deal_type"], "recharge")
+        self.assertEqual(offers["https://ai-melody.shop/item/1119"]["deal_type"], "card_key")
+
     def test_jiayl_excludes_excluded_section_and_statuses(self):
         # 价引力 <details class="ex">「不参与排名的报价」(#exl / div.exr) 整段不得收录：
         # 其中包含 缺货 / 超过有效期未核验 / 费用未知 / 同店同档更贵的 SKU。

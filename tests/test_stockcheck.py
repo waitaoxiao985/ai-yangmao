@@ -150,6 +150,57 @@ class TestStockCheckOtherDomains(unittest.TestCase):
         self.assertEqual(v["reason"], "unverified_merchant_domain")
 
 
+class TestStockCheckMelody(unittest.TestCase):
+    def _catalog_resp(self):
+        return {"code": 200, "data": [
+            {"id": 285, "name": "GROK 专属普号", "price": "5.80", "user_price": "5.80",
+             "stock": "非常多", "stock_state": 4, "status": 1, "hide": 0},
+            {"id": 299, "name": "GPT 已售罄", "price": "20.00", "user_price": "20.00",
+             "stock": "已售罄", "stock_state": 0, "status": 1, "hide": 0},
+        ]}
+
+    def test_melody_direct_item_url_verified_and_cached(self):
+        cat_url = "https://ai-melody.shop/user/api/index/commodity?categoryId=0"
+        t = FakeTransport(get_responses={cat_url: self._catalog_resp()})
+        cache = {}
+        o1 = dict(source_url="https://ai-melody.shop/item/285", price_cny=5.8, notes="库存:非常多")
+        v1 = stockcheck.verify_offer_stock(o1, get_json=t.get_json, sleeper=lambda s: None, cache=cache)
+        self.assertIs(v1["in_stock"], True, v1)
+        self.assertEqual(v1["merchant_url"], "https://ai-melody.shop/item/285")
+        self.assertEqual(v1["price"], 5.8)
+
+        # 同轮第二条核验命中缓存，不再重复请求目录 API
+        o2 = dict(source_url="https://ai-melody.shop/item/299", price_cny=20.0, notes="库存:充足")
+        v2 = stockcheck.verify_offer_stock(o2, get_json=t.get_json, sleeper=lambda s: None, cache=cache)
+        self.assertIs(v2["in_stock"], False)
+        self.assertEqual(v2["reason"], "merchant_out_of_stock")
+        self.assertEqual(len(t.get_calls), 1, "同轮 melody 商品目录应只请求一次并复用缓存")
+
+    def test_melody_missing_item_is_not_exists(self):
+        cat_url = "https://ai-melody.shop/user/api/index/commodity?categoryId=0"
+        t = FakeTransport(get_responses={cat_url: self._catalog_resp()})
+        v = stockcheck.verify_offer_stock(dict(source_url="https://ai-melody.shop/item/99999"),
+                                          get_json=t.get_json, sleeper=lambda s: None, cache={})
+        self.assertIs(v["in_stock"], False)
+        self.assertEqual(v["reason"], "merchant_not_exists")
+
+    def test_melody_catalog_network_failure_is_unverified(self):
+        cat_url = "https://ai-melody.shop/user/api/index/commodity?categoryId=0"
+        t = FakeTransport(get_responses={cat_url: URLError("down")})
+        v = stockcheck.verify_offer_stock(dict(source_url="https://ai-melody.shop/item/285"),
+                                          get_json=t.get_json, sleeper=lambda s: None, cache={})
+        self.assertIsNone(v["in_stock"])
+
+    def test_enrich_replaces_stale_stock_note_without_duplication(self):
+        raw = dict(source_url="https://ai-melody.shop/item/285", price_cny=5.8, notes="库存:充足", tags=["成品账号"])
+        v = {"in_stock": True, "reason": "ok", "merchant_url": "https://ai-melody.shop/item/285",
+             "price": 5.8, "stock_note": "库存:非常多"}
+        o = stockcheck._enrich(raw, v)
+        self.assertEqual(o["notes"], "库存:非常多")
+        self.assertNotIn("库存:充足", o["notes"])
+        self.assertIn("现货已核", o["tags"])
+
+
 class TestFilterVerifiedInStock(unittest.TestCase):
     def test_keeps_only_verified_and_enriches_without_mutating_input(self):
         offers = [cand("/go/1", "Gemini Pro 有货成品号"), cand("/go/2", "Gemini Pro 无货成品号")]

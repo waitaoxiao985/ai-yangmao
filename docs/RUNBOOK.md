@@ -49,6 +49,7 @@ git pull --rebase origin main    # 避免基于过期数据采集、减少 ⑥ r
   - 只采集 `#obl`「参与排名」报价；`#exl`「不参与排名的报价」（缺货 / 超过有效期未核验 / 费用未知 / 同店更贵 SKU）与赞助位一律不收录；无 `/go/` 商品链接的行不收录。
   - 每条候选必须经 `scripts/stockcheck.py` 跟随跳转并查询商家公开接口确认「商品存在且库存非售罄」后才上架（卡片带 `现货已核` 标签，链接直达商家商品页）。未支持库存核验的其他商家域名不上架。
   - **条数为个位数（甚至 0 条）是正常现象**，不要拿旧的 `jiayl≈185` 当基准去「修回来」。若所有候选都因网络异常未核实到库存，会记 `stock-check-unreachable` 并保留旧数据（不刷新 `last_seen`）。
+- **ai_melody（April-Melody-AI，异次元发卡）口径（2026-12-25 起）**：链接直达真实商品页 `https://ai-melody.shop/item/<id>`（旧版猜测的 `#commodity-<id>` 只是哈希锚点、点了会落在首页，已彻底废弃）；适配器剔除已售罄（`stock_state=0` / `stock='已售罄'`）、停售（`status=0`）、隐藏（`hide=1`）与无 id 商品，`即将售罄`（`stock_state=1`）商家页面仍有现货（`is_stock=true`）故保留；同时开启 `verify_stock` 按目录 API 复核库存并在核验成功时立即清退下架项（卡片带 `现货已核`）；`deal_type`/`delivery` 按标题+tags 分类，不再向用户展示「类型待人工核对」。
   - 如需只复核 jiayl 而不重采其他源：`& $py scripts/collect.py --data-dir data --sources-only --only jiayl`，随后照常 `& $py scripts/build.py`（`--only` 不会影响 `sources.json`/`meta.sources` 中其他来源，也不会因 `--if-stale` 跳过）。
 - 云端兜底：`.github/workflows/daily-fallback.yml`（cron `0 4 * * *` UTC = 北京 12:00）跑 `collect.py --sources-only --if-stale`（当天已采过则跳过）+ build，仅当 data 有变化才提交。本机成功采集后兜底自动空转。
 
@@ -90,7 +91,7 @@ high 卡片由 build 自动附注："成品号/合租/镜像类存在封号、�
 
 ```powershell
 & $py scripts/build.py          # 生成 site/，容忍空 offers
-& $py -m unittest discover -s tests -v      # Python 测试（期望 63 个全 OK，含 stockcheck 货源核验与即时清退测试）
+& $py -m unittest discover -s tests -v      # Python 测试（期望 70 个全 OK，含 jiayl/ai_melody 现货核验测试）
 & $node --test tests/test_filter.mjs        # 前端筛选测试
 ```
 

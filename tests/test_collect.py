@@ -222,5 +222,51 @@ class TestJiaylStockFlow(unittest.TestCase):
             self.assertIsNone(meta["sources"]["jiayl"]["error"])
 
 
+MEL_SRC = {"key": "ai_melody", "name": "April-Melody-AI", "url": "https://ai-melody.shop/user/api/index/commodity?categoryId=0",
+           "kind": "shop", "adapter": "ai_melody", "tier": "fixed", "verify_stock": True}
+
+
+class TestMelodyStockFlow(unittest.TestCase):
+    def test_melody_verify_stock_prunes_sold_out_immediately(self):
+        keep = dict(title="GROK 专属普号", line="grok", deal_type="finished_account",
+                    price_cny=5.8, source="ai_melody", source_url="https://ai-melody.shop/item/285", tags=["成品账号"])
+        dead_id = store.offer_id("ai_melody", "https://ai-melody.shop/item/299", "GPT 已售罄商品")
+        with tempfile.TemporaryDirectory() as d:
+            store.save_json(os.path.join(d, "offers.json"),
+                            [dict(id=dead_id, title="GPT 已售罄商品", line="chatgpt", deal_type="finished_account",
+                                  price_cny=20.0, source="ai_melody", source_url="https://ai-melody.shop/item/299",
+                                  first_seen="2026-12-25", last_seen="2026-12-25", status="active",
+                                  price_history=[{"date": "2026-12-25", "price": 20.0}])])
+            store.save_json(os.path.join(d, "sources.json"), {"sources": [MEL_SRC]})
+            store.save_json(os.path.join(d, "meta.json"), {})
+
+            orig = collect.ADAPTERS.get("ai_melody")
+            collect.ADAPTERS["ai_melody"] = lambda text, base: [dict(keep)]
+            try:
+                def fake_fetch(url, **kw):
+                    if url.endswith("robots.txt"):
+                        return "User-agent: *\nAllow: /\n"
+                    return '{"code":200,"data":[]}'
+
+                def fake_filter(offers, **kw):
+                    return ([dict(offers[0], tags=["现货已核"])] if offers else [],
+                            {"checked": len(offers), "kept": len(offers), "removed": 0, "errors": 0})
+
+                with mock.patch.object(collect, "fetch", side_effect=fake_fetch), \
+                     mock.patch.object(collect.stockcheck, "filter_verified_in_stock", side_effect=fake_filter):
+                    collect.main(["--data-dir", d])
+            finally:
+                if orig is None:
+                    collect.ADAPTERS.pop("ai_melody", None)
+                else:
+                    collect.ADAPTERS["ai_melody"] = orig
+
+            offers = store.load_json(os.path.join(d, "offers.json"), [])
+            ids = [o["id"] for o in offers]
+            self.assertNotIn(dead_id, ids, "已售罄 ai_melody 商品应立即移除")
+            self.assertEqual(len(offers), 1)
+            self.assertEqual(offers[0]["source_url"], "https://ai-melody.shop/item/285")
+
+
 if __name__ == "__main__":
     unittest.main()
