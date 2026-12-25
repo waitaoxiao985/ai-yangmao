@@ -232,5 +232,58 @@ class TestSourcesConsistency(unittest.TestCase):
             self.assertIn(name, adapters.REGISTRY)
 
 
+class TestAiapipriceFixWave(unittest.TestCase):
+    """Task 9 fix wave（review-task9 M3/M4）：扫码/代注册 入专用黑名单；最低价无数字行跳过、显式 ¥0 保留。
+
+    合成 HTML 镜像 live 9 列表结构（标准商品/平台/最低价/质保最低价/库存/渠道/最低渠道/最近更新/操作），不触网。
+    """
+
+    @staticmethod
+    def _page(rows):
+        trs = "".join(
+            '<tr><td><a href="/cat-%d">%s</a></td><td>平台</td><td>%s</td>'
+            '<td>¥999</td><td>有货 5</td><td>5</td>'
+            '<td><a href="https://shop.example/item/%d">seller</a></td>'
+            '<td>12-25 12:00</td><td><a href="/cat-%d">查看 ›</a></td></tr>'
+            % (i, title, price, i, i)
+            for i, (title, price) in enumerate(rows))
+        return ('<table><thead><tr><th>标准商品</th><th>平台</th><th>最低价 ⇅</th>'
+                '<th>质保最低价 ⇅</th><th>库存</th><th>渠道</th><th>最低渠道</th>'
+                '<th>最近更新</th><th>操作</th></tr></thead><tbody>%s</tbody></table>' % trs)
+
+    def test_m3_saoma_and_daizhuce_rows_skipped(self):
+        # 破：AI_APIPRICE_SKIP 缺「扫码」「代注册」→ 周边行混入 AI 报价（review M3）。
+        os_ = adapters.aiapiprice(self._page([
+            ("Claude 扫码服务", "¥10"),
+            ("ChatGPT 代注册", "¥20"),
+            ("Gemini 3 Pro 日卡", "¥5"),
+        ]), BASES["aiapiprice"])
+        self.assertEqual([o["title"] for o in os_], ["Gemini 3 Pro 日卡"])
+
+    def test_m4_unparseable_price_row_skipped(self):
+        # 破：最低价列无数字 → parse_price 落 0.0 + note，免费档污染（review M4）。
+        os_ = adapters.aiapiprice(self._page([
+            ("ChatGPT Plus 月卡", "价格见源站"),
+            ("Claude Pro 月卡", "面议"),
+            ("Gemini 3 Pro 日卡", "¥5"),
+        ]), BASES["aiapiprice"])
+        self.assertEqual([o["title"] for o in os_], ["Gemini 3 Pro 日卡"])
+        self.assertEqual(os_[0]["price_cny"], 5.0)
+
+    def test_m4_explicit_zero_price_kept(self):
+        # 破：M4 修复过度跳过——显式 ¥0（parse_price note 为空）必须保留，不编造也不误剔。
+        os_ = adapters.aiapiprice(self._page([
+            ("Grok 体验卡", "¥0"),
+            ("Gemini 3 Pro 日卡", "¥5"),
+        ]), BASES["aiapiprice"])
+        self.assertEqual([o["title"] for o in os_], ["Grok 体验卡", "Gemini 3 Pro 日卡"])
+        self.assertEqual(os_[0]["price_cny"], 0.0)
+        self.assertEqual(os_[1]["price_cny"], 5.0)
+
+    def test_fixture_count_regression_47(self):
+        # 破：fix wave 误改选择器/过滤导致 live fixture 解析数漂移（review §3 实测 47，hand-derived 字面量）。
+        self.assertEqual(len(offers("aiapiprice")), 47)
+
+
 if __name__ == "__main__":
     unittest.main()

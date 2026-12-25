@@ -318,18 +318,18 @@ def hh8_public(text, base):
 
 
 # ============== Task 9 Discovery Wave：4 个纯解析适配器（无网络、无副作用；空/畸形→[]） ==============
-# aiapiprice 周边/非 AI 品类黑名单（brief：邮箱/接码/Apple ID/社交/虚拟卡/KYC/指纹/IP/Telegram/学生资料等）。
+# aiapiprice 周边/非 AI 品类黑名单（brief：邮箱/接码/Apple ID/社交/虚拟卡/KYC/指纹/IP/Telegram/学生资料等；fix M3 补扫码/代注册）。
 # 不用 _ai_related 白名单：aiapiprice 周边行带 AI 品牌名（Claude KYC、OpenAI 接码）会被白名单误留，
 # 且 Kiro/Notion 等 AI 工具不在 AI_TITLE_KEYWORDS 会被白名单误剔——故按 brief 用周边黑名单。
 # CapCut/剪映（项目 AI_TITLE_KEYWORDS 既定 AI 相关）、中转站额度(API relay)、多模态创作(生成式 AI)、短时号(AI 账号) 保留。
 AI_APIPRICE_SKIP = re.compile(
-    r"邮箱|接码|验证码|Apple\s*ID|社交|社媒|虚拟卡|KYC|真人认证|人脸|指纹|Telegram|飞机|学生资料|IP\s*代理", re.I)
+    r"邮箱|接码|验证码|Apple\s*ID|社交|社媒|虚拟卡|KYC|真人认证|人脸|指纹|Telegram|飞机|学生资料|IP\s*代理|扫码|代注册", re.I)
 
 def aiapiprice(text, base_url):
     """AI API Price /channels：SSR 比价表，每品类最低实付价一条。纯解析、无网络。
     title=品类名；price+库存标记取「最低价」列；seller/url 取「最低渠道」列外部店铺链接（仅 http/https）。
     质保最低价是另一条报价 → warranty 留空，仅 notes 透明标注「质保最低」列文本 + 品类详情 abs_url。
-    跳过非 AI/周边品类、缺货行、无外部店铺链接行。deal_type 经 make_offer→guess_type；risk 由 store.RISK_BY_TYPE 派生。"""
+    跳过非 AI/周边品类、缺货行、无外部店铺链接行、最低价无数字行（显式 ¥0 保留）。deal_type 经 make_offer→guess_type；risk 由 store.RISK_BY_TYPE 派生。"""
     if not (text or "").strip():
         return []
     try:
@@ -354,6 +354,10 @@ def aiapiprice(text, base_url):
         url = ext[0].get("href")
         seller = clean(ext[0].text_content())
         price, pnote = parse_price(min_text)
+        # Task 9 fix M4：最低价列无数字（pnote=「价格见源站」）→ 跳过该行，不落 price=0.0 污染免费档；
+        # 显式 ¥0（pnote 为空）保留。不编造价格。
+        if pnote:
+            continue
         cat = c[0].xpath(".//a[@href]")
         cat_url = abs_url(base_url, cat[0].get("href")) if cat else base_url
         wmin = clean(c[3].text_content())

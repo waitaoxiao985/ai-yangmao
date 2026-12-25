@@ -60,7 +60,7 @@
    "adapter": "aiapiprice",
    "tier": "discovered",
    "last_success": "2026-12-25T18:29:06+08:00",
-   "note": "AI 订阅/API 比价站；每品类取最低实付价一条，url 跳外部店铺；沿用 _ai_related 剔周边黑产/非 AI 与缺货行；质保最低价为另一条报价仅入 notes 不冒充本条质保；库存以源站「有货」标记为准（源站口径）"
+   "note": "AI 订阅/API 比价站；每品类取最低实付价一条，url 跳外部店铺；专用周边黑名单 AI_APIPRICE_SKIP 剔接码/邮箱/Apple ID/社交/虚拟卡/KYC/指纹/IP/Telegram/学生资料/扫码/代注册等非 AI 行（保留 Kiro/Notion/CapCut/短时号/中转站），并剔缺货与最低价无数字行；质保最低价为另一条报价仅入 notes 不冒充本条质保；库存以源站「有货」标记为准（源站口径）"
   },
   {
    "key": "gpthubs_mirror",
