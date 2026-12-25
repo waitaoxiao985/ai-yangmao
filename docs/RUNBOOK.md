@@ -69,6 +69,13 @@ git pull --rebase origin main    # 避免基于过期数据采集、减少 ⑥ r
 新源评估三条件：**可访问**（HTTP 200、robots 允许）、**价格可解析**、**风险可标注**。
 达标 → 登记 `data/sources.json`（`tier: "discovered"`，adapter 选现有；确需新适配器才改 `scripts/collect.py` 并跑测试）。不达标只记入汇报，不登记。
 
+### 候选池（2026-12-25 全网发现探测；证据见 `.superpowers/sdd/2026-12-25-ai-yangmao/discovery/report.md`）
+- **已接入（discovered）**：aiapiprice.com/channels、gpthubs.net/mirror+/recharge、my-gpt.net/plans+/gemini、xychatai.com/pricing。
+- **被阻断，每日不必重复探测**（直连+代理均失败）：shuita.xyz 403、aiprice.club 406、openprice.club TLS EOF、galaxyshare.top TLS EOF、coolai.dev 526。
+- **可达但 JS shell 无公开目录，暂不接入**：nf.video（银河录像局）、universalbus.cn（环球巴士）、metshop.cn（蜜糖商店）。
+- **暂缓**：gamsgo.com（本机商品页可达，但需逐商品 URL 注册 + CF IP 段拦截）。
+- 每日发现查询聚焦候选池之外的**新渠道**；被阻断站若状态变化（开放目录/robots 许可/用户提供账号）再按三判据重评。
+
 ## ③ 全网 offers
 
 对高价值线索用 web_fetch 抓原页，核实**价格/库存/质保**后才写入（经 collect 适配器或 store.upsert），必须带 `source_url`。
