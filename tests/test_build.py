@@ -223,5 +223,121 @@ class TestFrontendContract(unittest.TestCase):
             for name in ("sources.html", "updates.html", "about.html"):
                 self.assertTrue((out/name).exists(), name)
 
+class TestSafeUrl(unittest.TestCase):
+    """最终修复 wave 2(a)：safe_url 仅放行 http/https，危险 scheme 置空→纯文本。"""
+    def test_dangerous_schemes_neutralized(self):
+        for u in ("javascript:alert(1)", "JavaScript:alert(1)", "data:text/html,<script>",
+                  "vbscript:x", "file:///etc/passwd", ""):
+            self.assertEqual(build.safe_url(u), "", u)
+            out = build.link(u, "点我")
+            self.assertNotIn("<a ", out, u)
+            self.assertEqual(out, "点我")
+
+    def test_http_https_kept_with_rel_target(self):
+        for u in ("https://jiayl.cc/x", "http://example.com/y"):
+            self.assertEqual(build.safe_url(u), u)
+            out = build.link(u, "源站")
+            self.assertIn(f'href="{u}"', out)
+            self.assertIn('rel="noopener noreferrer"', out)
+            self.assertIn('target="_blank"', out)
+
+
+class TestVerbatimLabels(unittest.TestCase):
+    """最终修复 wave 2(b)：store 逐字标签同时出现在 build 输出与 app.js 源码。"""
+    def test_labels_in_build_output_and_appjs(self):
+        with tempfile.TemporaryDirectory() as d:
+            seed(d)
+            out = pathlib.Path(d) / "site"
+            build.build(d, out)
+            idx = (out / "index.html").read_text(encoding="utf-8")
+            about = (out / "about.html").read_text(encoding="utf-8")
+            appjs = pathlib.Path(build.ASSETS_DIR, "app.js").read_text(encoding="utf-8")
+            for label in store.RISK_LABELS.values():
+                self.assertIn(label, about)   # about 渲染全部风险标签
+                self.assertIn(label, appjs)
+            self.assertIn(store.HIGH_RISK_NOTE, idx)   # 高风险卡片
+            self.assertIn(store.HIGH_RISK_NOTE, appjs)
+            self.assertIn(store.DISCLAIMER, idx)       # 页脚
+            self.assertIn(store.DISCLAIMER, appjs)     # 跨文件逐字漂移守卫
+
+
+class TestCategoryIsolation(unittest.TestCase):
+    """最终修复 wave 2(d)：分类页服务端仅渲染本类 offer。"""
+    def test_category_pages_only_own_offers(self):
+        with tempfile.TemporaryDirectory() as d:
+            offers = [
+                dict(id="g1", title="Gemini独占标题", line="gemini", deal_type="finished_account",
+                     risk="high", price_cny=38.5, source="jiayl", source_url="https://jiayl.cc/g",
+                     seller="", warranty="", duration="", delivery="", price_note="", tags=[], notes="",
+                     first_seen="2026-12-25", last_seen="2026-12-25", status="active",
+                     price_history=[{"date": "2026-12-25", "price": 38.5}]),
+                dict(id="c1", title="ChatGPT独占标题", line="chatgpt", deal_type="card_key",
+                     risk="medium", price_cny=53.0, source="ai_melody", source_url="https://ai-melody.shop/c",
+                     seller="", warranty="", duration="", delivery="", price_note="", tags=[], notes="",
+                     first_seen="2026-12-25", last_seen="2026-12-25", status="active",
+                     price_history=[{"date": "2026-12-25", "price": 53.0}]),
+            ]
+            store.save_json(os.path.join(d, "offers.json"), offers)
+            store.save_json(os.path.join(d, "sources.json"), {"sources": []})
+            store.save_json(os.path.join(d, "meta.json"), {})
+            out = pathlib.Path(d) / "site"
+            build.build(d, out)
+            g = (out / "c" / "gemini.html").read_text(encoding="utf-8")
+            c = (out / "c" / "chatgpt.html").read_text(encoding="utf-8")
+            self.assertIn("Gemini独占标题", g)
+            self.assertNotIn("ChatGPT独占标题", g)
+            self.assertIn("ChatGPT独占标题", c)
+            self.assertNotIn("Gemini独占标题", c)
+            fa = (out / "c" / "finished_account.html").read_text(encoding="utf-8")
+            self.assertIn("Gemini独占标题", fa)
+            self.assertNotIn("ChatGPT独占标题", fa)
+
+
+class TestCardTagsNotes(unittest.TestCase):
+    """最终修复 wave 2(e)/1：服务端卡片渲染 tags chips 与 notes muted 行。"""
+    def test_renders_tags_and_notes(self):
+        with tempfile.TemporaryDirectory() as d:
+            seed(d)
+            p = pathlib.Path(d) / "offers.json"
+            offers = json.loads(p.read_text(encoding="utf-8"))
+            offers[0]["tags"] = ["缺货", "超过有效期未核验"]
+            offers[0]["notes"] = "超过有效期未核验；类型待人工核对"
+            p.write_text(json.dumps(offers, ensure_ascii=False), encoding="utf-8")
+            out = pathlib.Path(d) / "site"
+            build.build(d, out)
+            idx = (out / "index.html").read_text(encoding="utf-8")
+            self.assertIn('<span class="tag">缺货</span>', idx)
+            self.assertIn('<span class="tag">超过有效期未核验</span>', idx)
+            self.assertIn("超过有效期未核验；类型待人工核对", idx)   # notes 可见
+            self.assertIn('class="notes muted"', idx)               # muted 行
+
+
+class TestPriceNoteClass(unittest.TestCase):
+    """最终修复 wave 1：price_note 统一用 price-note class（与 app.js 一致），style.css 已定义。"""
+    def test_price_note_class(self):
+        with tempfile.TemporaryDirectory() as d:
+            seed(d)
+            p = pathlib.Path(d) / "offers.json"
+            offers = json.loads(p.read_text(encoding="utf-8"))
+            offers[0]["price_note"] = "价格见源站"
+            p.write_text(json.dumps(offers, ensure_ascii=False), encoding="utf-8")
+            out = pathlib.Path(d) / "site"
+            build.build(d, out)
+            idx = (out / "index.html").read_text(encoding="utf-8")
+            self.assertIn('<span class="price-note">价格见源站</span>', idx)
+            css = pathlib.Path(build.ASSETS_DIR, "style.css").read_text(encoding="utf-8")
+            self.assertIn(".price-note", css)
+
+
+class TestAboutUA(unittest.TestCase):
+    """最终修复 wave 5：about 采集礼仪 增加模拟浏览器 UA 透明度说明。"""
+    def test_ua_transparency_sentence(self):
+        with tempfile.TemporaryDirectory() as d:
+            seed(d)
+            out = pathlib.Path(d) / "site"
+            build.build(d, out)
+            about = (out / "about.html").read_text(encoding="utf-8")
+            self.assertIn("采集使用模拟浏览器 User-Agent 以通过源站 bot 过滤；仅抓取公开页面，遵守 robots.txt，不登录、不绕付费墙。", about)
+
 if __name__ == "__main__":
     unittest.main()

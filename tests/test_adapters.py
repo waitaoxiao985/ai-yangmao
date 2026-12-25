@@ -123,3 +123,22 @@ class TestAdapters(unittest.TestCase):
         offers = adapters.jiayl((FIX / "jiayl.html").read_text(encoding="utf-8"), CASES[0][1])
         self.assertTrue(offers)
         self.assertFalse(any(o["line"] == "other" for o in offers), "gemini-pro 页不应有 other")
+
+    def test_jiayl_status_promoted_to_tags(self):
+        # 最终修复 wave 1：源站状态串（缺货/超过有效期未核验/新店等）须提升为 tag，notes 保留。
+        offers = adapters.jiayl((FIX / "jiayl.html").read_text(encoding="utf-8"), CASES[0][1])
+        caveat = [o for o in offers if "超过有效期未核验" in (o.get("notes") or "")]
+        self.assertTrue(caveat, "fixture 应含『超过有效期未核验』状态")
+        for o in caveat:
+            self.assertIn("超过有效期未核验", o.get("tags", []), o["title"])  # 状态提升为 tag
+            self.assertIn("超过有效期未核验", o["notes"])             # notes 保留
+        oos = [o for o in offers if "缺货" in (o.get("notes") or "")]
+        self.assertTrue(oos)
+        for o in oos:
+            self.assertIn("缺货", o.get("tags", []), o["title"])
+        # 任意同类状态串（新店/同店同规格多 SKU）也提升为 tag
+        for o in offers:
+            notes = o.get("notes") or ""
+            for st in ("新店", "同店同规格多 SKU"):
+                if st in notes:
+                    self.assertIn(st, o.get("tags", []), o["title"])

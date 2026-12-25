@@ -34,3 +34,32 @@ test("bandOf boundaries", () => {
   assert.equal(bandOf(0), "free"); assert.equal(bandOf(10), "le10");
   assert.equal(bandOf(50), "le50"); assert.equal(bandOf(100), "le100"); assert.equal(bandOf(101), "gt100");
 });
+test("sortOffers does not mutate input array", () => {
+  const list = [O("a", { price_cny: 30 }), O("b", { price_cny: 10 }), O("c", { price_cny: 20 })];
+  const before = list.map(o => o.id);
+  sortOffers(list, "price_asc");
+  sortOffers(list, "price_desc");
+  sortOffers(list, "updated");
+  assert.deepEqual(list.map(o => o.id), before);
+});
+test("unknown sort key falls back to updated", () => {
+  const list = [O("a", { price_cny: 30, last_seen: "2026-12-24" }),
+                O("b", { price_cny: 10, last_seen: "2026-12-25" }),
+                O("c", { price_cny: 20, last_seen: "2026-12-25" })];
+  assert.deepEqual(sortOffers(list, "bogus").map(o => o.id), ["b", "c", "a"]);
+  assert.deepEqual(sortOffers(list, "bogus").map(o => o.id), sortOffers(list, "updated").map(o => o.id));
+});
+test("bandOf le100 boundary", () => {
+  assert.equal(bandOf(100), "le100");
+  assert.equal(bandOf(100.01), "gt100");
+  assert.equal(bandOf(99.99), "le100");
+});
+test("q matches tags but NOT notes", () => {
+  const list = [O("a", { tags: ["缺货"], notes: "超过有效期未核验" })];
+  assert.equal(applyFilters(list, { q: "缺货" }).length, 1);
+  assert.equal(applyFilters(list, { q: "超过有效期未核验" }).length, 0);
+});
+test("free band only price 0", () => {
+  const list = [O("a", { price_cny: 0 }), O("b", { price_cny: 0.01 }), O("c", { price_cny: 10 })];
+  assert.deepEqual(applyFilters(list, { band: "free" }).map(o => o.id), ["a"]);
+});

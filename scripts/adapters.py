@@ -177,8 +177,12 @@ def jiayl(text, base):
         o["delivery"] = delivery_page  # 页面级交付事实（make_offer 已按标题定型，此处置字段不影响类型）
         if status:
             o["notes"] = (o["notes"] + " " + status).strip()
-            if "缺货" in status:
-                o["tags"] = ["缺货"]
+            tags = list(o.get("tags") or [])
+            if "缺货" in status and "缺货" not in tags:
+                tags.append("缺货")
+            if status not in tags:
+                tags.append(status)
+            o["tags"] = tags
         offers.append(o)
     return offers
 

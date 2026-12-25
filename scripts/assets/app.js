@@ -11,6 +11,8 @@ const TYPE_LABELS = { official_trial: "官方免费试用", official_discount: "
   shared_account: "合租", mirror_relay: "镜像 relay", promo_code: "促销码" };
 const RISK_LABELS = { low: "低风险·官方渠道", medium: "中风险·依赖商家质保", high: "高风险·封号/售后/ToS" };
 const HIGH_RISK_NOTE = "成品号/合租/镜像类存在封号、售后与违反官方条款风险，交易在源站进行，本站不担保。";
+// 逐字镜像 store.DISCLAIMER（服务端页脚为渲染权威；此处为跨文件逐字漂移守卫，由测试断言，勿重复渲染页脚）
+const DISCLAIMER = "本站仅聚合公开报价信息并跳转源站交易；不销售、不收款、不代发账号；与 Google/OpenAI/Anthropic 等官方无关联；价格以源站实时为准；请自行判断风险。";
 
 // 与 build.py 的 html.escape 同口径（& < > " '）
 const esc = s => String(s ?? "").replace(/[&<>"']/g,
@@ -42,6 +44,7 @@ function card(o) {
   const meta = [["时长", o.duration], ["交付", o.delivery], ["卖家", o.seller], ["质保", o.warranty]]
     .filter(([, v]) => v).map(([k, v]) => `<li>${k}：${esc(v)}</li>`).join("");
   const tags = (o.tags || []).map(t => `<span class="tag">${esc(t)}</span>`).join("");
+  const notesHtml = o.notes ? `<p class="notes muted">${esc(o.notes)}</p>` : "";
   const url = esc(safeUrl(o.source_url));
   const titleHtml = url
     ? `<a href="${url}" target="_blank" rel="noopener noreferrer">${esc(o.title)}</a>`
@@ -55,7 +58,7 @@ function card(o) {
   <p class="price${o.price_cny === 0 ? " free" : ""}">${priceText(o.price_cny)}${o.price_note ? ` <span class="price-note">${esc(o.price_note)}</span>` : ""}</p>
   ${meta ? `<ul class="meta">${meta}</ul>` : ""}
   ${tags ? `<p class="tags">${tags}</p>` : ""}
-  ${o.risk === "high" ? `<p class="risk-note">${esc(HIGH_RISK_NOTE)}</p>` : ""}
+  ${o.risk === "high" ? `<p class="risk-note">${esc(HIGH_RISK_NOTE)}</p>` : ""}${notesHtml}
   <p class="card-foot">${sourceHtml}<span class="updated">更新：${esc(o.last_seen || "")}</span></p>
 </article>`;
 }

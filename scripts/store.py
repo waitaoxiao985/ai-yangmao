@@ -64,8 +64,12 @@ def upsert_offers(existing, incoming, today):
             changes["added"].append(oid)
         else:
             if o["price_cny"] != raw["price_cny"]:
-                o["price_history"].append({"date": today, "price": raw["price_cny"]})
-                o["price_history"] = o["price_history"][-HISTORY_CAP:]
+                hist = o["price_history"]
+                if hist and hist[-1]["date"] == today:
+                    hist[-1]["price"] = raw["price_cny"]
+                else:
+                    hist.append({"date": today, "price": raw["price_cny"]})
+                o["price_history"] = hist[-HISTORY_CAP:]
                 changes["price_changed"].append(oid)
             keep = {k: o[k] for k in ("id", "first_seen", "price_history")}
             o.update(raw); o.update(keep)
@@ -76,4 +80,6 @@ def upsert_offers(existing, incoming, today):
     for o in by_id.values():
         age = (t - date.fromisoformat(o["last_seen"])).days
         o["status"] = "archived" if age >= ARCHIVE_DAYS else "stale" if age >= STALE_DAYS else "active"
+    for k in changes:
+        changes[k] = list(dict.fromkeys(changes[k]))
     return list(by_id.values()), changes

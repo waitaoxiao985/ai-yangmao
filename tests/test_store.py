@@ -48,5 +48,24 @@ class TestStore(unittest.TestCase):
         self.assertEqual(store.price_band(100), "le100")
         self.assertEqual(store.price_band(101), "gt100")
 
+    def test_same_day_price_history_collapse(self):
+        # 最终修复 wave 3：同日多次改价折叠为单条历史（更新价而非追加），changes 同 id 去重。
+        m, _ = store.upsert_offers([], [raw(price=10)], "2026-12-25")
+        self.assertEqual(m[0]["price_history"], [{"date": "2026-12-25", "price": 10}])
+        m, ch = store.upsert_offers(m, [raw(price=20), raw(price=30)], "2026-12-25")
+        self.assertEqual(m[0]["price_cny"], 30)
+        self.assertEqual(m[0]["price_history"], [{"date": "2026-12-25", "price": 30}])
+        self.assertEqual(ch["price_changed"], [m[0]["id"]])
+
+    def test_changes_dedupe_order_preserving(self):
+        # 最终修复 wave 3：changes 列表保序去重（多 id 在一轮内多次改价）。
+        m, _ = store.upsert_offers([], [raw(title="A", price=10), raw(title="B", price=10)], "2026-12-25")
+        idA = store.offer_id("jiayl", raw()["source_url"], "A")
+        idB = store.offer_id("jiayl", raw()["source_url"], "B")
+        m, ch = store.upsert_offers(m, [raw(title="A", price=20), raw(title="B", price=20),
+                                        raw(title="A", price=30), raw(title="B", price=30)], "2026-12-26")
+        self.assertEqual(ch["price_changed"], [idA, idB])
+        self.assertEqual(len(m), 2)
+
 if __name__ == "__main__":
     unittest.main()

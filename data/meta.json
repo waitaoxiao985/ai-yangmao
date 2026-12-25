@@ -1,5 +1,5 @@
 {
- "last_collect_iso": "2026-12-25T16:05:24+08:00",
+ "last_collect_iso": "2026-12-25T16:36:26+08:00",
  "last_collect_date_cn": "2026-12-25",
  "sources": {
   "jiayl": {
@@ -28,10 +28,6 @@
   "price_changed": [
    "861da86f4023",
    "8f79cf15447e",
-   "8f79cf15447e",
-   "861da86f4023",
-   "3668142fef92",
-   "aa89582a719a",
    "3668142fef92",
    "aa89582a719a"
   ],

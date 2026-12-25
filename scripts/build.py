@@ -71,9 +71,11 @@ def card_html(o, source_names=None):
     note = (f'<p class="risk-note">{esc(store.HIGH_RISK_NOTE)}</p>'
             if o.get("risk") == "high" else "")
     pn = o.get("price_note") or ""
-    pn_html = f' <span class="muted">{esc(pn)}</span>' if pn else ""
+    pn_html = f' <span class="price-note">{esc(pn)}</span>' if pn else ""
     tags = "".join(f'<span class="tag">{esc(t)}</span>' for t in o.get("tags", []))
     tags_html = f'<p class="tags">{tags}</p>' if tags else ""
+    notes = o.get("notes") or ""
+    notes_html = f'<p class="notes muted">{esc(notes)}</p>' if notes else ""
     src = o.get("source", "")
     src_name = source_names.get(src, src)
     return (
@@ -89,6 +91,7 @@ def card_html(o, source_names=None):
         f'<li>交付：{esc(o.get("delivery") or "—")}</li>'
         '</ul>'
         f'{tags_html}'
+        f'{notes_html}'
         '<div class="card-foot">'
         f'<span>来源：{link(o.get("source_url"), src_name)}</span>'
         f'<span class="muted">更新 {esc(o.get("last_seen", ""))}</span>'
@@ -298,6 +301,7 @@ def about_body():
         '<h3>采集礼仪</h3>'
         '<p>采集仅访问公开页面，遵守 robots.txt，请求限速≥2s，不登录、不绕过付费墙；'
         '单个来源失败只影响该来源，不影响整站更新。</p>'
+        '<p>采集使用模拟浏览器 User-Agent 以通过源站 bot 过滤；仅抓取公开页面，遵守 robots.txt，不登录、不绕付费墙。</p>'
         '<h3>数据规则</h3>'
         f'<p>每日复核来源；{store.STALE_DAYS} 天未复核的 offer 标记“疑似下架”，'
         f'{store.ARCHIVE_DAYS} 天未复核自动归档（可勾选“显示归档”查看）。'

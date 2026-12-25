@@ -53,9 +53,10 @@ class TestCollect(unittest.TestCase):
             store.save_json(os.path.join(d, "meta.json"),
                             {"last_collect_date_cn": store.today_cn()})
             store.save_json(os.path.join(d, "sources.json"), {"sources": [SRC]})
-            with mock.patch.object(collect, "fetch", side_effect=AssertionError("must not fetch")):
+            with mock.patch.object(collect, "fetch") as fetch:
                 rc = collect.main(["--data-dir", d, "--if-stale"])
             self.assertEqual(rc, 0)
+            fetch.assert_not_called()
 
     def test_throttle_min_interval(self):
         collect._last[0] = collect.time.monotonic()
