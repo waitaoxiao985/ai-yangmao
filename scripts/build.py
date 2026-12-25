@@ -124,7 +124,9 @@ def filters_html(line="", deal_type=""):
     )
 
 
-def page(title, body, prefix="", body_attrs=""):
+def page(title, body, prefix="", body_attrs="", meta=None):
+    cat_href = "#categories" if not prefix else f"{prefix}index.html#categories"
+    collect_ts = (meta or {}).get("last_collect_iso") or "尚未采集"
     return (
         '<!DOCTYPE html>\n<html lang="zh-CN">\n<head>\n'
         '<meta charset="utf-8">\n'
@@ -140,12 +142,14 @@ def page(title, body, prefix="", body_attrs=""):
         f'<a href="{prefix}sources.html">来源</a>'
         f'<a href="{prefix}updates.html">更新</a>'
         f'<a href="{prefix}about.html">关于</a>'
+        f'<a href="{cat_href}">分类索引</a>'
         '</nav>\n</header>\n'
         f'{body}\n'
         '<footer>\n'
         f'<p>{esc(store.DISCLAIMER)}</p>\n'
         f'<p>数据规则：{store.STALE_DAYS} 天未复核标记“疑似下架”，'
         f'{store.ARCHIVE_DAYS} 天未复核自动归档；价格历史最多保留 {store.HISTORY_CAP} 条。</p>\n'
+        f'<p>数据更新于 {esc(collect_ts)}</p>\n'
         '</footer>\n'
         f'<script type="module" src="{prefix}assets/app.js"></script>\n'
         '</body>\n</html>\n'
@@ -163,7 +167,32 @@ def list_body(offers, source_names, line="", deal_type=""):
     )
 
 
-def updates_body(offers, meta):
+def categories_section(offers):
+    """首页分类索引：列出全部已发出的分类页（产品线/羊毛类型，含计数）。"""
+    active = [o for o in offers if o.get("status") != "archived"]
+    lines = [(k, store.LINE_LABELS[k], sum(1 for o in active if o.get("line") == k))
+             for k in store.LINES]
+    types = [(k, store.TYPE_LABELS[k], sum(1 for o in active if o.get("deal_type") == k))
+             for k in store.DEAL_TYPES]
+    lines = [(k, lab, n) for k, lab, n in lines if n]
+    types = [(k, lab, n) for k, lab, n in types if n]
+    parts = ['<section id="categories" class="categories">', '<h2>分类索引</h2>']
+    if not lines and not types:
+        parts.append('<p class="empty">暂无分类：还没有收录任何报价。</p>')
+    else:
+        for heading, items in (("产品线", lines), ("羊毛类型", types)):
+            if not items:
+                continue
+            parts.append(f'<h3>{esc(heading)}</h3><ul class="cat-list">')
+            for k, lab, n in items:
+                parts.append(f'<li><a href="c/{esc(k)}.html">{esc(lab)}（{n}）</a></li>')
+            parts.append('</ul>')
+    parts.append('</section>')
+    return "".join(parts)
+
+
+def updates_body(offers, meta, source_names=None):
+    source_names = source_names or {}
     by_id = {o.get("id"): o for o in offers}
     changes = meta.get("last_changes", {}) if isinstance(meta, dict) else {}
     sections = [("added", "新增"), ("price_changed", "价格变化"), ("revived", "复活")]
@@ -189,6 +218,23 @@ def updates_body(offers, meta):
                 f'<td>{link(o.get("source_url"), o.get("title", ""))}</td>'
                 f'<td>{esc(store.LINE_LABELS.get(o.get("line"), o.get("line", "")))}</td>'
                 f'<td>{esc(price_text(o.get("price_cny", 0)))}</td>'
+                f'<td>{esc(o.get("last_seen", ""))}</td>'
+                '</tr>'
+            )
+        parts.append('</tbody></table>')
+    stale = sort_updated([o for o in offers if o.get("status") == "stale"])
+    if stale:
+        any_row = True
+        parts.append('<h3>疑似下架</h3>')
+        parts.append('<table class="tbl"><thead><tr>'
+                     '<th>标题</th><th>来源</th><th>最近复核</th>'
+                     '</tr></thead><tbody>')
+        for o in stale:
+            src = o.get("source", "")
+            parts.append(
+                '<tr>'
+                f'<td>{link(o.get("source_url"), o.get("title", ""))}</td>'
+                f'<td>{esc(source_names.get(src, src))}</td>'
                 f'<td>{esc(o.get("last_seen", ""))}</td>'
                 '</tr>'
             )
@@ -226,6 +272,11 @@ def sources_body(sources):
 def about_body():
     risks = "".join(f'<li><strong>{esc(v)}</strong>：{esc(store.RISK_LABELS[k])}</li>'
                     for k, v in (("low", "低"), ("medium", "中"), ("high", "高")))
+    line_items = "".join(f'<li>{esc(k)}：{esc(store.LINE_LABELS[k])}</li>' for k in store.LINES)
+    type_items = "".join(f'<li>{esc(k)}：{esc(store.TYPE_LABELS[k])}</li>' for k in store.DEAL_TYPES)
+    risk_items = "".join(f'<li>{esc(k)}：{esc(store.RISK_LABELS[k])}</li>'
+                         for k in ("low", "medium", "high"))
+    band_items = "".join(f'<li>{esc(k)}：{esc(lab)}</li>' for k, lab in BAND_OPTIONS)
     return (
         '<main>'
         '<h2>关于本站</h2>'
@@ -234,6 +285,19 @@ def about_body():
         f'<p class="risk-note">{esc(store.HIGH_RISK_NOTE)}</p>'
         '<h3>风险徽章说明</h3>'
         f'<ul>{risks}</ul>'
+        '<h3>分类口径</h3>'
+        '<p>每条 offer 按四个维度归类：</p>'
+        '<h4>产品线（line）</h4>'
+        f'<ul>{line_items}</ul>'
+        '<h4>羊毛类型（deal_type）</h4>'
+        f'<ul>{type_items}</ul>'
+        '<h4>风险（risk）</h4>'
+        f'<ul>{risk_items}</ul>'
+        '<h4>价格区间（price band）</h4>'
+        f'<ul>{band_items}</ul>'
+        '<h3>采集礼仪</h3>'
+        '<p>采集仅访问公开页面，遵守 robots.txt，请求限速≥2s，不登录、不绕过付费墙；'
+        '单个来源失败只影响该来源，不影响整站更新。</p>'
         '<h3>数据规则</h3>'
         f'<p>每日复核来源；{store.STALE_DAYS} 天未复核的 offer 标记“疑似下架”，'
         f'{store.ARCHIVE_DAYS} 天未复核自动归档（可勾选“显示归档”查看）。'
@@ -262,7 +326,9 @@ def build(data_dir="data", out_dir="site"):
         pages[rel] = str(p)
 
     # 首页（空数据时输出友好空态，不报错）
-    emit("index.html", page("AI 羊毛站 · 公开报价聚合", list_body(offers, source_names)))
+    emit("index.html", page("AI 羊毛站 · 公开报价聚合",
+                            list_body(offers, source_names) + categories_section(offers),
+                            meta=meta))
 
     # 分类页：仅为存在非归档 offer 的枚举生成
     active = [o for o in offers if o.get("status") != "archived"]
@@ -273,7 +339,7 @@ def build(data_dir="data", out_dir="site"):
             emit(f"c/{line}.html",
                  page(f"{label} · AI 羊毛站",
                       list_body(subset, source_names, line=line),
-                      prefix="../", body_attrs=f' data-line="{esc(line)}"'))
+                      prefix="../", body_attrs=f' data-line="{esc(line)}"', meta=meta))
     for dt in store.DEAL_TYPES:
         subset = [o for o in active if o.get("deal_type") == dt]
         if subset:
@@ -281,11 +347,12 @@ def build(data_dir="data", out_dir="site"):
             emit(f"c/{dt}.html",
                  page(f"{label} · AI 羊毛站",
                       list_body(subset, source_names, deal_type=dt),
-                      prefix="../", body_attrs=f' data-type="{esc(dt)}"'))
+                      prefix="../", body_attrs=f' data-type="{esc(dt)}"', meta=meta))
 
-    emit("sources.html", page("数据来源 · AI 羊毛站", sources_body(sources)))
-    emit("updates.html", page("最近更新 · AI 羊毛站", updates_body(offers, meta)))
-    emit("about.html", page("关于 · AI 羊毛站", about_body()))
+    emit("sources.html", page("数据来源 · AI 羊毛站", sources_body(sources), meta=meta))
+    emit("updates.html", page("最近更新 · AI 羊毛站",
+                              updates_body(offers, meta, source_names), meta=meta))
+    emit("about.html", page("关于 · AI 羊毛站", about_body(), meta=meta))
 
     # 前端资源复制
     if ASSETS_DIR.is_dir():

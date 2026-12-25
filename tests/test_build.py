@@ -16,39 +16,42 @@ def seed(d):
              status="stale", price_history=[{"date": "2026-12-20", "price": 53.0}]),
         dict(id="a3", title="旧合租", line="claude", deal_type="shared_account",
              risk="high", price_cny=20.0, source="suzhe", source_url="https://suzhe.ai/z",
-             seller="s", warranty="", duration="", delivery="合租",
-             price_note="", tags=[], notes="", first_seen="2026-12-01", last_seen="2026-12-01",
-             status="archived", price_history=[]),
+             seller="", warranty="", duration="", delivery="", price_note="", tags=[], notes="",
+             first_seen="2026-12-01", last_seen="2026-12-01", status="archived",
+             price_history=[{"date": "2026-12-01", "price": 20.0}]),
     ]
-    (pathlib.Path(d)/"offers.json").write_text(json.dumps(offers, ensure_ascii=False), encoding="utf-8")
-    (pathlib.Path(d)/"sources.json").write_text(json.dumps({"sources": [
-        dict(key="jiayl", name="价引力", url="https://jiayl.cc/", kind="comparison", tier="fixed",
-             last_success="2026-12-25", note="比价站")]}), encoding="utf-8")
-    (pathlib.Path(d)/"meta.json").write_text(json.dumps({"last_changes": {"added": ["a1"], "price_changed": [], "revived": []}}), encoding="utf-8")
+    store.save_json(os.path.join(d, "offers.json"), offers)
+    store.save_json(os.path.join(d, "sources.json"), {"sources": [
+        {"key": "jiayl", "name": "价引力", "url": "https://jiayl.cc/", "kind": "comparison",
+         "adapter": "jiayl", "tier": "fixed", "last_success": "2026-12-25T08:00:00+08:00", "note": ""}]})
+    store.save_json(os.path.join(d, "meta.json"), {
+        "last_collect_iso": "2026-12-25T08:00:00+08:00", "last_collect_date_cn": "2026-12-25",
+        "sources": {"jiayl": {"count": 1, "error": None}},
+        "last_changes": {"added": ["a1"], "price_changed": [], "revived": []}})
 
 class TestBuild(unittest.TestCase):
     def test_pages_and_content(self):
         with tempfile.TemporaryDirectory() as d:
             seed(d)
-            out = pathlib.Path(d)/"site"
-            pages = build.build(data_dir=d, out_dir=out)
-            idx = (out/"index.html").read_text(encoding="utf-8")
+            out = os.path.join(d, "site")
+            pages = build.build(d, out)
+            idx = pathlib.Path(out, "index.html").read_text(encoding="utf-8")
             self.assertIn("Gemini Pro 成品号", idx)
-            self.assertIn("成品号", idx)                      # 类型徽章
-            self.assertIn("高风险·封号/售后/ToS", idx)        # 风险徽章
-            self.assertIn(store.HIGH_RISK_NOTE, idx)         # high 附注
-            self.assertIn(store.DISCLAIMER, idx)             # footer 逐字
-            self.assertIn('id="q"', idx); self.assertIn('id="archived"', idx)
-            self.assertIn('src="assets/app.js"', idx)
-            self.assertTrue((out/"assets"/"filter.js").exists())
-            self.assertTrue((out/"data"/"offers.json").exists())
-            self.assertIn("a3", (out/"data"/"offers.json").read_text(encoding="utf-8"))  # 全量含 archived
-            self.assertTrue((out/"c"/"gemini.html").exists())
-            self.assertTrue((out/"c"/"finished_account.html").exists())
-            g = (out/"c"/"gemini.html").read_text(encoding="utf-8")
-            self.assertIn('data-line="gemini"', g)
-            for name in ("sources.html", "updates.html", "about.html"):
-                self.assertTrue((out/name).exists())
+            self.assertIn(store.RISK_LABELS["high"], idx)
+            self.assertIn(store.HIGH_RISK_NOTE, idx)
+            self.assertIn(store.DISCLAIMER, idx)
+            self.assertIn("疑似下架", idx)          # stale 徽章
+            self.assertNotIn("旧合租", idx)          # archived 默认不服务端渲染
+            data = json.loads(pathlib.Path(out, "data", "offers.json").read_text(encoding="utf-8"))
+            self.assertEqual(len(data), 3)           # 客户端含 archived 供开关
+            self.assertTrue(pathlib.Path(out, "c", "gemini.html").exists())
+            self.assertTrue(pathlib.Path(out, "c", "card_key.html").exists())
+            self.assertFalse(pathlib.Path(out, "c", "grok.html").exists())
+            upd = pathlib.Path(out, "updates.html").read_text(encoding="utf-8")
+            self.assertIn("Gemini Pro 成品号", upd)  # 今日新增
+            abt = pathlib.Path(out, "about.html").read_text(encoding="utf-8")
+            self.assertIn(store.DISCLAIMER, abt)
+            self.assertTrue(pathlib.Path(out, "assets", "app.js").exists())
             self.assertIn("index.html", pages)
 
 class TestXSS(unittest.TestCase):
@@ -116,6 +119,109 @@ class TestUpdates(unittest.TestCase):
             self.assertIn("ChatGPT Plus 卡密", upd)
             self.assertIn("旧合租", upd)
             self.assertIn(store.DISCLAIMER, upd)
+
+class TestCategoryIndex(unittest.TestCase):
+    """Review fix 1: index nav #categories + section linking every emitted category page."""
+    def test_index_categories_section(self):
+        with tempfile.TemporaryDirectory() as d:
+            seed(d)
+            out = pathlib.Path(d)/"site"
+            build.build(d, out)
+            idx = (out/"index.html").read_text(encoding="utf-8")
+            self.assertIn('href="#categories"', idx)
+            self.assertIn('<section id="categories"', idx)
+            self.assertIn("产品线", idx)
+            self.assertIn("羊毛类型", idx)
+            for rel in ("c/gemini.html", "c/chatgpt.html",
+                        "c/finished_account.html", "c/card_key.html"):
+                self.assertIn(f'href="{rel}"', idx)
+            self.assertIn("Gemini（1）", idx)                # 计数
+            self.assertIn("卡密（1）", idx)
+            self.assertNotIn('href="c/grok.html"', idx)      # 无 offer 不发
+            self.assertNotIn('href="c/claude.html"', idx)    # 仅 archived 不发
+            g = (out/"c"/"gemini.html").read_text(encoding="utf-8")
+            self.assertIn("../index.html#categories", g)     # 分类页回链
+
+    def test_empty_categories_section(self):
+        with tempfile.TemporaryDirectory() as d:
+            (pathlib.Path(d)/"offers.json").write_text("[]", encoding="utf-8")
+            out = pathlib.Path(d)/"site"
+            build.build(d, out)
+            idx = (out/"index.html").read_text(encoding="utf-8")
+            self.assertIn('<section id="categories"', idx)
+            self.assertIn("暂无", idx)                       # 空态
+            self.assertNotIn('href="c/', idx)
+
+class TestFooterTimestamp(unittest.TestCase):
+    """Review fix 3: footer 数据更新于 meta.last_collect_iso, fallback 尚未采集."""
+    def test_meta_timestamp(self):
+        with tempfile.TemporaryDirectory() as d:
+            seed(d)
+            out = pathlib.Path(d)/"site"
+            build.build(d, out)
+            idx = (out/"index.html").read_text(encoding="utf-8")
+            self.assertIn("数据更新于 2026-12-25T08:00:00+08:00", idx)
+
+    def test_empty_meta_fallback(self):
+        with tempfile.TemporaryDirectory() as d:
+            out = pathlib.Path(d)/"site"
+            build.build(d, out)
+            idx = (out/"index.html").read_text(encoding="utf-8")
+            self.assertIn("数据更新于 尚未采集", idx)
+
+class TestAboutTaxonomy(unittest.TestCase):
+    """Review fix 4: about 页分类口径 + 采集礼仪."""
+    def test_taxonomy_and_etiquette(self):
+        with tempfile.TemporaryDirectory() as d:
+            seed(d)
+            out = pathlib.Path(d)/"site"
+            build.build(d, out)
+            about = (out/"about.html").read_text(encoding="utf-8")
+            self.assertIn("分类口径", about)
+            self.assertIn("采集礼仪", about)
+            for label in ("Gemini", "API relay", "官方免费试用", "镜像 relay",
+                          "低风险·官方渠道", "中风险·依赖商家质保", "高风险·封号/售后/ToS",
+                          "免费", "≤¥10", "≤¥50", "≤¥100", "&gt;¥100"):
+                self.assertIn(label, about)
+            self.assertIn("robots.txt", about)
+            self.assertIn("不登录", about)
+            self.assertIn("限速", about)
+
+class TestStaleUpdates(unittest.TestCase):
+    """Review fix 5: updates.html 疑似下架 section (title + source + last_seen)."""
+    def test_stale_section(self):
+        with tempfile.TemporaryDirectory() as d:
+            seed(d)
+            out = pathlib.Path(d)/"site"
+            build.build(d, out)
+            upd = (out/"updates.html").read_text(encoding="utf-8")
+            self.assertIn("疑似下架", upd)
+            self.assertIn("ChatGPT Plus 卡密", upd)
+            self.assertIn("ai_melody", upd)
+            self.assertIn("2026-12-20", upd)
+
+class TestFrontendContract(unittest.TestCase):
+    """Binding Task 6 contract: filter controls, count, list container, body attrs, assets."""
+    def test_controls_and_assets(self):
+        with tempfile.TemporaryDirectory() as d:
+            seed(d)
+            out = pathlib.Path(d)/"site"
+            build.build(d, out)
+            idx = (out/"index.html").read_text(encoding="utf-8")
+            for cid in ("q", "line", "type", "risk", "band", "sort", "archived"):
+                self.assertIn(f'id="{cid}"', idx)
+            self.assertIn('id="count"', idx)
+            self.assertIn('<main id="list">', idx)
+            self.assertIn('src="assets/app.js"', idx)
+            self.assertTrue((out/"assets"/"filter.js").exists())
+            self.assertTrue((out/"assets"/"style.css").exists())
+            g = (out/"c"/"gemini.html").read_text(encoding="utf-8")
+            self.assertIn('data-line="gemini"', g)
+            t = (out/"c"/"card_key.html").read_text(encoding="utf-8")
+            self.assertIn('data-type="card_key"', t)
+            self.assertTrue((out/"c"/"finished_account.html").exists())
+            for name in ("sources.html", "updates.html", "about.html"):
+                self.assertTrue((out/name).exists(), name)
 
 if __name__ == "__main__":
     unittest.main()
