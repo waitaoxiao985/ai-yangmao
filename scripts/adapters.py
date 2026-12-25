@@ -48,6 +48,11 @@ JIAYL_DELIVERY  = "商家提供成品账号"                      # 页头 facts
 #   {"id":513,"name":"🔥Gemini正规充值pro1个月成品账号…","price":"92.00","category":{"name":"谷歌会员"},…}。
 AI_MELODY_LIST_KEY = "data"
 
+# 范围合规（控制器 fix-round-2，见 task-4-report.md CORRECTION）：跳过周边/养号类非 AI 订阅条目。
+# 接码/扫码/kyc/验证码/代注册 便利批量注册账号；邮箱/周边/实物 属非订阅周边 —— 均超出「AI 订阅羊毛」范围。
+# 命中 title 或 tags 即跳过；仅保留 AI 订阅/卡密/直充/账号类商品。
+AI_MELODY_SKIP = re.compile(r"接码|扫码|kyc|KYC|验证码|代注册|邮箱|周边|实物")
+
 # 产品/类目 → line（store.LINES）。名称中的明确产品词优先，其次类目。
 def _line_from_name(name, cat=""):
     n = (name or "").lower()
@@ -128,7 +133,7 @@ def jiayl(text, base):
 
 
 def ai_melody(text, base):
-    """April-Melody-AI：解析公开目录 API JSON（categoryId=0 返回全部商品）。"""
+    """April-Melody-AI：解析公开目录 API JSON（categoryId=0）；跳过接码/kyc/邮箱等周边（AI_MELODY_SKIP）。"""
     try:
         payload = json.loads(text)
     except (ValueError, TypeError):
@@ -148,6 +153,9 @@ def ai_melody(text, base):
             continue
         cat = (it.get("category") or {}).get("name", "")
         tags = it.get("tags", "") or ""
+        # 范围合规：跳过周边/养号类非订阅条目（接码/kyc/邮箱 等，见 AI_MELODY_SKIP）。
+        if AI_MELODY_SKIP.search(title) or AI_MELODY_SKIP.search(tags):
+            continue
         line = _line_from_name(it.get("name", ""), cat)
         deal = _deal_from_text(it.get("name", ""), tags)
         tag_list = it.get("tags_list") or ([t.strip() for t in tags.split(",") if t.strip()] if tags else [])

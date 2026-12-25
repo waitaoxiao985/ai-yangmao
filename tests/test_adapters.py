@@ -6,6 +6,7 @@ CASES = [("jiayl", "https://jiayl.cc/subscriptions/gemini-pro-any-account"),
          ("parity", "https://parity.sirhao.top/catalog/brands/Antigravity/"),
          ("ai_melody", "https://ai-melody.shop/"),
          ("suzhe", "https://suzhe.ai/store"),
+         # placeholder — hh8.ai unreachable (TLS EOF) at capture time; adapter returns [] ; not a real page
          ("hh8", "https://hh8.ai/")]
 
 class TestAdapters(unittest.TestCase):

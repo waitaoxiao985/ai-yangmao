@@ -7,7 +7,7 @@
    "kind": "comparison",
    "adapter": "jiayl",
    "tier": "fixed",
-   "last_success": "2026-12-25T15:18:27+08:00",
+   "last_success": "2026-12-25T15:24:33+08:00",
    "note": "比价站，聚合多卡网报价"
   },
   {
@@ -18,7 +18,7 @@
    "adapter": "parity",
    "tier": "fixed",
    "last_success": null,
-   "note": "品牌比价目录；robots 对 * 全站 Disallow，遵守 robots 暂不采集"
+   "note": "品牌比价目录；robots 全禁跳过（对 * 全站 Disallow:/，遵守 robots 不采集）"
   },
   {
    "key": "ai_melody",
@@ -27,8 +27,8 @@
    "kind": "shop",
    "adapter": "ai_melody",
    "tier": "fixed",
-   "last_success": "2026-12-25T15:18:27+08:00",
-   "note": "卡密自助站；首页为 JS 壳，公开目录经 commodity API(categoryId=0) 提供含价格"
+   "last_success": "2026-12-25T15:24:33+08:00",
+   "note": "卡密自助站；公开 API 目录（首页为 JS shell），经 commodity API(categoryId=0) 提供含价格；跳过接码/kyc/邮箱等周边"
   },
   {
    "key": "suzhe",
@@ -38,7 +38,7 @@
    "adapter": "suzhe",
    "tier": "fixed",
    "last_success": null,
-   "note": "自营商店；/store 与首页均 Cloudflare 403 挑战，公开目录暂不可达"
+   "note": "自营商店；Cloudflare 403（/store 与首页均挑战），公开目录暂不可达"
   },
   {
    "key": "hh8",
@@ -48,7 +48,7 @@
    "adapter": "hh8_public",
    "tier": "fixed",
    "last_success": null,
-   "note": "登录墙，仅公开部分；当前 TLS 握手被切断(UNEXPECTED_EOF)，公开页暂不可达"
+   "note": "登录墙，仅公开部分；TLS EOF 仅公开部分不可达（UNEXPECTED_EOF，直连/代理均失败）"
   }
  ]
 }
