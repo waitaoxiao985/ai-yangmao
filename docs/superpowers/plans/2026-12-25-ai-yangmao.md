@@ -426,7 +426,7 @@ def main(argv=None):
     existing = store.load_json(os.path.join(a.data_dir, "offers.json"), [])
     results, incoming = {}, []
     for s in sources:
-        r = run_source(s)
+        r = run_source(s, fetcher=fetch)  # 运行时取 fetch，保证测试 mock 生效（def-time 默认参数会绑定旧 fetch）
         results[s["key"]] = {"count": r["count"], "error": r["error"]}
         incoming += r["offers"]
         if r["error"] is None:
