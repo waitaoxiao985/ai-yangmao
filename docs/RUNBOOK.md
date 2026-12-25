@@ -151,3 +151,15 @@ gh api repos/waitaoxiao985/ai-yangmao/pages --jq .html_url
 ```
 
 - 本手册由每日 agent 在实践中按需修订，随当日 data 一起提交。
+
+
+## 附：每 2 小时库存与在架巡检（`stock_watch.py` / `stock-watch.yml`）
+
+自 2026-12-25 起，GitHub Actions `stock-watch.yml` 每 2 小时（cron `7 */2 * * *`）自动运行 `scripts/stock_watch.py` 并推送 `data/`：
+
+- 负责更新每条 offer 的库存展示字段（`stock_kind` ∈ `exact/level/listed/out`、`stock_qty`、`stock_text`、`stock_checked_at`、`stock_unverified`）以及确认下架状态 `unlisted=True` + `delist_reason`（`status` 置为 `archived` 移出主列表）。
+- **每日采集 agent 注意**：
+  - `store.upsert_offers` 已保护 `unlisted=True` 的商品不被聚合页缓存拉回 `active`，也不会冲掉已有 `stock_*` 字段。不要在每日采集脚本里手工清除 `unlisted`——复活只能由 `stock_watch.py` 在源站/商家接口确认重新在架后自动完成。
+  - 合并远端最新 `main` 用 `git pull --rebase origin main`；若 `data/offers.json` 与正在运行的库存巡检冲突，优先让库存巡检下一轮重算，不要手工篡改 `stock_checked_at`。
+  - `meta.json` 新增 `last_stock_watch_iso` 与 `stock_watch_summary`（每轮核验汇总），与 `last_collect_iso`（每日价格采集时间）含义不同，互不覆盖。
+  - 手动在云端立即跑一次库存巡检：`gh workflow run stock-watch.yml` 然后 `gh run watch`。

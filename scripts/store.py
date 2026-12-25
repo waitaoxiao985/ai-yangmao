@@ -73,11 +73,20 @@ def upsert_offers(existing, incoming, today):
                 changes["price_changed"].append(oid)
             keep = {k: o[k] for k in ("id", "first_seen", "price_history")}
             o.update(raw); o.update(keep)
-            if o["status"] != "active":
-                changes["revived"].append(oid)
-            o["last_seen"] = today; o["status"] = "active"
+            if o.get("unlisted"):
+                # 商家接口实锤下架（stock_watch 标记）的商品：聚合页缓存命中不得拉回主列表，
+                # 也不误记 revived；只能由 stock_watch 复查确认补货后清除 unlisted 复活
+                o["status"] = "archived"
+            else:
+                if o["status"] != "active":
+                    changes["revived"].append(oid)
+                o["status"] = "active"
+            o["last_seen"] = today
     t = date.fromisoformat(today)
     for o in by_id.values():
+        if o.get("unlisted"):
+            o["status"] = "archived"
+            continue
         age = (t - date.fromisoformat(o["last_seen"])).days
         o["status"] = "archived" if age >= ARCHIVE_DAYS else "stale" if age >= STALE_DAYS else "active"
     for k in changes:

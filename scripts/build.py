@@ -122,6 +122,43 @@ def clean_notes(n):
     return s
 
 
+def stock_card_meta(o):
+    """纯字段推导库存行 (cls, main_text, sub_text, title)，与 app.js stockCardMeta 逐字同口径。"""
+    kind = o.get("stock_kind") or ""
+    ts = o.get("stock_checked_at") or ""
+    fmt_ts = f"{ts[5:10]} {ts[11:16]}" if len(ts) >= 16 and "-" in ts else ""
+    title_raw = " · ".join(x for x in (o.get("stock_source") or "", ts) if x)
+    if kind == "out":
+        cls, main = "stock-out", (o.get("stock_text") or "已下架")
+    elif not kind:
+        cls, main = "stock-listed", "库存尚未核验"
+    elif kind == "exact":
+        qty = o.get("stock_qty")
+        low = isinstance(qty, (int, float)) and qty <= 10
+        cls = "stock-low" if low else "stock-exact"
+        main = o.get("stock_text") or "源站在售"
+    elif kind == "level":
+        cls = "stock-low" if o.get("stock_text") == "即将售罄" else "stock-level"
+        main = o.get("stock_text") or "源站在售"
+    else:
+        cls, main = "stock-listed", (o.get("stock_text") or "源站在售")
+    if not kind and o.get("stock_attempt_at"):
+        main, sub = "库存暂未核实", "网络原因下轮重试"
+    elif not kind and not fmt_ts:
+        sub = "每 2 小时巡检"
+    elif o.get("stock_unverified"):
+        sub = f"上次核验 {fmt_ts}" if fmt_ts else "上次核验时间未标"
+    else:
+        sub = f"核验 {fmt_ts}" if fmt_ts else "每 2 小时巡检"
+    return cls, main, sub, title_raw
+
+
+def stock_row_html(o):
+    cls, main, sub, title_raw = stock_card_meta(o)
+    return (f'<div class="stock-row {cls}" title="{esc(title_raw)}">'
+            f'<span class="stock-main">{esc(main)}</span><span class="stock-sub">{esc(sub)}</span></div>')
+
+
 def card_html(o, source_names=None):
     """服务端卡片：与 app.js card(o) 逐字符同构（无换行、同字段顺序、同转义口径）。"""
     source_names = source_names or {}
@@ -155,6 +192,8 @@ def card_html(o, source_names=None):
     meta_html = "".join(
         f'<li><span class="mk">{k}</span><span class="mv">{esc(v)}</span></li>' for k, v in meta_rows
     )
+    delist_reason = o.get("delist_reason") or ""
+    delist_html = f'<p class="delist-reason">下架原因：{esc(delist_reason)}</p>' if delist_reason else ""
     tags = "".join(f'<span class="tag">{esc(t)}</span>' for t in (o.get("tags") or []))
     tags_html = f'<p class="tags">{tags}</p>' if tags else ""
     notes = clean_notes(o.get("notes"))
@@ -171,6 +210,7 @@ def card_html(o, source_names=None):
         '<span class="badge seen-badge" hidden>已看过</span></div>'
         f'<h3 class="title">{link(o.get("source_url"), o.get("title", ""))}</h3>'
         f'<p class="{pcls}">{esc(price_text(o.get("price_cny", 0)))}{pn_html}</p>'
+        f'{stock_row_html(o)}{delist_html}'
         f'<ul class="meta">{meta_html}</ul>'
         f'{tags_html}{notes_html}{note}'
         '<div class="card-foot">'
@@ -302,14 +342,14 @@ def filters_html(line="", deal_type="", pool=None, prefix=""):
         + f'<div class="field" data-field="type"{type_hidden}><label for="type">羊毛类型</label><div class="sel-wrap">{select_html("type", type_opts, deal_type, "全部类型")}{CHEV_SVG}</div></div>'
         + f'<div class="field" data-field="risk"><label for="risk">风险等级</label><div class="sel-wrap">{select_html("risk", risk_opts, "", "全部风险")}{CHEV_SVG}</div></div>'
         + f'<div class="field" data-field="band"><label for="band">价格区间</label><div class="sel-wrap">{select_html("band", BAND_OPTIONS, "", "全部价格")}{CHEV_SVG}</div></div>'
-        + '<label class="chk archived-chk"><input type="checkbox" id="archived"><span>显示归档</span></label>'
+        + '<label class="chk archived-chk"><input type="checkbox" id="archived"><span>显示归档/已下架</span></label>'
         + '</div>'
         + "".join(chips)
         + '</div></section>'
     )
 
 
-def list_body(offers, source_names, line="", deal_type="", all_offers=None, prefix="", is_home=False):
+def list_body(offers, source_names, line="", deal_type="", all_offers=None, prefix="", is_home=False, stock_watch_iso=""):
     pool = all_offers if all_offers is not None else offers
     visible = sort_updated([o for o in offers if o.get("status") != "archived"])
     first_page = visible[:PAGE_SIZE]
@@ -355,7 +395,10 @@ def list_body(offers, source_names, line="", deal_type="", all_offers=None, pref
         + (bento_tiles_html(visible) if is_home else '')
         + filters_html(line, deal_type, pool=pool, prefix=prefix)
         + '<div class="results-bar">'
+        + '<div class="count-box">'
         + f'<p id="count" class="count" aria-live="polite">共 {total} 条，显示 {shown} 条</p>'
+        + f'<span id="stock-freshness" class="stock-freshness">{esc("库存最近巡检 " + stock_watch_iso[5:16].replace("T", " ") if len(stock_watch_iso) >= 16 else "库存状态每 2 小时巡检")}</span>'
+        + '</div>'
         + '<div class="results-tools">'
         + '<label class="chk chk-seen"><input type="checkbox" id="hide-seen"><span>隐藏已看</span></label>'
         + '<button type="button" id="clear-seen" class="btn-ghost" disabled>清除已看</button>'
@@ -514,6 +557,8 @@ def about_body():
         '<li>点过的卡片会自动在本浏览器标记「已看过」并变淡，方便接着挑没看过的；可勾选「隐藏已看」或点「清除已看」。</li>'
         '<li>已看记录只保存在你自己的浏览器本地，不上传服务器；换设备或清理浏览器缓存后会重置。</li>'
         '<li>支持按「价格从低到高 / 从高到低 / 免费优先」一键排序，也可以用「查看更多」每次追加 30 条。</li>'
+        '<li>库存与在架每 2 小时自动巡检：公开件数的写「库存 N 件」（绿色，≤10 件琥珀色提醒）；源站给库存等级的写「库存充足 / 即将售罄」等（蓝色/琥珀色）；源站不公开件数的写「源站在售·未标库存数」（灰色）。</li>'
+        '<li>源站明确下架/缺货的商品会立即移入「归档/已下架」并注明原因与核验时间，补货后自动恢复；网络波动未能核实的保留上次结果并标「上次核验」。</li>'
         '<li>右上角可切换浅色、深色或跟随系统主题；卡片右上角可切换网格与紧凑列表布局。</li>'
         '</ul></section>'
         '<section class="info-card"><h2>采集礼仪</h2>'
@@ -567,7 +612,7 @@ def page(title, body, prefix="", body_attrs="", meta=None, active=""):
         f'<p class="disclaimer">{esc(store.DISCLAIMER)}</p>\n'
         f'<p>数据规则：{store.STALE_DAYS} 天未复核标记“疑似下架”，'
         f'{store.ARCHIVE_DAYS} 天未复核自动归档；价格历史最多保留 {store.HISTORY_CAP} 条。'
-        '「已看过」标记仅存储在你的浏览器本地。</p>\n'
+        '库存与在架每 2 小时巡检一次；「已看过」标记仅存储在你的浏览器本地。</p>\n'
         f'<p class="foot-ts">数据更新于 {esc(collect_ts)}</p>\n'
         '</div></footer>\n'
         '<button type="button" id="back-top" class="back-top" aria-label="回到顶部" title="回到顶部" hidden>'
@@ -597,8 +642,9 @@ def build(data_dir="data", out_dir="site"):
         if k not in source_names or not source_names[k]:
             source_names[k] = k
 
+    stock_watch_iso = meta.get("last_stock_watch_iso") or ""
     written = []
-    idx_body = list_body(offers, source_names, all_offers=offers, prefix="", is_home=True) + categories_section(offers)
+    idx_body = list_body(offers, source_names, all_offers=offers, prefix="", is_home=True, stock_watch_iso=stock_watch_iso) + categories_section(offers)
     (out_dir / "index.html").write_text(
         page("AI 羊毛站 · 公开报价聚合", idx_body, prefix="", meta=meta, active="home"),
         encoding="utf-8")
@@ -612,7 +658,7 @@ def build(data_dir="data", out_dir="site"):
                 continue
             kw = {"line": val} if dim == "line" else {"deal_type": val}
             lab = store.LINE_LABELS[val] if dim == "line" else store.TYPE_LABELS[val]
-            body = list_body(subset, source_names, all_offers=offers, prefix="../", **kw)
+            body = list_body(subset, source_names, all_offers=offers, prefix="../", stock_watch_iso=stock_watch_iso, **kw)
             rel = f"c/{val}.html"
             attrs = f'data-{dim}="{val}"'
             (out_dir / rel).write_text(

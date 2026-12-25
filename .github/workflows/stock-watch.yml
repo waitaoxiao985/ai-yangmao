@@ -1,0 +1,64 @@
+name: stock-watch
+
+on:
+  schedule:
+    # 每 2 小时第 7 分钟运行（UTC），避开整点调度高峰；对应北京时间每 2 小时第 7 分
+    - cron: "7 */2 * * *"
+  workflow_dispatch:
+    inputs:
+      if_stale_minutes:
+        description: "可选：距上次巡检不足该分钟数则跳过（留空强制立即运行）"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: stock-watch
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install lxml
+
+      - name: Run stock & availability check
+        env:
+          IF_STALE_MINUTES: ${{ inputs.if_stale_minutes }}
+        run: |
+          args=()
+          if [ -n "${IF_STALE_MINUTES:-}" ]; then
+            args+=(--if-stale-minutes "$IF_STALE_MINUTES")
+          fi
+          python scripts/stock_watch.py "${args[@]}"
+
+      - name: Verify static build passes
+        run: python scripts/build.py
+
+      - name: Commit and push updated stock data safely
+        run: |
+          git config user.name "ai-yangmao-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/offers.json data/meta.json
+          if git diff --cached --quiet; then
+            echo "no stock data changes to commit"
+            exit 0
+          fi
+          git commit -m "chore: 2h stock and availability watch"
+          git fetch origin main
+          if ! git rebase origin/main; then
+            echo "rebase conflict with concurrent collection; aborting push safely (next run will re-check)"
+            git rebase --abort
+            exit 0
+          fi
+          git push origin HEAD:main

@@ -71,6 +71,45 @@ function cleanNotes(n) {
   return s;
 }
 
+function stockCardMeta(o) {
+  const kind = o.stock_kind || "";
+  const ts = o.stock_checked_at || "";
+  const fmtTs = (ts.length >= 16 && ts.includes("-")) ? (ts.slice(5, 10) + " " + ts.slice(11, 16)) : "";
+  const titleRaw = [o.stock_source || "", ts].filter(Boolean).join(" · ");
+  let cls, main;
+  if (kind === "out") {
+    cls = "stock-out"; main = o.stock_text || "已下架";
+  } else if (!kind) {
+    cls = "stock-listed"; main = "库存尚未核验";
+  } else if (kind === "exact") {
+    const qty = o.stock_qty;
+    const low = (typeof qty === "number" && !Number.isNaN(qty)) ? qty <= 10 : false;
+    cls = low ? "stock-low" : "stock-exact";
+    main = o.stock_text || "源站在售";
+  } else if (kind === "level") {
+    cls = o.stock_text === "即将售罄" ? "stock-low" : "stock-level";
+    main = o.stock_text || "源站在售";
+  } else {
+    cls = "stock-listed"; main = o.stock_text || "源站在售";
+  }
+  let sub;
+  if (!kind && o.stock_attempt_at) {
+    main = "库存暂未核实"; sub = "网络原因下轮重试";
+  } else if (!kind && !fmtTs) {
+    sub = "每 2 小时巡检";
+  } else if (o.stock_unverified) {
+    sub = fmtTs ? `上次核验 ${fmtTs}` : "上次核验时间未标";
+  } else {
+    sub = fmtTs ? `核验 ${fmtTs}` : "每 2 小时巡检";
+  }
+  return [cls, main, sub, titleRaw];
+}
+
+function stockRowHtml(o) {
+  const [cls, main, sub, titleRaw] = stockCardMeta(o);
+  return `<div class="stock-row ${cls}" title="${esc(titleRaw)}"><span class="stock-main">${esc(main)}</span><span class="stock-sub">${esc(sub)}</span></div>`;
+}
+
 function card(o, sourceNames = {}) {
   let cls = "card";
   if (o.status === "stale") cls += " stale";
@@ -99,6 +138,8 @@ function card(o, sourceNames = {}) {
 
   const tagsInner = (o.tags || []).map(t => `<span class="tag">${esc(t)}</span>`).join("");
   const tagsHtml = tagsInner ? `<p class="tags">${tagsInner}</p>` : "";
+  const delistReason = o.delist_reason || "";
+  const delistHtml = delistReason ? `<p class="delist-reason">下架原因：${esc(delistReason)}</p>` : "";
   const notes = cleanNotes(o.notes);
   const notesHtml = notes ? `<p class="notes muted">${esc(notes)}</p>` : "";
   const riskHtml = risk === "high" ? `<p class="risk-note">${esc(HIGH_RISK_NOTE)}</p>` : "";
@@ -121,6 +162,7 @@ function card(o, sourceNames = {}) {
     `<div class="card-top"><div class="badges">${badges.join("")}</div><span class="badge seen-badge" hidden>已看过</span></div>` +
     `<h3 class="title">${titleHtml}</h3>` +
     `<p class="${pcls}">${esc(priceText(pr))}${pnHtml}</p>` +
+    `${stockRowHtml(o)}${delistHtml}` +
     `<ul class="meta">${metaHtml}</ul>` +
     `${tagsHtml}${notesHtml}${riskHtml}` +
     `<div class="card-foot"><span class="src">来源：${srcHtml}</span>` +
@@ -226,6 +268,22 @@ function initList() {
 
   function applySeenToDom(root = listEl) {
     root.querySelectorAll(".card[data-id]").forEach(syncCardSeen);
+  }
+
+  function updateStockFreshness() {
+    const el = $("stock-freshness");
+    if (!el || !offers.length) return;
+    let maxTs = "";
+    for (const o of offers) {
+      const t = o.stock_checked_at || "";
+      if (t > maxTs) maxTs = t;
+    }
+    if (!maxTs) { el.textContent = "库存状态每 2 小时巡检（首轮核验排队中）"; return; }
+    const ms = Date.parse(maxTs);
+    if (Number.isNaN(ms)) { el.textContent = "库存最近巡检 " + maxTs.slice(5, 16).replace("T", " "); return; }
+    const mins = Math.max(0, Math.round((Date.now() - ms) / 60000));
+    const rel = mins < 1 ? "刚刚" : mins < 60 ? `${mins} 分钟前` : mins < 48 * 60 ? `${Math.floor(mins / 60)} 小时前` : maxTs.slice(5, 16).replace("T", " ");
+    el.textContent = `库存最近巡检 ${rel}`;
   }
 
   function updateClearSeenUI() {
@@ -514,6 +572,7 @@ function initList() {
       if (!Array.isArray(data)) throw new Error("bad payload");
       offers = data;
       loaded = true;
+      updateStockFreshness();
       const filtered = getFilteredSorted();
       const slice = filtered.slice(0, limit);
       const domIds = Array.from(listEl.querySelectorAll(".card")).map(el => el.dataset.id);

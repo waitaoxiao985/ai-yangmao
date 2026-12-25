@@ -480,7 +480,7 @@ class TestUIRedesign(unittest.TestCase):
         self.assertIn("未注明", h)
         self.assertIn('class="badge seen-badge" hidden', h)
         self.assertIn('<p class="notes muted">注意</p>', h)
-        order = ['class="badges"', 'class="title"', 'class="price', 'class="meta"',
+        order = ['class="badges"', 'class="title"', 'class="price', 'class="stock-row', 'class="meta"',
                  'class="tags"', 'class="notes muted"', 'class="risk-note"', 'class="card-foot"']
         positions = [h.find(k) for k in order]
         self.assertTrue(all(p >= 0 for p in positions), f"缺少结构片段: {positions}")
@@ -515,6 +515,63 @@ class TestUIRedesign(unittest.TestCase):
             self.assertIn('property="og:description"', head, name)
             self.assertIn('property="og:site_name"', head, name)
 
+
+class TestStockRowRendering(unittest.TestCase):
+    def _offer(self, **kw):
+        o = dict(id="s1", title="库存测试商品", line="chatgpt", deal_type="card_key", risk="medium",
+                 price_cny=10, source="s", source_url="https://example.com/x", seller="店",
+                 warranty="未注明", duration="1月", delivery="卡密", price_note="",
+                 tags=[], notes="", last_seen="2026-12-25", status="active")
+        o.update(kw)
+        return o
+
+    def test_exact_low_listed_levels_and_unverified_text(self):
+        ex = build.card_html(self._offer(stock_kind="exact", stock_qty=246, stock_text="库存 246 件",
+                                         stock_checked_at="2026-12-25T20:47:11+08:00",
+                                         stock_source="16688 商品接口"), {})
+        self.assertIn('class="stock-row stock-exact"', ex)
+        self.assertIn("库存 246 件", ex)
+        self.assertIn("核验 12-25 20:47", ex)
+
+        low = build.card_html(self._offer(stock_kind="exact", stock_qty=4, stock_text="库存 4 件",
+                                          stock_checked_at="2026-12-25T20:47:11+08:00"), {})
+        self.assertIn("stock-low", low)
+
+        lst = build.card_html(self._offer(stock_kind="listed", stock_text="源站在售·未标库存数",
+                                          stock_checked_at="2026-12-25T20:47:11+08:00"), {})
+        self.assertIn("源站在售·未标库存数", lst)
+
+        un = build.card_html(self._offer(stock_kind="exact", stock_qty=20, stock_text="库存 20 件",
+                                         stock_checked_at="2026-12-25T18:00:00+08:00",
+                                         stock_unverified=True), {})
+        self.assertIn("上次核验 12-25 18:00", un)  # 本轮未核实，明示沿用上次时间
+
+        legacy = build.card_html(self._offer(), {})
+        self.assertIn('class="stock-row', legacy)
+        self.assertIn("尚未核验", legacy)
+
+        retry = build.card_html(self._offer(stock_attempt_at="2026-12-25T20:49:45+08:00", stock_unverified=True), {})
+        self.assertIn("库存暂未核实", retry)
+
+    def test_delist_reason_shown_between_stock_and_meta(self):
+        h = build.card_html(self._offer(status="archived", unlisted=True, stock_kind="out",
+                                        stock_text="已售罄", delist_reason="商家接口标记库存售罄",
+                                        stock_checked_at="2026-12-25T20:47:11+08:00"), {})
+        self.assertIn("stock-out", h)
+        self.assertIn("下架原因：商家接口标记库存售罄", h)
+        i_s = h.find('class="stock-row')
+        i_d = h.find('class="delist-reason"')
+        i_m = h.find('class="meta"')
+        self.assertTrue(i_s >= 0 and i_s < i_d < i_m)
+
+    def test_archived_label_and_stock_freshness_present(self):
+        with tempfile.TemporaryDirectory() as d:
+            seed(d)
+            out = pathlib.Path(d) / "site"
+            build.build(d, out)
+            idx = (out / "index.html").read_text(encoding="utf-8")
+            self.assertIn("显示归档/已下架", idx)
+            self.assertIn('id="stock-freshness"', idx)
 
 class TestCleanNotesDisplay(unittest.TestCase):
     def test_clean_notes_strips_raw_urls_and_garbled_warranty_prices(self):
@@ -553,12 +610,14 @@ class TestAppJsContract(unittest.TestCase):
                       'aym_hide_seen', 'data-sort', 'data-view', 'data-theme-choice',
                       'data-quick-band', 'data-quick-verified', 'data-line-chip',
                       'hide-seen', 'clear-seen', 'load-more', 'seen-badge', 'is-seen',
-                      'dataset.prefix', 'free_first', 'data-id=', 'class="title"'):
+                      'dataset.prefix', 'free_first', 'data-id=', 'class="title"',
+                      'stock-row', 'stock-freshness', 'stock_kind', 'stock_unverified'):
             self.assertIn(token, appjs, f"app.js 缺少契约片段: {token}")
         css = (pathlib.Path(build.ASSETS_DIR, "style.css")).read_text(encoding="utf-8")
         for token in (':root[data-theme="dark"]', 'prefers-color-scheme', '.card.is-seen',
                       '.seen-badge', 'view-list', 'bento-tiles', 'quick-tile', '.shell',
-                      '.table-wrap', 'focus-visible', 'prefers-reduced-motion', '.price-note'):
+                      '.table-wrap', 'focus-visible', 'prefers-reduced-motion', '.price-note',
+                      '.stock-row', '.stock-low', '.delist-reason', '.stock-freshness'):
             self.assertIn(token, css, f"style.css 缺少契约片段: {token}")
 
 if __name__ == "__main__":

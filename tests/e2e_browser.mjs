@@ -272,7 +272,47 @@ async function main() {
   })()`);
   assert(parity.afterHtml === parity.beforeHtml, "JS 卡片 outerHTML 与服务端 SSR 完全一致");
   assert(parity.afterResetCount === 30, "清空搜索恢复 30 条");
-  console.log("[PASS] A. 首页 30 条首屏、零 404、同容器对齐、SSR/JS 卡片零差异");
+
+  // 库存行展示与「显示归档/已下架」开关验证
+  const stockRows = await ev(`(() => {
+    const rows = Array.from(document.querySelectorAll('#list .card .stock-row'));
+    return {
+      n: rows.length,
+      visible: rows.filter(r => r.getBoundingClientRect().height > 15).length,
+      nonEmptyMain: rows.every(r => (r.querySelector('.stock-main')?.textContent || '').trim().length >= 2),
+      freshText: document.getElementById('stock-freshness')?.textContent || '',
+    };
+  })()`);
+  assert(stockRows.n === 30 && stockRows.visible === 30 && stockRows.nonEmptyMain, "每张卡片都展示非空库存行: " + JSON.stringify(stockRows));
+  assert(stockRows.freshText.includes("库存最近巡检"), "工具条显示库存最近巡检时间: " + stockRows.freshText);
+
+  const unlistedList = rawOffers.filter(o => o.unlisted === true);
+  if (unlistedList.length) {
+    const u0 = unlistedList[0];
+    // 未勾选归档时不出现在主列表
+    const inMainBefore = await ev(`Array.from(document.querySelectorAll('#list .card')).some(c => c.dataset.id === ${JSON.stringify(u0.id)})`);
+    assert(!inMainBefore, "已下架商品默认不在主列表");
+    // 勾选归档并精确搜索该标题 → 可见已下架库存行和下架原因
+    const delistView = await ev(`(() => {
+      document.getElementById('archived').click();
+      const q = document.getElementById('q');
+      q.value = ${JSON.stringify(u0.title)};
+      q.dispatchEvent(new Event('input', { bubbles: true }));
+      const card = document.querySelector('#list .card[data-id=${JSON.stringify(u0.id)}]');
+      if (!card) return { found: false };
+      const out = {
+        found: true,
+        hasOutStock: Boolean(card.querySelector('.stock-row.stock-out')),
+        reasonText: card.querySelector('.delist-reason')?.textContent || '',
+      };
+      // 复原筛选状态
+      q.value = ''; q.dispatchEvent(new Event('input', { bubbles: true }));
+      document.getElementById('archived').click();
+      return out;
+    })()`);
+    assert(delistView.found && delistView.hasOutStock && delistView.reasonText.includes("下架原因"), "勾选归档后能看到已下架原因与核验信息: " + JSON.stringify(delistView));
+  }
+  console.log("[PASS] A. 首页 30 条首屏、库存分级展示、已下架归档可查、零 404、SSR/JS 卡片零差异");
 
   // ================= B. 「查看更多」增量追加，不重绘已有节点 =================
   const pageTest = await ev(`(() => {

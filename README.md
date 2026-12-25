@@ -2,6 +2,7 @@
 
 [![deploy-pages](https://github.com/waitaoxiao985/ai-yangmao/actions/workflows/deploy-pages.yml/badge.svg)](https://github.com/waitaoxiao985/ai-yangmao/actions/workflows/deploy-pages.yml)
 [![daily-fallback](https://github.com/waitaoxiao985/ai-yangmao/actions/workflows/daily-fallback.yml/badge.svg)](https://github.com/waitaoxiao985/ai-yangmao/actions/workflows/daily-fallback.yml)
+[![stock-watch](https://github.com/waitaoxiao985/ai-yangmao/actions/workflows/stock-watch.yml/badge.svg)](https://github.com/waitaoxiao985/ai-yangmao/actions/workflows/stock-watch.yml)
 
 自动聚合 **Gemini、ChatGPT、Claude、Grok、Cursor、Antigravity** 等 AI 订阅的公开低价与免费渠道，标注风险等级与库存核验结果，**免注册、无后端、点开即看，交易跳转源站完成**。
 
@@ -39,16 +40,26 @@
 ### 找货与比价效率
 - **显眼的价格排序胶囊**：`最近更新`、`价格从低到高`、`价格从高到低`、`免费优先` 直接放在筛选栏第一排，与下拉框双向同步；跨分页加载仍保持全局有序。
 - **一键快捷筛选磁贴**：根据真实在售数据动态计数（如「10 元以内」「现货已核」「50 元以内」），点一下即筛、再点取消；手机端自动压缩为一排迷你磁贴。
-- **多维组合筛选 + 实时搜索**：支持按产品线快捷胶囊、产品线/羊毛类型/风险等级/价格区间下拉、关键词（标题、卖家、标签）与「显示归档」开关叠加筛选，全部本地毫秒级完成。
+- **多维组合筛选 + 实时搜索**：支持按产品线快捷胶囊、产品线/羊毛类型/风险等级/价格区间下拉、关键词（标题、卖家、标签）与「显示归档/已下架」开关叠加筛选，全部本地毫秒级完成。
 
 ### 「已看过」反馈（纯本地、零追踪）
 - 点击卡片内任意源站链接，立即在当前浏览器标记为已看，原位弱化显示并盖章。
 - 提供 **「隐藏已看」** 开关与 **「清除已看」** 按钮；支持多标签页 `storage` 事件实时同步与浏览器后退 `bfcache` 状态恢复。
 - 记录只存在访客自己的浏览器 `localStorage` 中，不上传任何服务器；换设备或清理缓存会重置。
 
+### 每 2 小时库存与在架巡检（重点）
+- **巡检频率**：GitHub Actions `stock-watch.yml` **每 2 小时自动执行一次全量库存与在架核验**（每偶数小时第 7 分钟 UTC/北京时间触发，支持手动 `workflow_dispatch` 立即运行）。一轮约 65 秒，不在用户点击网页时实时抓源站。
+- **库存分级如实展示（绝不编造件数）**——每张卡片价格正下方都有独立的库存状态行与核验时间：
+  - 🟢 **绿色（精确件数）**：源站公开具体库存数字时写 **`库存 N 件`**（如 `库存 246 件`）；**≤10 件自动变琥珀色提醒库存紧张**。例如 `16688` 商家接口的 `stock_available_quantity`、已匹配店内的商品、`GPTHubs` 镜像卡页面的库存数。
+  - 🔵 **靛蓝（源站库存等级）**：源站只公布库存等级时写源站等级（如 **`库存充足`**、**`库存非常多`**、**`库存一般`**）；**`即将售罄`** 用琥珀色突出（如 `ai_melody`，商家开启了 `inventory_hidden` 隐藏精确件数，不猜数字）。
+  - ⚪ **灰色（未标库存数）**：源站只给「在架状态」或订阅套餐表时写 **`源站在售·未标库存数`**（例如 `wzyp` 商品接口 `status=1` 在架可下单但无公开件数、`xychai` 套餐列表在架等）；店铺内未精确定位到同款的写「源站收录在榜·库存待核」。
+  - 🔴 **已下架 / 已售罄**：源站接口明确返回商品不存在、`商品未上架`、已售罄、或链接 404/410 时立即移出主列表。
+- **核验时间透明**：正常显示 `核验 MM-DD HH:MM`，列表上方显示「库存最近巡检 X 分钟前」。遇到网络超时/403 风控/源站列表拉取失败等**未核实**情况，**保留上次库存结果和 `stock_checked_at`**，显示 `上次核验 MM-DD HH:MM` 或「库存暂未核实·下轮重试」，绝不因网络抖动误删商品。
+- **下架归档与补货复活**：确认下架的商品打上 `unlisted` 标记移入归档（日常采集即使还在聚合页缓存里看到也不会错误拉回主列表）；勾选 **「显示归档/已下架」** 可查看，卡片附红色「下架原因」与核验时间；若后续巡检发现源站补货重新上架，自动复活回主列表。已看记录关联的卡片 `id` 在链接升级后保持不变。
+- **直达链接升级**：原本只跳 `16688` 店铺首页的收录项，一旦在店铺商品列表里唯一匹配到具体商品，自动把跳转链接升级为直达 `/goods/<goods_no>` 商品详情页。
+
 ### 信息透明度与固定链接
 - **风险分级标注**：低 / 中 / 高风险独立色徽章；成品号、合租、镜像类展示高风险提示，提醒封号、售后与 ToS 风险。
-- **库存核验标识**：对开启商家库存核验的来源，已核实在售的报价带 `现货已核` 标签。
 - **报价时效管理**：超过 3 天未复核标「疑似下架」，超过 7 天未复核自动归档（默认隐藏，可勾选查看），价格历史最多保留 10 条。
 - **可收藏的分类页**：每个有非归档报价的产品线（如 `c/chatgpt.html`）和羊毛类型（如 `c/finished_account.html`）都有独立静态页，分类页内筛选与排序自动锁定在对应维度。
 
@@ -82,9 +93,12 @@
 
 纯静态站点，无数据库、无服务器运维：
 
-1. **主采集**：本机 DSH 定时任务每天 **08:00（Asia/Shanghai）** 按 [docs/RUNBOOK.md](docs/RUNBOOK.md) 执行发现查询、固定源采集、库存与链接核验、提交并推送 `data/`。
-2. **云端兜底**：GitHub Actions `daily-fallback.yml` 每天 **UTC 04:00（北京时间 12:00）**（及手动 `workflow_dispatch`）运行 `python scripts/collect.py --sources-only --if-stale` 补充固定源过期数据，有变更则提交推送。
-3. **自动构建发布**：任何推送到 `main` 分支的提交都会触发 `deploy-pages.yml` → 运行纯标准库 `python scripts/build.py` 生成 `site/` → 自动发布到 **GitHub Pages**。
+1. **每日全量采集（更新商品与价格）**：本机 DSH 定时任务每天 **08:00（Asia/Shanghai）** 按 [docs/RUNBOOK.md](docs/RUNBOOK.md) 执行发现查询、固定源采集、库存与链接核验、提交并推送 `data/`。商品覆盖与报价价格以这层为准。
+2. **每 2 小时库存与在架巡检（更新库存数字/等级与上下架状态）**：GitHub Actions `stock-watch.yml` 按 cron `7 */2 * * *`（每 2 小时第 7 分，及手动触发）运行 `python scripts/stock_watch.py`：
+   - 直连商家/发卡接口核实 `16688`（精确件数与售罄）、`wzyp`（上下架 `status`）、`ai_melody`（库存等级与售罄），并重抓列表型源核对在架；
+   - 有数据变更则提交推送（推送前 rebase；若与并发采集冲突则安全放弃本次推送、下一轮重算，绝不强行覆盖新数据）。
+3. **云端日采兜底**：GitHub Actions `daily-fallback.yml` 每天 **UTC 04:00（北京时间 12:00）** 运行 `python scripts/collect.py --sources-only --if-stale`，仅当天尚未采集成功时补采固定源。
+4. **自动构建发布**：任何推送到 `main` 分支的提交都会触发 `deploy-pages.yml` → 运行纯标准库 `python scripts/build.py` 生成 `site/` → 自动发布到 **GitHub Pages**（约 20–30 秒上线）。
 
 `data/` 是唯一数据源；`site/` 为构建产物（已加入 `.gitignore`），不进入版本库。
 
@@ -104,10 +118,12 @@ python -m http.server 8710 -d site
 ```
 > 本地预览根路径是 `/`，而线上 GitHub Pages 挂在 `/ai-yangmao/` 子路径下。前端已用相对路径与 `data-prefix` 处理子路径兼容；运行 E2E 时会自动在 `/ai-yangmao/` 子路径下挂载测试。
 
-若需要运行采集脚本或链接检查：
+若需要手动跑库存巡检或补采（会真实请求源站，非 dry-run 需注明）：
 ```bash
 pip install lxml
-python scripts/collect.py --sources-only --if-stale   # 可选：会真实请求源站补采，非 dry-run
+python scripts/stock_watch.py --dry-run   # 只读演练：打印核验汇总 JSON，绝不写 data/
+python scripts/stock_watch.py            # 正式巡检一次库存与在架并写入 data/
+python scripts/collect.py --sources-only --if-stale   # 可选：真实请求源站补采（当天已采会自动跳过）
 ```
 
 ### 运行测试
@@ -134,7 +150,8 @@ E2E 会在本地 `/ai-yangmao/` 子路径起静态服务，用 CDP 真实鼠标�
 ├── scripts/
 │   ├── collect.py              # 采集主流程与 CLI（--sources-only / --if-stale 等）
 │   ├── adapters.py             # 各源站解析适配器、价格与分类推断
-│   ├── stockcheck.py           # 商家级库存核验
+│   ├── stockcheck.py           # 采集时商家级库存核验（jiayl / ai_melody）
+│   ├── stock_watch.py          # 每 2 小时全量库存/在架巡检（状态机、店铺匹配、防误杀闸）
 │   ├── linkcheck.py            # 死链检查与入口 URL 规范化
 │   ├── store.py                # 标签口径、常量、阈值、合并与归档规则
 │   ├── build.py                # 纯标准库静态站点生成器 → site/
@@ -146,7 +163,7 @@ E2E 会在本地 `/ai-yangmao/` 子路径起静态服务，用 CDP 真实鼠标�
 ├── docs/
 │   ├── RUNBOOK.md              # 每日采集操作手册（给定时任务 agent 用）
 │   └── images/                 # README 预览图
-└── .github/workflows/          # deploy-pages.yml（发布）/ daily-fallback.yml（兜底采集）
+└── .github/workflows/          # deploy-pages.yml（发布）/ stock-watch.yml（2h 巡检）/ daily-fallback.yml（日采兜底）
 ```
 
 ---
@@ -158,7 +175,9 @@ E2E 会在本地 `/ai-yangmao/` 子路径起静态服务，用 CDP 真实鼠标�
 1. **卡片模板必须逐字同构**：`scripts/build.py` 的 `card_html()` 与 `scripts/assets/app.js` 的 `card()` 输出必须完全一致（无换行、同属性顺序、同 `esc` 转义口径）。E2E 会比较服务端卡片与 JS 重绘卡片的 `outerHTML` 字符串，确保首屏 hydration 不“变脸”、不重绘 DOM。
 2. **保留测试依赖的 DOM 契约**：
    - `<main id="list">` 必须以精确字符串出现在生成 HTML 中（不加额外属性）；网格/列表切换通过 JS 给 `#list` 加 `view-list` 类实现。
-   - 保留 `#q`、`#line`、`#type`、`#risk`、`#band`、`#sort`、`#archived`、`#count` 元素 id。
+   - 卡片在 `.price` 后、`.meta` 前必须包含同构的 `.stock-row` 库存行（`stock_row_html` 与 `stockRowHtml` 同为纯字段函数，禁止在卡片模板内调用 `Date.now()` 等动态当前时间，否则会破坏 outerHTML 一致性断言）。
+   - 保留 `#q`、`#line`、`#type`、`#risk`、`#band`、`#sort`、`#archived`、`#count`、`#stock-freshness` 元素 id。
+   - `store.upsert_offers` 中 `unlisted=True`（商家接口确认下架）的商品必须保持 `status="archived"`，只有 `stock_watch.py` 复核补货后清除 `unlisted` 才能回主列表；日常采集不得冲掉已有 `stock_*` 字段。
    - 筛选面板放在 `.shell` 容器内、`<main id="list">` 外部上方，保证对齐。
 3. **文案逐字同步**：`DISCLAIMER`、`HIGH_RISK_NOTE`、`RISK_LABELS`、`LINE_LABELS`、`TYPE_LABELS` 必须与 `scripts/store.py` 逐字一致（跨文件测试断言）。
 4. **安全与可访问性**：外链仅放行 `http/https` 并带 `rel="noopener noreferrer" target="_blank"`；不在 HTML 中内联全量 offers JSON（避免归档数据进入首屏 HTML）；CSS 保留 `[hidden] { display: none !important; }` 防止 flex/badge 样式覆盖 `hidden` 属性。
