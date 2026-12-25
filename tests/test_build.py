@@ -30,6 +30,21 @@ def seed(d):
         "last_changes": {"added": ["a1"], "price_changed": [], "revived": []}})
 
 class TestBuild(unittest.TestCase):
+    def test_removes_orphan_category_pages_on_rebuild(self):
+        # 当某分类（如 official_trial）不再有任何非归档 offer 时，增量重建须删除旧的 c/<type>.html，
+        # 防止历史死链/缺货卡片继续通过旧分类页 URL 被访问。
+        with tempfile.TemporaryDirectory() as d:
+            seed(d)
+            out = os.path.join(d, "site")
+            build.build(d, out)
+            self.assertTrue(pathlib.Path(out, "c", "card_key.html").exists())
+            only = json.loads(pathlib.Path(d, "offers.json").read_text(encoding="utf-8"))[:1]
+            store.save_json(os.path.join(d, "offers.json"), only)
+            build.build(d, out)
+            self.assertTrue(pathlib.Path(out, "c", "finished_account.html").exists())
+            self.assertFalse(pathlib.Path(out, "c", "card_key.html").exists(),
+                             "不再含有效商品的旧分类页必须删除")
+
     def test_pages_and_content(self):
         with tempfile.TemporaryDirectory() as d:
             seed(d)

@@ -44,7 +44,12 @@ git pull --rebase origin main    # 避免基于过期数据采集、减少 ⑥ r
 ```
 
 - 内置 2s 限速、robots 检查、单源隔离（单源失败不影响其他源）。
-- **失败源绝不清空数据**：采集失败保留既有 offers；`last_success` 只在成功时更新。任何情况下不得因采集失败而清空 `data/offers.json` 或删除既有报价。
+- **失败源绝不清空数据**：采集/网络/库存接口失败（`meta.sources[key].error` 非空）一律保留既有 offers，`last_success` 只在成功时更新；任何情况下不得因采集失败而清空 `data/offers.json` 或删除既有报价。**唯一例外**：实时货源核验**成功完成**（`error is None`）的来源，不在本轮「确认有货」结果里的旧报价会被立即下架移除（见 `last_changes.pruned` / `meta.stock_reports`）——这是正常清货，不是采集失败，严禁手工把这些无货旧商品恢复回去。
+- **jiayl（价引力）严格现货口径（2026-12-25 起，详见 `docs/jiayl-stock-audit-2026-12-25.md`）**：
+  - 只采集 `#obl`「参与排名」报价；`#exl`「不参与排名的报价」（缺货 / 超过有效期未核验 / 费用未知 / 同店更贵 SKU）与赞助位一律不收录；无 `/go/` 商品链接的行不收录。
+  - 每条候选必须经 `scripts/stockcheck.py` 跟随跳转并查询商家公开接口确认「商品存在且库存非售罄」后才上架（卡片带 `现货已核` 标签，链接直达商家商品页）。未支持库存核验的其他商家域名不上架。
+  - **条数为个位数（甚至 0 条）是正常现象**，不要拿旧的 `jiayl≈185` 当基准去「修回来」。若所有候选都因网络异常未核实到库存，会记 `stock-check-unreachable` 并保留旧数据（不刷新 `last_seen`）。
+  - 如需只复核 jiayl 而不重采其他源：`& $py scripts/collect.py --data-dir data --sources-only --only jiayl`，随后照常 `& $py scripts/build.py`（`--only` 不会影响 `sources.json`/`meta.sources` 中其他来源，也不会因 `--if-stale` 跳过）。
 - 云端兜底：`.github/workflows/daily-fallback.yml`（cron `0 4 * * *` UTC = 北京 12:00）跑 `collect.py --sources-only --if-stale`（当天已采过则跳过）+ build，仅当 data 有变化才提交。本机成功采集后兜底自动空转。
 
 ## ② 全网发现（每天 3–5 个查询，轮换）
@@ -85,7 +90,7 @@ high 卡片由 build 自动附注："成品号/合租/镜像类存在封号、�
 
 ```powershell
 & $py scripts/build.py          # 生成 site/，容忍空 offers
-& $py -m unittest discover -s tests -v      # Python 测试
+& $py -m unittest discover -s tests -v      # Python 测试（期望 63 个全 OK，含 stockcheck 货源核验与即时清退测试）
 & $node --test tests/test_filter.mjs        # 前端筛选测试
 ```
 

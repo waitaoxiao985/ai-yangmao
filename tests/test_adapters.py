@@ -23,10 +23,15 @@ class TestAdapters(unittest.TestCase):
                 self.assertGreaterEqual(o["price_cny"], 0)
 
     def test_jiayl_anchor(self):
+        # 锚点改为 #obl 参与排名的有货报价 o2498（¥48.40 / 小北Ai / /go/2498）；
+        # 旧的 ¥38.50 小北Ai（o181）实测为「缺货·补货提醒」行，不得再收录。
         offers = adapters.jiayl((FIX / "jiayl.html").read_text(encoding="utf-8"), CASES[0][1])
-        hit = [o for o in offers if o["price_cny"] == 38.5 and o.get("seller") == "小北Ai"
-               and o["deal_type"] == "finished_account"]
-        self.assertTrue(hit, "jiayl 锚点：¥38.50 且 seller=小北Ai 且 deal_type=finished_account")
+        hit = [o for o in offers if o["price_cny"] == 48.4 and o.get("seller") == "小北Ai"
+               and o["deal_type"] == "finished_account" and o["source_url"] == "https://jiayl.cc/go/2498"]
+        self.assertTrue(hit, "jiayl 排名锚点：¥48.40 且 seller=小北Ai 且 /go/2498")
+        self.assertFalse(any(o["price_cny"] == 38.5 for o in offers), "缺货 ¥38.50 行不得收录")
+        for o in offers:
+            self.assertRegex(o["source_url"], r"^https://jiayl\.cc/go/\d+$")
 
     def test_registry_complete(self):
         import collect
@@ -124,21 +129,77 @@ class TestAdapters(unittest.TestCase):
         self.assertTrue(offers)
         self.assertFalse(any(o["line"] == "other" for o in offers), "gemini-pro 页不应有 other")
 
-    def test_jiayl_status_promoted_to_tags(self):
-        # 最终修复 wave 1：源站状态串（缺货/超过有效期未核验/新店等）须提升为 tag，notes 保留。
+    def test_jiayl_excludes_excluded_section_and_statuses(self):
+        # 价引力 <details class="ex">「不参与排名的报价」(#exl / div.exr) 整段不得收录：
+        # 其中包含 缺货 / 超过有效期未核验 / 费用未知 / 同店同档更贵的 SKU。
         offers = adapters.jiayl((FIX / "jiayl.html").read_text(encoding="utf-8"), CASES[0][1])
-        caveat = [o for o in offers if "超过有效期未核验" in (o.get("notes") or "")]
-        self.assertTrue(caveat, "fixture 应含『超过有效期未核验』状态")
-        for o in caveat:
-            self.assertIn("超过有效期未核验", o.get("tags", []), o["title"])  # 状态提升为 tag
-            self.assertIn("超过有效期未核验", o["notes"])             # notes 保留
-        oos = [o for o in offers if "缺货" in (o.get("notes") or "")]
-        self.assertTrue(oos)
-        for o in oos:
-            self.assertIn("缺货", o.get("tags", []), o["title"])
-        # 任意同类状态串（新店/同店同规格多 SKU）也提升为 tag
+        self.assertTrue(offers, "fixture #obl 有参与排名报价，应非空")
+        bad = ("缺货", "售罄", "补货", "超过有效期", "未核验", "费用未知", "仅限新客", "同店同档更贵")
         for o in offers:
-            notes = o.get("notes") or ""
-            for st in ("新店", "同店同规格多 SKU"):
-                if st in notes:
-                    self.assertIn(st, o.get("tags", []), o["title"])
+            blob = " ".join(o.get("tags", [])) + " " + o.get("notes", "")
+            for b in bad:
+                self.assertNotIn(b, blob, f"不得收录排除状态 {b}: {o['title']}")
+            self.assertTrue(o["source_url"].startswith("https://jiayl.cc/go/"), o["source_url"])
+        # fixture 中具体已知 exr 报价 /go/667（超过有效期未核验）不得出现
+        self.assertFalse(any(o["source_url"].endswith("/go/667") for o in offers))
+
+    def test_jiayl_synthetic_dom_only_ranked_with_go_link(self):
+        html_doc = """<html><body>
+        <div class="obl" id="obl">
+          <div class="ofr best" id="o100">
+            <div class="mer"><a href="/merchants/s1"><b>商家甲</b></a></div>
+            <span class="t t-br">1 个月</span><span class="t t-mute">新店</span>
+            <p class="otl" title="Gemini Pro 1个月成品号">Gemini Pro 1个月成品号</p>
+            <span class="pr-n">¥<span class="pr-v">48.40</span></span>
+            <span class="comp">无额外手续费</span>
+            <a class="pp cta" href="/go/100">去购买</a>
+          </div>
+          <div class="ofr spo" id="spo">
+            <div class="mer"><a href="/merchants/s2"><b>赞助商家</b></a></div>
+            <p class="otl" title="Gemini Pro 赞助位">Gemini Pro 赞助位</p>
+            <span class="pr-n">¥38.00</span><a class="cta" href="/advertise">推广</a>
+          </div>
+          <div class="ofr" id="o101">
+            <div class="mer"><a href="/merchants/s1"><b>商家甲</b></a></div>
+            <span class="t t-mute">缺货</span>
+            <p class="otl" title="Gemini Pro 缺货行">Gemini Pro 缺货行</p>
+            <span class="pr-n">¥39.00</span><a class="pp cta" href="/go/101">去购买</a>
+          </div>
+          <div class="ofr" id="o102">
+            <div class="mer"><a href="/merchants/s1"><b>商家甲</b></a></div>
+            <span class="t t-high">超过有效期未核验</span>
+            <p class="otl" title="Gemini Pro 过期未核验行">Gemini Pro 过期未核验行</p>
+            <span class="pr-n">¥40.00</span><a class="pp cta" href="/go/102">去购买</a>
+          </div>
+          <div class="ofr" id="o103">
+            <div class="mer"><a href="/merchants/s1"><b>商家甲</b></a></div>
+            <p class="otl" title="Gemini Pro 无购买链接行">Gemini Pro 无购买链接行</p>
+            <span class="pr-n">¥41.00</span><button class="cta">补货提醒</button>
+          </div>
+        </div>
+        <details class="ex"><div id="exl">
+          <div class="exr" id="o200">
+            <div class="mer"><a href="/merchants/s3"><b>商家乙</b></a></div>
+            <span class="t t-high">超过有效期未核验</span>
+            <p class="otl" title="Gemini Pro 排除区报价">Gemini Pro 排除区报价</p>
+            <span class="pr-n">¥30.00</span><a class="btn cta" href="/go/200">去购买</a>
+          </div>
+        </div></details>
+        </body></html>"""
+        offers = adapters.jiayl(html_doc, CASES[0][1])
+        self.assertEqual(len(offers), 1, offers)
+        o = offers[0]
+        self.assertEqual(o["source_url"], "https://jiayl.cc/go/100")
+        self.assertEqual(o["price_cny"], 48.4)
+        self.assertEqual(o["seller"], "商家甲")
+        self.assertEqual(o["duration"], "1 个月")
+        self.assertIn("新店", o["tags"])
+        self.assertNotIn("缺货", " ".join(o["tags"]) + o["notes"])
+
+    def test_jiayl_missing_obl_returns_empty(self):
+        html_doc = """<html><body>
+        <div class="exr" id="o200"><p class="otl" title="Gemini Pro 无排名容器"></p>
+        <span class="pr-n">¥30.00</span><a href="/go/200">去购买</a></div>
+        </body></html>"""
+        self.assertEqual(adapters.jiayl(html_doc, CASES[0][1]), [])
+

@@ -353,6 +353,14 @@ def build(data_dir="data", out_dir="site"):
                       list_body(subset, source_names, deal_type=dt),
                       prefix="../", body_attrs=f' data-type="{esc(dt)}"', meta=meta))
 
+    # 清理已不再有任何非归档 offer 的旧分类页（如 c/official_trial.html），避免增量构建残留死链卡片
+    c_dir = out_dir / "c"
+    if c_dir.is_dir():
+        expected_c = {rel for rel in pages if rel.startswith("c/") and rel.endswith(".html")}
+        for old_c in c_dir.glob("*.html"):
+            if f"c/{old_c.name}" not in expected_c:
+                old_c.unlink()
+
     emit("sources.html", page("数据来源 · AI 羊毛站", sources_body(sources), meta=meta))
     emit("updates.html", page("最近更新 · AI 羊毛站",
                               updates_body(offers, meta, source_names), meta=meta))

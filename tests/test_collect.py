@@ -100,5 +100,127 @@ class TestCollect(unittest.TestCase):
             err = meta["sources"]["bad"]["error"]
             self.assertTrue("KeyError" in err or "ValueError" in err, err)
 
+J_SRC = {"key": "jiayl", "name": "价引力", "url": "https://jiayl.cc/subscriptions/gemini-pro-any-account",
+         "kind": "comparison", "adapter": "jiayl", "tier": "fixed", "verify_stock": True}
+
+
+class TestJiaylStockFlow(unittest.TestCase):
+    def setUp(self):
+        self._orig_jiayl = collect.ADAPTERS.get("jiayl")
+        collect.ADAPTERS["jiayl"] = lambda text, base: [
+            dict(title="Gemini Pro 排名A", line="gemini", deal_type="finished_account",
+                 price_cny=48.4, source_url="https://jiayl.cc/go/2498", seller="小北Ai"),
+            dict(title="Gemini Pro 排名B", line="gemini", deal_type="finished_account",
+                 price_cny=55.0, source_url="https://jiayl.cc/go/3567", seller="小北Ai"),
+        ]
+
+    def tearDown(self):
+        if self._orig_jiayl is None:
+            collect.ADAPTERS.pop("jiayl", None)
+        else:
+            collect.ADAPTERS["jiayl"] = self._orig_jiayl
+
+    def _fetcher(self, url, **kw):
+        if url.endswith("robots.txt"):
+            return "User-agent: *\nAllow: /\n"
+        return "<html><div id='obl'></div></html>"
+
+    def test_run_source_filters_by_merchant_stock(self):
+        def fake_filter(offers, **kw):
+            kept = [dict(offers[0], source_url="https://www.16688.com.cn/goods/G2498",
+                         tags=["现货已核"])]
+            return kept, {"checked": 2, "kept": 1, "removed": 1, "errors": 0}
+
+        with mock.patch.object(collect.stockcheck, "filter_verified_in_stock", side_effect=fake_filter):
+            r = collect.run_source(J_SRC, fetcher=self._fetcher)
+        self.assertIsNone(r["error"], r)
+        self.assertEqual(r["count"], 1)
+        self.assertEqual(r["offers"][0]["source_url"], "https://www.16688.com.cn/goods/G2498")
+        self.assertEqual(r["stock_report"]["removed"], 1)
+
+    def test_total_stock_check_network_failure_keeps_old_data(self):
+        def fake_filter(offers, **kw):
+            return [], {"checked": len(offers), "kept": 0, "removed": 0, "errors": len(offers)}
+
+        with tempfile.TemporaryDirectory() as d:
+            store.save_json(os.path.join(d, "offers.json"),
+                            [dict(id="old_jy", title="old", line="gemini", deal_type="finished_account",
+                                  price_cny=30, source="jiayl", source_url="https://jiayl.cc/go/999",
+                                  first_seen="2026-12-25", last_seen="2026-12-25", status="active",
+                                  price_history=[{"date": "2026-12-25", "price": 30}])])
+            store.save_json(os.path.join(d, "sources.json"), {"sources": [J_SRC]})
+            store.save_json(os.path.join(d, "meta.json"), {})
+            with mock.patch.object(collect, "fetch", side_effect=self._fetcher), \
+                 mock.patch.object(collect.stockcheck, "filter_verified_in_stock", side_effect=fake_filter):
+                rc = collect.main(["--data-dir", d, "--only", "jiayl"])
+            self.assertEqual(rc, 0)
+            offers = store.load_json(os.path.join(d, "offers.json"), [])
+            self.assertEqual([o["id"] for o in offers], ["old_jy"], "库存接口整体不可达时保留旧数据")
+            meta = store.load_json(os.path.join(d, "meta.json"), {})
+            self.assertTrue(meta["sources"]["jiayl"]["error"].startswith("stock-check"), meta["sources"]["jiayl"])
+
+    def test_only_prunes_unverified_jiayl_keeps_ai_melody_and_sources(self):
+        def fake_filter(offers, **kw):
+            kept = [dict(offers[0], source_url="https://www.16688.com.cn/goods/G2498",
+                         tags=["现货已核"])]
+            return kept, {"checked": 2, "kept": 1, "removed": 1, "errors": 0}
+
+        keep_oid = store.offer_id("jiayl", "https://www.16688.com.cn/goods/G2498", "Gemini Pro 排名A")
+        dead_oid = store.offer_id("jiayl", "https://jiayl.cc/subscriptions/gemini-pro-any-account", "缺货旧商品")
+        with tempfile.TemporaryDirectory() as d:
+            store.save_json(os.path.join(d, "offers.json"), [
+                dict(id=dead_oid, title="缺货旧商品", line="gemini", deal_type="finished_account",
+                     price_cny=38.5, source="jiayl",
+                     source_url="https://jiayl.cc/subscriptions/gemini-pro-any-account",
+                     first_seen="2026-12-25", last_seen="2026-12-25", status="active",
+                     price_history=[{"date": "2026-12-25", "price": 38.5}]),
+                dict(id="mel1", title="ChatGPT Plus 卡密", line="chatgpt", deal_type="card_key",
+                     price_cny=50, source="ai_melody", source_url="https://ai-melody.shop/p/1",
+                     first_seen="2026-12-25", last_seen="2026-12-25", status="active",
+                     price_history=[{"date": "2026-12-25", "price": 50}]),
+            ])
+            other_src = {"key": "ai_melody", "name": "AM", "url": "https://ai-melody.shop/",
+                         "kind": "shop", "adapter": "ai_melody", "tier": "fixed", "last_success": "old"}
+            store.save_json(os.path.join(d, "sources.json"), {"sources": [J_SRC, other_src]})
+            store.save_json(os.path.join(d, "meta.json"), {"sources": {"ai_melody": {"count": 23, "error": None}}})
+            with mock.patch.object(collect, "fetch", side_effect=self._fetcher), \
+                 mock.patch.object(collect.stockcheck, "filter_verified_in_stock", side_effect=fake_filter):
+                rc = collect.main(["--data-dir", d, "--only", "jiayl"])
+            self.assertEqual(rc, 0)
+            offers = store.load_json(os.path.join(d, "offers.json"), [])
+            ids = sorted(o["id"] for o in offers)
+            self.assertEqual(ids, sorted([keep_oid, "mel1"]), f"死链 jiayl 应被移除、ai_melody 不受影响: {ids}")
+            src_doc = store.load_json(os.path.join(d, "sources.json"), {})
+            self.assertEqual([s["key"] for s in src_doc["sources"]], ["jiayl", "ai_melody"],
+                             "sources.json 不得因 --only 丢失其他来源")
+            meta = store.load_json(os.path.join(d, "meta.json"), {})
+            self.assertIn("ai_melody", meta["sources"], "meta.sources 保留未采集来源的旧状态")
+            self.assertIn("pruned", meta["last_changes"])
+            self.assertIn(dead_oid, meta["last_changes"]["pruned"])
+
+    def test_confirmed_all_out_of_stock_clears_source_offers(self):
+        # 解析到了候选，但商家端全部确认无货/商品不存在 -> error=None, offers=[] -> 下架该源旧报价
+        def fake_filter(offers, **kw):
+            return [], {"checked": len(offers), "kept": 0, "removed": len(offers), "errors": 0}
+
+        old_id = store.offer_id("jiayl", "https://jiayl.cc/go/2498", "Gemini Pro 排名A")
+        with tempfile.TemporaryDirectory() as d:
+            store.save_json(os.path.join(d, "offers.json"),
+                            [dict(id=old_id, title="Gemini Pro 排名A", line="gemini",
+                                  deal_type="finished_account", price_cny=48.4, source="jiayl",
+                                  source_url="https://jiayl.cc/go/2498", first_seen="2026-12-25",
+                                  last_seen="2026-12-25", status="active",
+                                  price_history=[{"date": "2026-12-25", "price": 48.4}])])
+            store.save_json(os.path.join(d, "sources.json"), {"sources": [J_SRC]})
+            store.save_json(os.path.join(d, "meta.json"), {})
+            with mock.patch.object(collect, "fetch", side_effect=self._fetcher), \
+                 mock.patch.object(collect.stockcheck, "filter_verified_in_stock", side_effect=fake_filter):
+                collect.main(["--data-dir", d])
+            offers = store.load_json(os.path.join(d, "offers.json"), [])
+            self.assertEqual(offers, [], "确认全部无货时应从网站数据中移除该源无货商品")
+            meta = store.load_json(os.path.join(d, "meta.json"), {})
+            self.assertIsNone(meta["sources"]["jiayl"]["error"])
+
+
 if __name__ == "__main__":
     unittest.main()

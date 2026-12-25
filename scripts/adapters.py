@@ -7,7 +7,8 @@
     ai_melody 公开目录 JSON 解析、AI_MELODY_SKIP/AI_TITLE_KEYWORDS 范围过滤、JIAYL_PERIPHERAL 防御。
 
 现实可达性（2026-12-25 实测，详见 task-4-report.md）：
-  jiayl      200，公开比价页，189 条 Gemini Pro 成品号报价 → 正常解析。
+  jiayl      200，公开比价页；仅采集 #obl 参与排名的报价并逐条核验商家端库存，
+             排除 #exl「不参与排名的报价」（缺货/超期未核验/费用未知/更贵重复 SKU）。
   ai_melody  首页为 JS 壳；公开目录经 /user/api/index/commodity?categoryId=0 提供（含价格）→ 解析该 JSON。
   parity     robots.txt 对 * 全站 Disallow: / → 不采集，返回 []（live 记 robots 失败）。
   suzhe      /store 与首页 / 均 Cloudflare 403 挑战（2026-12-25 探测）→ 无公开目录，返回 []。
@@ -74,20 +75,16 @@ def make_offer(title, price, price_note, url, kind, default_line=None, **kw):
 def clean(s):
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", s or ""))).strip()
 
-# ---- jiayl 选择器（依据 tests/fixtures/jiayl.html，2026-12-25 抓取，200，590442 bytes）----
-# 证据：每条报价以商家链接开头 `<a href="/merchants/16688"><b>小北Ai</b></a>`；标题 `<p class="otl" title="…">`；
-#   价格 `<div class="pr"><span class="pr-n">¥38.50</span></div>`（精选行嵌套 `<span class="pr-v">48.40</span>`）；
-#   时长 `<span class="t t-br">3 个月</span>`/`未写时长`；状态 `<span class="t t-mute">缺货</span>`/`t-high 超过有效期未核验`；
-#   购买跳转 `<a … href="/go/2498">`；页头 facts `<b>商家提供成品账号</b>`。锚点 ¥38.50 / 小北Ai。
-JIAYL_ROW_SPLIT = r'(?=<a href="/merchants/)'
-JIAYL_SELLER    = r'<b>([^<]*)</b>'
-JIAYL_TITLE     = r'<p class="otl" title="([^"]*)"'
-JIAYL_PRICE     = r'class="pr-n">(.*?)</span>'          # 取首个 </span>，去标签后兼容嵌套 pr-v
-JIAYL_DURATION  = r'<span class="t t-br">([^<]*)</span>'
-JIAYL_STATUS    = r'<span class="t t-(?:mute|high)">([^<]*)</span>'
-JIAYL_GOLINK    = r'href="(/go/\d+)"'
-JIAYL_COMP      = r'<span class="comp">(.*?)</span>'
-JIAYL_DELIVERY  = "商家提供成品账号"                      # 页头 facts 交付事实（lxml 提取，兜底常量）
+# ---- jiayl 选择器（lxml DOM，2026-12-25 按线上 DOM 重构）----
+# 页面结构：#obl 为「参与排名」报价列表（div.ofr，赞助推广行为 div.ofr.spo 且链接 /advertise）；
+#   #exl（位于 <details class="ex">「不参与排名的报价」折叠块内）为 div.exr，含 缺货 / 超过有效期未核验 /
+#   费用未知 / 仅限新客 / 同店同档更贵的 SKU——一律不得收录。
+# 行内字段：标题 p.otl[@title]；价格 span.pr-v（到手价数字）+ span.comp（标价/手续费说明）；
+#   时长 span.t-br（「未写时长」归 unknown）；标签 span.t-mute/t-high（如「新店」）；
+#   商家链接 a[href^="/merchants/"] b；购买直达链接 a[href^="/go/"]（缺 /go/ 链接的行不上架）。
+JIAYL_DELIVERY = "商家提供成品账号"
+JIAYL_BAD_STATUS = ("缺货", "售罄", "补货", "超过有效期", "未核验", "费用未知", "仅限新客", "同店同档更贵")
+JIAYL_GOLINK_RE = r"/go/\d+"
 
 # jiayl 防御（Round 4 Minor1）：仅当“标题本身是周边服务”才跳过（接码/扫码服务/kyc/代注册/邮箱售卖）。
 # 标题 merely 提及 扫码验证/邮箱 是账号交付属性（AI 账号），保留——故不用宽泛的 AI_MELODY_SKIP。
@@ -134,56 +131,87 @@ def _jiayl_default_line(base):
     return None
 
 
+def _span_texts(el, cls_name):
+    return [clean(s.text_content()) for s in el.xpath(
+        './/span[contains(concat(" ", normalize-space(@class), " "), " '
+        + cls_name + ' ")]') if clean(s.text_content())]
+
+
 def jiayl(text, base):
-    """价引力比价页（comparison）：lxml 解析 + 校准正则逐条抽取，经 make_offer 构造。"""
-    doc = LH.fromstring(text or "")
-    # lxml 提取页头交付事实（brief Step 5 doc=LH.fromstring）；兜底常量。
-    delivery_page = JIAYL_DELIVERY
-    for b in doc.xpath("//b/text()"):
-        if "成品账号" in b:
-            delivery_page = b
-            break
+    """价引力比价页：仅抽取 #obl 参与排名、带 /go/ 购买链接、无排除状态标签的报价。
+
+    商家端「商品是否存在 / 是否有货」由 scripts/stockcheck.py 在采集阶段逐条核验；
+    纯解析层保证不混入 #exl 排除区、赞助位、缺货/超期未核验/费用未知行，且 source_url 绝不回退为分类页 URL。
+    """
+    if not (text or "").strip():
+        return []
+    try:
+        doc = LH.fromstring(text)
+    except Exception:
+        return []
     offers = []
-    default_line = _jiayl_default_line(base)  # Round 5 页面语境线
-    # 站点专用抽取：按商家链接切块（内部文本工具，非 brief 逐字）。
-    chunks = [c for c in re.split(JIAYL_ROW_SPLIT, text or "") if c.startswith('<a href="/merchants/')]
-    for c in chunks:
-        title_m = re.search(JIAYL_TITLE, c)
-        price_m = re.search(JIAYL_PRICE, c, re.S)
-        if not title_m or not price_m:
-            continue
-        title = clean(html.unescape(title_m.group(1)))
-        if not title or JIAYL_PERIPHERAL.search(title):
-            continue
-        price, price_note = parse_price(re.sub(r"<[^>]+>", "", price_m.group(1)))
-        seller_m = re.search(JIAYL_SELLER, c)
-        seller = clean(html.unescape(seller_m.group(1))) if seller_m else ""
-        dur_m = re.search(JIAYL_DURATION, c)
-        duration = clean(dur_m.group(1)) if dur_m else "unknown"
-        if duration in ("未写时长", ""):
-            duration = "unknown"
-        status_m = re.search(JIAYL_STATUS, c)
-        status = clean(status_m.group(1)) if status_m else ""
-        go_m = re.search(JIAYL_GOLINK, c)
-        url = abs_url(base, go_m.group(1)) if go_m else base
-        comp_m = re.search(JIAYL_COMP, c, re.S)
-        if comp_m:
-            comp = clean(comp_m.group(1))
+    default_line = _jiayl_default_line(base)
+    for obl in doc.xpath('//*[@id="obl"]'):
+        for el in obl.xpath('.//div[contains(concat(" ", normalize-space(@class), " "), " ofr ")]'):
+            cls_tokens = (el.get("class") or "").split()
+            if "spo" in cls_tokens or el.xpath('.//a[contains(@href, "/advertise")]'):
+                continue
+            go_hrefs = [h.strip() for h in el.xpath('.//a[starts-with(@href, "/go/")]/@href')
+                        if re.fullmatch(JIAYL_GOLINK_RE, h.strip())]
+            if not go_hrefs:
+                continue  # 无直达商品链接（如「补货提醒」按钮），不上架
+
+            # 状态/标签徽章（排除时长 t-br）与按钮文案检查
+            badge_texts = []
+            for s in el.xpath('.//span[contains(concat(" ", normalize-space(@class), " "), " t-mute ")'
+                              ' or contains(concat(" ", normalize-space(@class), " "), " t-high ")'
+                              ' or contains(concat(" ", normalize-space(@class), " "), " t-warn ")]'):
+                t = clean(s.text_content())
+                if t:
+                    badge_texts.append(t)
+            cta_texts = [clean(a.text_content()) for a in el.xpath('.//a[starts-with(@href, "/go/")]')]
+            check_blob = " ".join(badge_texts + cta_texts)
+            if any(bad in check_blob for bad in JIAYL_BAD_STATUS):
+                continue
+
+            titles = el.xpath('.//p[contains(concat(" ", normalize-space(@class), " "), " otl ")]/@title')
+            if not titles:
+                titles = [p.text_content() for p in el.xpath(
+                    './/p[contains(concat(" ", normalize-space(@class), " "), " otl ")]')]
+            title = clean(html.unescape(titles[0])) if titles else ""
+            if not title or JIAYL_PERIPHERAL.search(title):
+                continue
+
+            prv = _span_texts(el, "pr-v")
+            if prv:
+                price, price_note = parse_price(" ".join(prv))
+            else:
+                prn = [clean(n.text_content()) for n in el.xpath(
+                    './/span[contains(concat(" ", normalize-space(@class), " "), " pr-n ")]')]
+                price, price_note = parse_price(" ".join(prn))
+            if price <= 0 or price_note == "价格见源站":
+                continue  # 价格/费用不明不上架
+            comp = " ".join(_span_texts(el, "comp"))
             if comp:
-                price_note = (price_note + " " + comp).strip()
-        # 不传 delivery 给 make_offer：jiayl 行内无逐条交付文本，类型由标题判定（保留 official_trial/默认类型）。
-        o = make_offer(title, price, price_note, url, "comparison", default_line=default_line,
-                       seller=seller, duration=duration)
-        o["delivery"] = delivery_page  # 页面级交付事实（make_offer 已按标题定型，此处置字段不影响类型）
-        if status:
-            o["notes"] = (o["notes"] + " " + status).strip()
-            tags = list(o.get("tags") or [])
-            if "缺货" in status and "缺货" not in tags:
-                tags.append("缺货")
-            if status not in tags:
-                tags.append(status)
-            o["tags"] = tags
-        offers.append(o)
+                price_note = comp
+
+            sellers = [clean(t) for t in el.xpath('.//a[contains(@href, "/merchants/")]//b/text()') if clean(t)]
+            if not sellers:
+                sellers = [clean(b.text_content()) for b in el.xpath('.//b') if clean(b.text_content())]
+            seller = sellers[0] if sellers else ""
+
+            durs = [d for d in _span_texts(el, "t-br") if d != "未写时长"]
+            duration = durs[0] if durs else "unknown"
+
+            url = abs_url(base, go_hrefs[0])
+            o = make_offer(title, price, price_note, url, "comparison", default_line=default_line,
+                           seller=seller, duration=duration)
+            o["delivery"] = JIAYL_DELIVERY
+            keep_tags = list(dict.fromkeys(badge_texts))
+            if keep_tags:
+                o["tags"] = keep_tags
+                o["notes"] = " ".join(keep_tags)
+            offers.append(o)
     return offers
 
 
