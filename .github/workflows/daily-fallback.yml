@@ -1,0 +1,26 @@
+name: daily-fallback
+on:
+  schedule: [{ cron: "0 4 * * *" }]
+  workflow_dispatch:
+permissions: { contents: write }
+concurrency: { group: daily-fallback, cancel-in-progress: false }
+jobs:
+  fallback:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install lxml
+      - run: python scripts/collect.py --sources-only --if-stale
+      - run: python scripts/build.py
+      - name: commit if changed
+        run: |
+          git config user.name "ai-yangmao-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data
+          if git diff --cached --quiet; then echo "no change"; else
+            git commit -m "chore: daily fallback collection"
+            git pull --rebase origin main
+            git push
+          fi
