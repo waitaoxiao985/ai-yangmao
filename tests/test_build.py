@@ -505,6 +505,16 @@ class TestUIRedesign(unittest.TestCase):
         self.assertIn('class="table-wrap"', (out / "sources.html").read_text(encoding="utf-8"))
         self.assertIn('class="prose"', (out / "about.html").read_text(encoding="utf-8"))
 
+    def test_meta_description_and_open_graph_tags(self):
+        out = self.build_many(5)
+        for name in ("index.html", "c/chatgpt.html", "about.html"):
+            h = (out / name).read_text(encoding="utf-8")
+            head = h.split("</head>")[0]
+            self.assertIn('<meta name="description" content="', head, name)
+            self.assertIn('property="og:title"', head, name)
+            self.assertIn('property="og:description"', head, name)
+            self.assertIn('property="og:site_name"', head, name)
+
 
 class TestCleanNotesDisplay(unittest.TestCase):
     def test_clean_notes_strips_raw_urls_and_garbled_warranty_prices(self):

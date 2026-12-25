@@ -3,3 +3,9 @@ __pycache__/
 site/
 .pytest_cache/
 .superpowers/
+.env
+.env.*
+!.env.example
+Thumbs.db
+.DS_Store
+node_modules/

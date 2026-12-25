@@ -16,6 +16,7 @@ import store
 
 ASSETS_DIR = pathlib.Path(__file__).resolve().parent / "assets"
 EMPTY_TEXT = "暂无收录的报价。采集恢复后这里会自动更新；可以先看看来源列表与关于页。"
+SITE_DESCRIPTION = "AI 订阅羊毛与优惠比价聚合站：每日自动采集 Gemini、ChatGPT、Claude 等公开低价报价，风险分级、库存核验、免注册直达源站。"
 KIND_LABELS = {"comparison": "比价站", "shop": "卡网/商店", "login_walled": "登录墙"}
 PAGE_SIZE = 30
 BAND_OPTIONS = [("free", "免费"), ("le10", "≤¥10"), ("le50", "≤¥50"),
@@ -547,6 +548,11 @@ def page(title, body, prefix="", body_attrs="", meta=None, active=""):
         '<meta charset="utf-8">\n'
         '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
         f'<title>{esc(title)}</title>\n'
+        f'<meta name="description" content="{esc(SITE_DESCRIPTION)}">\n'
+        f'<meta property="og:title" content="{esc(title)}">\n'
+        f'<meta property="og:description" content="{esc(SITE_DESCRIPTION)}">\n'
+        '<meta property="og:site_name" content="AI 羊毛站">\n'
+        '<meta property="og:type" content="website">\n'
         + THEME_BOOTSTRAP
         + f'<link rel="stylesheet" href="{prefix}assets/style.css">\n'
         '</head>\n'
