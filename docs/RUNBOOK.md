@@ -51,6 +51,7 @@ git pull --rebase origin main    # 避免基于过期数据采集、减少 ⑥ r
   - **条数为个位数（甚至 0 条）是正常现象**，不要拿旧的 `jiayl≈185` 当基准去「修回来」。若所有候选都因网络异常未核实到库存，会记 `stock-check-unreachable` 并保留旧数据（不刷新 `last_seen`）。
 - **ai_melody（April-Melody-AI，异次元发卡）口径（2026-12-25 起）**：链接直达真实商品页 `https://ai-melody.shop/item/<id>`（旧版猜测的 `#commodity-<id>` 只是哈希锚点、点了会落在首页，已彻底废弃）；适配器剔除已售罄（`stock_state=0` / `stock='已售罄'`）、停售（`status=0`）、隐藏（`hide=1`）与无 id 商品，`即将售罄`（`stock_state=1`）商家页面仍有现货（`is_stock=true`）故保留；同时开启 `verify_stock` 按目录 API 复核库存并在核验成功时立即清退下架项（卡片带 `现货已核`）；`deal_type`/`delivery` 按标题+tags 分类，不再向用户展示「类型待人工核对」。
   - 如需只复核 jiayl 而不重采其他源：`& $py scripts/collect.py --data-dir data --sources-only --only jiayl`，随后照常 `& $py scripts/build.py`（`--only` 不会影响 `sources.json`/`meta.sources` 中其他来源，也不会因 `--if-stale` 跳过）。
+- **source_url 死链防护（`scripts/linkcheck.py`，2026-12-25 起）**：6 个 discovered 源开启 `verify_links`，采集后按 URL 去重复核可达性；仅 HTTP 404/410 判「确认失效」并立即剔除（含既有报价的过期 URL），403/429/5xx/超时等「未能核实」保留，不因网络波动错杀。结果记入 `meta.link_reports`。XYAI 价格页「去入口站购买」旧路径（`/subscribe`、`/vibe-code/dashboard` 实测 404/403）已由 `normalize_source_url` 规范到入口站哈希路由 `https://new.xychatai.com/pastel/#/...`，旧 URL 报价在刷新时清退。
 - 云端兜底：`.github/workflows/daily-fallback.yml`（cron `0 4 * * *` UTC = 北京 12:00）跑 `collect.py --sources-only --if-stale`（当天已采过则跳过）+ build，仅当 data 有变化才提交。本机成功采集后兜底自动空转。
 
 ## ② 全网发现（每天 3–5 个查询，轮换）

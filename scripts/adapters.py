@@ -21,6 +21,7 @@ import json
 from urllib.parse import urljoin, urlsplit
 from lxml import html as LH
 import store
+import linkcheck
 
 # ============== 公共助手（brief Step 5 逐字为基础；Round 5 控制器授权扩展见各注释） ==============
 def abs_url(base, href):
@@ -487,7 +488,8 @@ def xychai(text, base_url):
     """XYAI /pricing：每 (档位 x-plan-title, 卡型 x-period) 一条。纯解析、无网络。
     title=f"XYAI {档位} {卡型}"；deal_type=mirror_relay（镜像，risk high 由 store.RISK_BY_TYPE 派生）；
     url=「去入口站购买」abs（允许重复 url，不同标题→不同 id）。无库存数据 → 不编造现货标签；
-    notes「额度/规则以入口站为准；售后按问题时长补偿，不保整号」。"""
+    上游旧入口路径（如 /subscribe）经 linkcheck.normalize_source_url 规范到 /pastel/# 哈希路由；
+     notes「额度/规则以入口站为准；售后按问题时长补偿，不保整号」。"""
     if not (text or "").strip():
         return []
     try:
@@ -501,7 +503,7 @@ def xychai(text, base_url):
         if not te or not buy:
             continue
         tier = clean(te[0].text_content())
-        url = abs_url(base_url, buy[0].get("href"))
+        url = linkcheck.normalize_source_url(abs_url(base_url, buy[0].get("href")))
         for li in art.xpath(".//li[.//*[contains(@class,'x-period')]]"):
             pe = li.xpath(".//*[contains(@class,'x-period')]")
             xe = li.xpath(".//*[contains(@class,'x-price')]")

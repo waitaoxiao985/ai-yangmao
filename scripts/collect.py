@@ -5,6 +5,7 @@ from urllib.parse import urlparse
 import store
 import adapters
 import stockcheck
+import linkcheck
 
 # 源站过滤 bot UA，模拟浏览器以抓取公开目录；透明度说明见 README/RUNBOOK 后续补充
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
@@ -57,6 +58,13 @@ def run_source(src, fetcher=fetch, sleeper=time.sleep):
         # 商家端库存核验（默认对 jiayl 开启，也可由 sources.json verify_stock 指定）：
         # 只保留商家端确认有货的商品；若所有候选均因网络异常未能核实（errors == checked），
         # 视为源级暂时故障，保留旧数据且不刷新 last_seen（由 stale 规则兜底标记疑似下架）。
+        # source_url 可达性复核（sources.json verify_links 指定）：仅剔除确认 404/410 的死链，
+        # 403/超时等「未能核实」保留，避免上游改版或网络波动误清空数据。
+        link_report = None
+        if src.get("verify_links", False) and offers:
+            offers, link_report = linkcheck.filter_live_links(offers, sleeper=sleeper)
+            if any(o.get(k) in (None, "") for k in ("title", "source_url")):
+                raise ValueError(f"invalid linked offer fields: {o}")
         need_verify = src.get("verify_stock", src["adapter"] == "jiayl")
         if need_verify and offers:
             offers, stock_report = stockcheck.filter_verified_in_stock(offers, sleeper=sleeper)
@@ -66,10 +74,10 @@ def run_source(src, fetcher=fetch, sleeper=time.sleep):
                     raise ValueError(f"invalid verified offer fields: {o}")
             if stock_report["checked"] > 0 and stock_report["errors"] == stock_report["checked"]:
                 return {"count": 0, "error": "stock-check-unreachable", "offers": [],
-                        "stock_report": stock_report}
+                        "stock_report": stock_report, "link_report": link_report}
             return {"count": len(offers), "error": None, "offers": offers,
-                    "stock_report": stock_report}
-        return {"count": len(offers), "error": None, "offers": offers}
+                    "stock_report": stock_report, "link_report": link_report}
+        return {"count": len(offers), "error": None, "offers": offers, "link_report": link_report}
     except Exception as e:
         return {"count": 0, "error": f"{type(e).__name__}: {e}", "offers": []}
 
@@ -95,12 +103,15 @@ def main(argv=None):
     existing = store.load_json(os.path.join(a.data_dir, "offers.json"), [])
     results, incoming = {}, []
     stock_reports = dict(meta.get("stock_reports") or {}) if only_keys else {}
+    link_reports = dict(meta.get("link_reports") or {}) if only_keys else {}
     verified_keys = set()
     for s in sources:
         r = run_source(s, fetcher=fetch)  # resolve module-global fetch at call time so tests can patch collect.fetch
         results[s["key"]] = {"count": r["count"], "error": r["error"]}
         if r.get("stock_report") is not None:
             stock_reports[s["key"]] = r["stock_report"]
+        if r.get("link_report") is not None:
+            link_reports[s["key"]] = r["link_report"]
         incoming += r["offers"]
         if r["error"] is None:
             s["last_success"] = now_iso
@@ -110,8 +121,32 @@ def main(argv=None):
         if r.get("stock_report"):
             sr = r["stock_report"]
             msg += f" [stock checked={sr['checked']} kept={sr['kept']} removed={sr['removed']} errors={sr['errors']}]"
+        if r.get("link_report"):
+            lr = r["link_report"]
+            msg += f" [link checked={lr['checked']} kept={lr['kept']} removed={lr['removed']} unverified={len(lr['unverified'])}]"
         print(msg)
     merged, changes = store.upsert_offers(existing, incoming, today)
+    # 确认 404/410 的旧 source_url 即时清退（即使本次是 --only 定向采集/上游已改链接），
+    # 避免死链以 active 或归档形式长期留在 offers.json。对已启用 verify_links 的来源
+    # 复核既有报价的 URL（去重），兜住历史遗留的失效链接。
+    dead_urls = {u for lr in link_reports.values() for u in lr.get("dead_urls", [])}
+    link_verified_keys = {s["key"] for s in sources if s.get("verify_links", False)}
+    existing_urls = sorted({o.get("source_url") for o in existing
+                            if o.get("source") in link_verified_keys and o.get("source_url")})
+    if existing_urls:
+        statuses = linkcheck.audit_urls(existing_urls)
+        new_dead = sorted(u for u, st in statuses.items() if st == "dead")
+        if new_dead:
+            link_reports["existing_audit"] = {"checked": len(statuses), "dead_urls": new_dead}
+        dead_urls.update(new_dead)
+    # 已被规范化的旧入口 URL（如 /subscribe、/vibe-code/dashboard）一律视为过期：
+    # 同源同标题的规范 URL 报价会替代它，旧 URL 即使返回 403 也不再保留。
+    for o in existing:
+        u = o.get("source_url")
+        if u and linkcheck.normalize_source_url(u) != u:
+            dead_urls.add(u)
+    if dead_urls:
+        merged = [o for o in merged if o.get("source_url") not in dead_urls]
     # 即时清退：已通过实时货源核验的来源，凡本轮未在「确认有货」名单中的旧报价，
     # 立即从数据集中移除（不再以 active 残留 3 天 / 归档留存于 JSON）。
     if verified_keys:
@@ -133,7 +168,8 @@ def main(argv=None):
     sources_meta = dict(meta.get("sources") or {}) if only_keys else {}
     sources_meta.update(results)
     meta.update(last_collect_iso=now_iso, last_collect_date_cn=today,
-                sources=sources_meta, last_changes=changes, stock_reports=stock_reports)
+                sources=sources_meta, last_changes=changes, stock_reports=stock_reports,
+                link_reports=link_reports)
     store.save_json(os.path.join(a.data_dir, "meta.json"), meta)
     print(f"total {len(merged)} offers; added {len(changes['added'])}; pruned {len(changes['pruned'])}")
     return 0

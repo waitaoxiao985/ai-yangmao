@@ -268,5 +268,86 @@ class TestMelodyStockFlow(unittest.TestCase):
             self.assertEqual(offers[0]["source_url"], "https://ai-melody.shop/item/285")
 
 
+class TestLinkCheckIntegration(unittest.TestCase):
+    def setUp(self):
+        collect.ADAPTERS["fake_links"] = (
+            lambda text, base: [
+                dict(title="Live", line="chatgpt", deal_type="mirror_relay",
+                     price_cny=3.99, source_url="https://new.xychatai.com/subscribe",
+                     seller="S", warranty="未注明", duration="unknown", delivery="",
+                     price_note="", tags=[], notes=""),
+                dict(title="Dead", line="chatgpt", deal_type="mirror_relay",
+                     price_cny=9.99, source_url="https://example.com/gone",
+                     seller="S", warranty="未注明", duration="unknown", delivery="",
+                     price_note="", tags=[], notes=""),
+            ])
+
+    def tearDown(self):
+        collect.ADAPTERS.pop("fake_links", None)
+
+    def test_run_source_filters_dead_links_when_enabled(self):
+        src = dict(SRC, key="lk", adapter="fake_links", verify_links=True)
+        def fake_check(url):
+            return "dead" if "gone" in url else "ok"
+        with mock.patch.object(collect.linkcheck, "check_link", side_effect=fake_check):
+            r = collect.run_source(src, fetcher=lambda u, **kw: "DATA", sleeper=lambda s: None)
+        self.assertEqual(r["error"], None)
+        self.assertEqual([o["title"] for o in r["offers"]], ["Live"])
+        self.assertEqual(r["offers"][0]["source_url"], "https://new.xychatai.com/pastel/#/subscribe")
+        self.assertEqual(r["link_report"]["removed"], 1)
+
+    def test_main_prunes_existing_offer_with_confirmed_dead_url(self):
+        dead_url = "https://example.com/old-dead"
+        dead = dict(id="dead1", title="Old", line="chatgpt", deal_type="mirror_relay",
+                    price_cny=1.0, source="lk", source_url=dead_url, first_seen="2026-12-20",
+                    last_seen="2026-12-25", status="active", price_history=[])
+        with tempfile.TemporaryDirectory() as d:
+            store.save_json(os.path.join(d, "offers.json"), [dead])
+            store.save_json(os.path.join(d, "sources.json"), {"sources": []})
+            store.save_json(os.path.join(d, "meta.json"), {"link_reports": {
+                "lk": {"checked": 1, "kept": 0, "removed": 1, "dead_urls": [dead_url], "unverified": []}}})
+            collect.main(["--data-dir", d, "--only", "none"])
+            offers = store.load_json(os.path.join(d, "offers.json"), [])
+            self.assertEqual(offers, [], "确认 404 的旧报价应立即移除，不留在归档中")
+
+    def test_main_audits_existing_urls_for_link_verified_sources(self):
+        dead_url = "https://example.com/legacy-404"
+        old = dict(id="old1", title="Old", line="chatgpt", deal_type="mirror_relay",
+                   price_cny=1.0, source="lk", source_url=dead_url, first_seen="2026-12-20",
+                   last_seen="2026-12-25", status="active", price_history=[])
+        src = dict(SRC, key="lk", adapter="fake_links", verify_links=True)
+        with tempfile.TemporaryDirectory() as d:
+            store.save_json(os.path.join(d, "offers.json"), [old])
+            store.save_json(os.path.join(d, "sources.json"), {"sources": [src]})
+            store.save_json(os.path.join(d, "meta.json"), {})
+            with mock.patch.object(collect, "fetch", return_value=""), \
+                 mock.patch.object(collect.linkcheck, "check_link", return_value="ok"), \
+                 mock.patch.object(collect.linkcheck, "audit_urls",
+                                   return_value={dead_url: "dead"}) as audit:
+                collect.main(["--data-dir", d, "--only", "lk"])
+            self.assertIn(dead_url, audit.call_args[0][0])
+            offers = store.load_json(os.path.join(d, "offers.json"), [])
+            self.assertNotIn(dead_url, [o["source_url"] for o in offers])
+
+    def test_main_prunes_superseded_legacy_url_even_if_403(self):
+        legacy = "https://new.xychatai.com/vibe-code/dashboard"
+        old = dict(id="old1", title="XYAI Codex 体验卡 天卡", line="chatgpt",
+                   deal_type="mirror_relay", price_cny=3.01, source="xychai",
+                   source_url=legacy, first_seen="2026-12-20",
+                   last_seen="2026-12-25", status="active", price_history=[])
+        src = dict(SRC, key="xychai", adapter="fake_links", verify_links=True)
+        with tempfile.TemporaryDirectory() as d:
+            store.save_json(os.path.join(d, "offers.json"), [old])
+            store.save_json(os.path.join(d, "sources.json"), {"sources": [src]})
+            store.save_json(os.path.join(d, "meta.json"), {})
+            with mock.patch.object(collect, "fetch", return_value=""), \
+                 mock.patch.object(collect.linkcheck, "check_link", return_value="ok"):
+                collect.main(["--data-dir", d, "--only", "xychai"])
+            offers = store.load_json(os.path.join(d, "offers.json"), [])
+            urls = [o["source_url"] for o in offers]
+            self.assertNotIn(legacy, urls, "旧入口路径已被规范 URL 替代，即使返回 403 也清退")
+            self.assertIn("https://new.xychatai.com/pastel/#/subscribe", urls)
+
+
 if __name__ == "__main__":
     unittest.main()

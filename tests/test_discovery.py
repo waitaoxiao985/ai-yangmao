@@ -185,8 +185,17 @@ class TestXychai(unittest.TestCase):
 
     def test_anchor(self):
         hit = [o for o in offers("xychai") if o["title"] == "XYAI ChatGPT 轻量 天卡" and o["price_cny"] == 3.99
-               and o["source_url"] == "https://new.xychatai.com/subscribe" and o["line"] == "chatgpt"]
+               and o["source_url"] == "https://new.xychatai.com/pastel/#/subscribe" and o["line"] == "chatgpt"]
         self.assertTrue(hit, "xychai 锚点：XYAI ChatGPT 轻量 天卡 ¥3.99")
+
+    def test_buy_urls_use_live_spa_routes(self):
+        """上游 /pricing 的旧路径会 404，入口站已迁移到 /pastel/# 哈希路由。"""
+        urls = {o["source_url"] for o in offers("xychai")}
+        self.assertTrue(urls)
+        for u in urls:
+            self.assertTrue(u.startswith("https://new.xychatai.com/pastel/#/"), u)
+        self.assertIn("https://new.xychatai.com/pastel/#/subscribe", urls)
+        self.assertIn("https://new.xychatai.com/pastel/#/vibe-code/dashboard", urls)
 
     def test_duplicate_url_distinct_ids(self):
         os_ = offers("xychai")

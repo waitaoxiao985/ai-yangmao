@@ -1,5 +1,5 @@
 {
- "last_collect_iso": "2026-12-25T18:47:24+08:00",
+ "last_collect_iso": "2026-12-25T19:05:35+08:00",
  "last_collect_date_cn": "2026-12-25",
  "sources": {
   "jiayl": {
@@ -72,6 +72,21 @@
    "reasons": {
     "ok": 22
    }
+  }
+ },
+ "link_reports": {
+  "xychai": {
+   "checked": 2,
+   "kept": 34,
+   "removed": 0,
+   "dead_urls": [],
+   "unverified": []
+  },
+  "existing_audit": {
+   "checked": 2,
+   "dead_urls": [
+    "https://new.xychatai.com/subscribe"
+   ]
   }
  }
 }
