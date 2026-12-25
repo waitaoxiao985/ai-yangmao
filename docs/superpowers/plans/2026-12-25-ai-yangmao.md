@@ -815,6 +815,7 @@ jobs:
       - run: pip install lxml
       - run: python scripts/build.py
       - uses: actions/configure-pages@v5
+        with: { enablement: true }
       - uses: actions/upload-pages-artifact@v3
         with: { path: site }
       - id: deployment
