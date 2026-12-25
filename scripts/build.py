@@ -111,6 +111,16 @@ def sort_updated(offers):
     return sorted(by_price, key=lambda o: o.get("last_seen", ""), reverse=True)
 
 
+def clean_notes(n):
+    """展示层备注清洗（不改数据源）：去裸链接尾巴，粘连多价格的质保串诚实指向源站。"""
+    s = str(n or "").strip()
+    s = re.sub(r"\s*(?:·\s*)?详情\s*https?://\S+\s*$", "", s, flags=re.I)
+    s = re.sub(r"\s*https?://\S+", "", s, flags=re.I).strip(" ·；;")
+    if s.startswith("质保最低"):
+        return "质保分档报价详见源站说明"
+    return s
+
+
 def card_html(o, source_names=None):
     """服务端卡片：与 app.js card(o) 逐字符同构（无换行、同字段顺序、同转义口径）。"""
     source_names = source_names or {}
@@ -146,7 +156,7 @@ def card_html(o, source_names=None):
     )
     tags = "".join(f'<span class="tag">{esc(t)}</span>' for t in (o.get("tags") or []))
     tags_html = f'<p class="tags">{tags}</p>' if tags else ""
-    notes = o.get("notes") or ""
+    notes = clean_notes(o.get("notes"))
     notes_html = f'<p class="notes muted">{esc(notes)}</p>' if notes else ""
     note = f'<p class="risk-note">{esc(store.HIGH_RISK_NOTE)}</p>' if risk == "high" else ""
     url = safe_url(o.get("source_url"))

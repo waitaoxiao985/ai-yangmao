@@ -506,6 +506,36 @@ class TestUIRedesign(unittest.TestCase):
         self.assertIn('class="prose"', (out / "about.html").read_text(encoding="utf-8"))
 
 
+class TestCleanNotesDisplay(unittest.TestCase):
+    def test_clean_notes_strips_raw_urls_and_garbled_warranty_prices(self):
+        self.assertEqual(build.clean_notes(""), "")
+        self.assertEqual(build.clean_notes(None), "")
+        self.assertEqual(build.clean_notes("库存:充足"), "库存:充足")
+        self.assertEqual(build.clean_notes("新店；商家现货库存 6 件"), "新店；商家现货库存 6 件")
+        # 刮取的“质保最低”粘连多价格串（如 ¥26.992.3×、¥165033000.0×）：诚实指向源站，不编造数字
+        self.assertEqual(
+            build.clean_notes("质保最低 ¥26.992.3×保30天 · 月卡 · 详情 https://aiapiprice.com/gpt-go"),
+            "质保分档报价详见源站说明")
+        self.assertEqual(
+            build.clean_notes("质保最低 ¥165033000.0×订阅质保 · 月卡 · 详情 https://aiapiprice.com/grok-x"),
+            "质保分档报价详见源站说明")
+        self.assertEqual(
+            build.clean_notes("质保最低 ¥24.99保1小时 · 详情 https://aiapiprice.com/gpt-plus-team"),
+            "质保分档报价详见源站说明")
+        self.assertNotIn("http", build.clean_notes("说明文字 详情 https://example.com/a"))
+
+    def test_card_html_uses_clean_notes_and_app_js_parity_helper(self):
+        o = dict(id="n1", title="T", line="chatgpt", deal_type="card_key", risk="low",
+                 price_cny=5, source="s", source_url="https://example.com/x", seller="a",
+                 warranty="未注明", duration="1月", delivery="卡密", price_note="",
+                 tags=[], notes="质保最低 ¥1.23.4×保30天 · 详情 https://aiapiprice.com/z",
+                 last_seen="2026-12-25", status="active")
+        h = build.card_html(o, {"s": "源"})
+        self.assertIn("质保分档报价详见源站说明", h)
+        self.assertNotIn("aiapiprice.com", h)
+        appjs = pathlib.Path(build.ASSETS_DIR, "app.js").read_text(encoding="utf-8")
+        self.assertIn("cleanNotes", appjs)
+
 class TestAppJsContract(unittest.TestCase):
     def test_app_js_matches_redesign_contract(self):
         appjs = (pathlib.Path(build.ASSETS_DIR, "app.js")).read_text(encoding="utf-8")

@@ -63,6 +63,14 @@ const safeUrl = u => {
   return /^https?:\/\//i.test(s) ? s : "";
 };
 
+function cleanNotes(n) {
+  let s = String(n || "").trim();
+  s = s.replace(/\s*(?:·\s*)?详情\s*https?:\/\/\S+\s*$/i, "");
+  s = s.replace(/\s*https?:\/\/\S+/gi, "").replace(/^[ ·；;]+|[ ·；;]+$/g, "");
+  if (s.startsWith("质保最低")) return "质保分档报价详见源站说明";
+  return s;
+}
+
 function card(o, sourceNames = {}) {
   let cls = "card";
   if (o.status === "stale") cls += " stale";
@@ -91,7 +99,7 @@ function card(o, sourceNames = {}) {
 
   const tagsInner = (o.tags || []).map(t => `<span class="tag">${esc(t)}</span>`).join("");
   const tagsHtml = tagsInner ? `<p class="tags">${tagsInner}</p>` : "";
-  const notes = o.notes || "";
+  const notes = cleanNotes(o.notes);
   const notesHtml = notes ? `<p class="notes muted">${esc(notes)}</p>` : "";
   const riskHtml = risk === "high" ? `<p class="risk-note">${esc(HIGH_RISK_NOTE)}</p>` : "";
 
