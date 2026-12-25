@@ -153,14 +153,14 @@ gh api repos/waitaoxiao985/ai-yangmao/pages --jq .html_url
 - 本手册由每日 agent 在实践中按需修订，随当日 data 一起提交。
 
 
-## 附：每 2 小时库存与在架巡检（`stock_watch.py` 本机计划任务 + 云端看门狗）
+## 附：每 2 小时库存与在架巡检（`stock_watch.py` Muse 定时任务 + 云端看门狗）
 
-自 2026-12-25 起，库存与在架每 2 小时自动巡检（维护者 Windows 计划任务 `AI-Yangmao-StockWatch-2h` 主跑，GitHub Actions `stock-watch.yml` 看门狗兜底）：
+自 2026-12-25 起，库存与在架每 2 小时自动巡检（Muse 定时任务 `ai-yangmao-stock-watch-2h` 主跑，GitHub Actions `stock-watch.yml` 看门狗兜底）：
 
-- **本机主跑**：偶数小时 `:45`（如 08:45、10:45）运行 `scripts/run_stock_watch_task.ps1`（互斥锁防重入、先 `git pull --rebase`、跑 `stock_watch.py` + `build.py` 预检后提交推送 `data/`）。日志在 `.superpowers/stock-watch-logs/`（最近 40 份）。本机休眠唤醒后 `StartWhenAvailable` 会补跑。
-- **云端看门狗**：偶数小时 `:52` cron 触发并带 `--if-stale-minutes 150`：本机 2.5 小时内更新过则跳过；本机失联超 2.5 小时则云端接管尽力跑（海外 IP 对 `wzyp` 等源有拦截，只能部分连通，但绝不误删）。
+- **Muse 主跑**：每 2 小时在云端克隆仓库运行巡检（防重入、先 `git pull --rebase`、跑 `stock_watch.py` + `build.py` 预检后只提交推送 `data/offers.json` 与 `data/meta.json`，冲突安全放弃不强推）。
+- **云端看门狗**：偶数小时 `:52` cron 触发并带 `--if-stale-minutes 150`：2.5 小时内更新过则跳过；主跑失联超 2.5 小时则云端接管尽力跑（海外 IP 对 `wzyp` 等源有拦截，只能部分连通，但绝不误删）。
 - 每条 offer 的库存字段：`stock_kind` ∈ `exact/level/listed/out`、`stock_qty`、`stock_text`、`stock_checked_at`、`stock_unverified`；确认下架为 `unlisted=True` + `delist_reason`（`status="archived"` 移出主列表，勾选「显示归档/已下架」可查）。
 - **每日采集 agent 注意**：
   - `store.upsert_offers` 已保护 `unlisted=True` 不被聚合页缓存拉回 `active`，也不冲掉 `stock_*` 字段。**不要手工清除 `unlisted`**——复活只能由 `stock_watch.py` 在源站确认补货后自动完成。
   - `meta.json` 中 `last_stock_watch_iso` 与 `stock_watch_summary` 是库存巡检专用字段，与 `last_collect_iso`（每日价格采集时间）互不覆盖。
-  - 手动立即触发一次巡检：本机运行 `powershell -NoProfile -ExecutionPolicy Bypass -File scripts\run_stock_watch_task.ps1`；或云端强制触发 `gh workflow run stock-watch.yml`（云端手动默认强制跑，受海外 IP 连通率限制）。
+  - 手动立即触发一次巡检：云端强制触发 `gh workflow run stock-watch.yml`（云端手动默认强制跑，受海外 IP 连通率限制）。
