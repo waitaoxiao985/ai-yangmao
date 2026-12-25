@@ -17,6 +17,7 @@
 - 风险徽章文案：low="低风险·官方渠道"，medium="中风险·依赖商家质保"，high="高风险·封号/售后/ToS"。high 卡片附注："成品号/合租/镜像类存在封号、售后与违反官方条款风险，交易在源站进行，本站不担保。"
 - 全站 footer 免责声明（逐字）："本站仅聚合公开报价信息并跳转源站交易；不销售、不收款、不代发账号；与 Google/OpenAI/Anthropic 等官方无关联；价格以源站实时为准；请自行判断风险。"
 - 采集礼仪：请求间隔 ≥2s；遵守 robots.txt（Disallow 跳过该源并记录）；不登录、不绕付费墙；单请求 timeout=20s。
+- 网络前提：源站须真实可达。2026-12-25 实测：直连被 fake-ip(198.18.0.x) 复位；经 verge-mihomo 代理 127.0.0.1:7897 上游不可用（HTTP 502 / TLS EOF）。需用户修复 Clash（选可用节点/更新订阅，并改 redir-host 或开 TUN 或给源域加 fake-ip-filter）后 Task 4 与 Task 8 的 live 步骤才可执行；其余任务离线推进。采集必须真实抓取，不得猜数据。
 - 去重键 sha1(source|source_url|规范化标题)[:12]；price_history 保留最近 10 条；3 天未见→stale，7 天未见→archived（默认隐藏）。
 - 解析到 0 条或异常 → 该源标记失败，**保留旧数据**，绝不清空。
 - 兜底通道 cron `0 4 * * *`（北京 12:00），`--if-stale` 今日（北京日期）已更新则跳过；本机任务每天 08:00 Asia/Shanghai。
@@ -455,13 +456,13 @@ Expected: OK（12 tests）
 
 ---
 
-### Task 4: 五源适配器（网络门控：需 Clash 已改 redir-host）
+### Task 4: 五源适配器（网络门控：需源站真实可达，见 Global Constraints 网络前提）
 
 **Files:** Create: `scripts/adapters.py`, `tests/fixtures/{jiayl,parity,ai_melody,suzhe,hh8}.html`, `tests/test_adapters.py`；Modify: `scripts/collect.py`（import adapters 注册）
 
 **Interfaces:** Consumes: collect.ADAPTERS 注册表。Produces: 五个函数 `jiayl(text,base)/parity(...)/ai_melody(...)/suzhe(...)/hh8_public(...)`，各返回 raw offer list（字段见 Task 2）。
 
-**门控：** 先 Run `& $py -c "import urllib.request;print(urllib.request.urlopen('https://jiayl.cc/',timeout=15).status)"`。若仍解析到 198.18.x/被拦 → **停止本任务，向用户报告网络未打通**，不得猜选择器上线。
+**门控：** 先 Run `& $py -c "import urllib.request;print(urllib.request.urlopen('https://jiayl.cc/',timeout=20).status)"`；若失败再 Run `$env:HTTPS_PROXY="http://127.0.0.1:7897"; & $py -c "import urllib.request;print(urllib.request.urlopen('https://jiayl.cc/',timeout=20).status)"`。任一路径 200 即通过。两路皆失败 → **本任务 BLOCKED，向用户报告网络未打通（附诊断）**，不得猜选择器上线；控制器改派后续离线任务。
 
 - [ ] **Step 1: 抓 fixture**
 
@@ -849,7 +850,7 @@ jobs:
 
 - [ ] **Step 3: 写 docs/RUNBOOK.md**
 
-内容：每日 agent 流程（08:00 任务 prompt 指向本文件）：① `git pull --rebase`；② 跑 `& $py scripts/collect.py`；③ 全网发现：轮换搜索词表（"ChatGPT Plus 卡密 低价"/"Gemini Pro 成品号 报价"/"Claude Pro 合租"/"AI 订阅 比价 卡网"/"Antigravity 订阅 低价" 等，每日取 3-5 个），候选新源须有公开目录→登记 data/sources.json（tier=discovered, adapter 选最接近的或新增适配器并补 fixture+测试）；④ 核对 high 风险 offer 标注与 notes；⑤ `& $py scripts/build.py`；⑥ `git add data; git commit -m "chore: daily collection YYYY-MM-DD"; git pull --rebase; git push`；⑦ 汇报摘要（各源条数/新增/降价/失败源/新发现源）。预算 15–30 分钟；失败源不清空数据；网络被 fake-ip 拦→报告 blocker 而非猜数据。附命令别名与测试命令。
+内容：每日 agent 流程（08:00 任务 prompt 指向本文件）：⓪ 网络自检（直连或经代理任一返回 200，否则报告 blocker 并停止，不猜数据）；① `git pull --rebase`；② 跑 `& $py scripts/collect.py`；③ 全网发现：轮换搜索词表（"ChatGPT Plus 卡密 低价"/"Gemini Pro 成品号 报价"/"Claude Pro 合租"/"AI 订阅 比价 卡网"/"Antigravity 订阅 低价" 等，每日取 3-5 个），候选新源须有公开目录→登记 data/sources.json（tier=discovered, adapter 选最接近的或新增适配器并补 fixture+测试）；④ 核对 high 风险 offer 标注与 notes；⑤ `& $py scripts/build.py`；⑥ `git add data; git commit -m "chore: daily collection YYYY-MM-DD"; git pull --rebase; git push`；⑦ 汇报摘要（各源条数/新增/降价/失败源/新发现源）。预算 15–30 分钟；失败源不清空数据。附命令别名与测试命令。
 
 - [ ] **Step 4: push 并验证 Pages 流水线**
 
@@ -873,6 +874,8 @@ Expected: deploy 成功；`gh api repos/waitaoxiao985/ai-yangmao/pages --jq .htm
 **Files:** Modify: data/*（运行产物）；无新代码。
 
 - [ ] **Step 1: 全量采集+生成+push**
+
+**前提：** 网络自检通过（Global Constraints 网络前提）；否则本任务 BLOCKED 待用户修复 Clash。
 
 Run: `& $py scripts/collect.py; & $py scripts/build.py; git add data; git commit -m "chore: seed collection"; git pull --rebase; git push`
 Expected: offers>0；deploy-pages 触发成功。
