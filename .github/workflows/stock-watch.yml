@@ -2,8 +2,9 @@ name: stock-watch
 
 on:
   schedule:
-    # 每 2 小时第 7 分钟运行（UTC），避开整点调度高峰；对应北京时间每 2 小时第 7 分
-    - cron: "7 */2 * * *"
+    # 云端看门狗模式：每 2 小时第 52 分运行；若本机计划任务在 150 分钟内已跑过则秒退跳过。
+    # 只有当本机超过 2.5 小时未更新（电脑关机/休眠/断网）时才由云端接管尽力巡检。
+    - cron: "52 */2 * * *"
   workflow_dispatch:
     inputs:
       if_stale_minutes:
@@ -34,7 +35,7 @@ jobs:
 
       - name: Run stock & availability check
         env:
-          IF_STALE_MINUTES: ${{ inputs.if_stale_minutes }}
+          IF_STALE_MINUTES: ${{ github.event_name == 'schedule' && '150' || inputs.if_stale_minutes }}
         run: |
           args=()
           if [ -n "${IF_STALE_MINUTES:-}" ]; then

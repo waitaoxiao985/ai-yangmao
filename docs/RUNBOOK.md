@@ -153,13 +153,14 @@ gh api repos/waitaoxiao985/ai-yangmao/pages --jq .html_url
 - 本手册由每日 agent 在实践中按需修订，随当日 data 一起提交。
 
 
-## 附：每 2 小时库存与在架巡检（`stock_watch.py` / `stock-watch.yml`）
+## 附：每 2 小时库存与在架巡检（`stock_watch.py` 本机计划任务 + 云端看门狗）
 
-自 2026-12-25 起，GitHub Actions `stock-watch.yml` 每 2 小时（cron `7 */2 * * *`）自动运行 `scripts/stock_watch.py` 并推送 `data/`：
+自 2026-12-25 起，库存与在架每 2 小时自动巡检（维护者 Windows 计划任务 `AI-Yangmao-StockWatch-2h` 主跑，GitHub Actions `stock-watch.yml` 看门狗兜底）：
 
-- 负责更新每条 offer 的库存展示字段（`stock_kind` ∈ `exact/level/listed/out`、`stock_qty`、`stock_text`、`stock_checked_at`、`stock_unverified`）以及确认下架状态 `unlisted=True` + `delist_reason`（`status` 置为 `archived` 移出主列表）。
+- **本机主跑**：偶数小时 `:45`（如 08:45、10:45）运行 `scripts/run_stock_watch_task.ps1`（互斥锁防重入、先 `git pull --rebase`、跑 `stock_watch.py` + `build.py` 预检后提交推送 `data/`）。日志在 `.superpowers/stock-watch-logs/`（最近 40 份）。本机休眠唤醒后 `StartWhenAvailable` 会补跑。
+- **云端看门狗**：偶数小时 `:52` cron 触发并带 `--if-stale-minutes 150`：本机 2.5 小时内更新过则跳过；本机失联超 2.5 小时则云端接管尽力跑（海外 IP 对 `wzyp` 等源有拦截，只能部分连通，但绝不误删）。
+- 每条 offer 的库存字段：`stock_kind` ∈ `exact/level/listed/out`、`stock_qty`、`stock_text`、`stock_checked_at`、`stock_unverified`；确认下架为 `unlisted=True` + `delist_reason`（`status="archived"` 移出主列表，勾选「显示归档/已下架」可查）。
 - **每日采集 agent 注意**：
-  - `store.upsert_offers` 已保护 `unlisted=True` 的商品不被聚合页缓存拉回 `active`，也不会冲掉已有 `stock_*` 字段。不要在每日采集脚本里手工清除 `unlisted`——复活只能由 `stock_watch.py` 在源站/商家接口确认重新在架后自动完成。
-  - 合并远端最新 `main` 用 `git pull --rebase origin main`；若 `data/offers.json` 与正在运行的库存巡检冲突，优先让库存巡检下一轮重算，不要手工篡改 `stock_checked_at`。
-  - `meta.json` 新增 `last_stock_watch_iso` 与 `stock_watch_summary`（每轮核验汇总），与 `last_collect_iso`（每日价格采集时间）含义不同，互不覆盖。
-  - 手动在云端立即跑一次库存巡检：`gh workflow run stock-watch.yml` 然后 `gh run watch`。
+  - `store.upsert_offers` 已保护 `unlisted=True` 不被聚合页缓存拉回 `active`，也不冲掉 `stock_*` 字段。**不要手工清除 `unlisted`**——复活只能由 `stock_watch.py` 在源站确认补货后自动完成。
+  - `meta.json` 中 `last_stock_watch_iso` 与 `stock_watch_summary` 是库存巡检专用字段，与 `last_collect_iso`（每日价格采集时间）互不覆盖。
+  - 手动立即触发一次巡检：本机运行 `powershell -NoProfile -ExecutionPolicy Bypass -File scripts\run_stock_watch_task.ps1`；或云端强制触发 `gh workflow run stock-watch.yml`（云端手动默认强制跑，受海外 IP 连通率限制）。

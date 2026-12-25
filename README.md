@@ -48,7 +48,10 @@
 - 记录只存在访客自己的浏览器 `localStorage` 中，不上传任何服务器；换设备或清理缓存会重置。
 
 ### 每 2 小时库存与在架巡检（重点）
-- **巡检频率**：GitHub Actions `stock-watch.yml` **每 2 小时自动执行一次全量库存与在架核验**（每偶数小时第 7 分钟 UTC/北京时间触发，支持手动 `workflow_dispatch` 立即运行）。一轮约 65 秒，不在用户点击网页时实时抓源站。
+- **巡检频率（本机主跑 + 云端看门狗）**：**每 2 小时自动执行一次全量库存与在架核验**（偶数小时第 45 分钟，如 `08:45`、`10:45`）。一轮在本机约 65 秒，不在用户点击网页时实时抓源站。
+  - **本机主跑**：Windows 计划任务 `AI-Yangmao-StockWatch-2h` 在维护者电脑开机联网时每 2 小时运行纯脚本 `scripts/run_stock_watch_task.ps1`（不经 AI 会话、零 token 开销，带互斥锁与 rebase 冲突安全退出）。电脑休眠错过的触发会在唤醒后通过 `StartWhenAvailable` 自动补跑。
+  - **云端看门狗兜底**：GitHub Actions `stock-watch.yml` 每 2 小时第 52 分钟以 `--if-stale-minutes 150` 醒来检查：若 `meta.last_stock_watch_iso` 距今不足 150 分钟（本机刚跑过），**秒退跳过、不发请求、不产生提交**；只有当本机超过 2.5 小时未更新（电脑关机/休眠/断网）时，云端才接管尽力巡检。也支持 `workflow_dispatch` 手动强制立即触发。
+  - **为什么这样搭配（实测数据）**：2026-12-25 实测 GitHub 海外机房 IP 被国内发卡站拦截——云端一轮 120 条中 42 条连不上（`wzyp.cn` 30 条全部超时），而本机住宅 IP 能连通 119/120（99.2%）。因此本机主跑保证精度与时效，云端仅在本机失联时兜底，且全程遵守「连不上只标未核实、绝不清空」的安全铁律。
 - **库存分级如实展示（绝不编造件数）**——每张卡片价格正下方都有独立的库存状态行与核验时间：
   - 🟢 **绿色（精确件数）**：源站公开具体库存数字时写 **`库存 N 件`**（如 `库存 246 件`）；**≤10 件自动变琥珀色提醒库存紧张**。例如 `16688` 商家接口的 `stock_available_quantity`、已匹配店内的商品、`GPTHubs` 镜像卡页面的库存数。
   - 🔵 **靛蓝（源站库存等级）**：源站只公布库存等级时写源站等级（如 **`库存充足`**、**`库存非常多`**、**`库存一般`**）；**`即将售罄`** 用琥珀色突出（如 `ai_melody`，商家开启了 `inventory_hidden` 隐藏精确件数，不猜数字）。
@@ -94,8 +97,9 @@
 纯静态站点，无数据库、无服务器运维：
 
 1. **每日全量采集（更新商品与价格）**：本机 DSH 定时任务每天 **08:00（Asia/Shanghai）** 按 [docs/RUNBOOK.md](docs/RUNBOOK.md) 执行发现查询、固定源采集、库存与链接核验、提交并推送 `data/`。商品覆盖与报价价格以这层为准。
-2. **每 2 小时库存与在架巡检（更新库存数字/等级与上下架状态）**：GitHub Actions `stock-watch.yml` 按 cron `7 */2 * * *`（每 2 小时第 7 分，及手动触发）运行 `python scripts/stock_watch.py`：
+2. **每 2 小时库存与在架巡检（更新库存数字/等级与上下架状态）**：`scripts/stock_watch.py` 由本机 Windows 计划任务 `AI-Yangmao-StockWatch-2h`（偶数小时 `:45`）主跑、GitHub Actions `stock-watch.yml`（偶数小时 `:52` 看门狗 `--if-stale-minutes 150`）兜底，支持 `gh workflow run stock-watch.yml` 手动触发：
    - 直连商家/发卡接口核实 `16688`（精确件数与售罄）、`wzyp`（上下架 `status`）、`ai_melody`（库存等级与售罄），并重抓列表型源核对在架；
+   - 带 10 分钟硬时间预算护栏（超时预算用尽时剩余未查项保留上次结果收尾）与「0 成功答复不写盘」安全闸；
    - 有数据变更则提交推送（推送前 rebase；若与并发采集冲突则安全放弃本次推送、下一轮重算，绝不强行覆盖新数据）。
 3. **云端日采兜底**：GitHub Actions `daily-fallback.yml` 每天 **UTC 04:00（北京时间 12:00）** 运行 `python scripts/collect.py --sources-only --if-stale`，仅当天尚未采集成功时补采固定源。
 4. **自动构建发布**：任何推送到 `main` 分支的提交都会触发 `deploy-pages.yml` → 运行纯标准库 `python scripts/build.py` 生成 `site/` → 自动发布到 **GitHub Pages**（约 20–30 秒上线）。
@@ -152,6 +156,7 @@ E2E 会在本地 `/ai-yangmao/` 子路径起静态服务，用 CDP 真实鼠标�
 │   ├── adapters.py             # 各源站解析适配器、价格与分类推断
 │   ├── stockcheck.py           # 采集时商家级库存核验（jiayl / ai_melody）
 │   ├── stock_watch.py          # 每 2 小时全量库存/在架巡检（状态机、店铺匹配、防误杀闸）
+│   ├── run_stock_watch_task.ps1 # Windows 计划任务包装脚本（互斥锁 + git 同步 + 巡检 + 安全推送）
 │   ├── linkcheck.py            # 死链检查与入口 URL 规范化
 │   ├── store.py                # 标签口径、常量、阈值、合并与归档规则
 │   ├── build.py                # 纯标准库静态站点生成器 → site/
