@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { applyFilters, sortOffers, bandOf } from "../scripts/assets/filter.js";
+import { applyFilters, sortOffers, bandOf, PAGE_SIZE, paginate, applySeenFilter } from "../scripts/assets/filter.js";
 
 const O = (id, over = {}) => ({ id, title: "T" + id, line: "gemini", deal_type: "card_key",
   risk: "medium", price_cny: 10, status: "active", last_seen: "2026-12-25",
@@ -62,4 +62,65 @@ test("q matches tags but NOT notes", () => {
 test("free band only price 0", () => {
   const list = [O("a", { price_cny: 0 }), O("b", { price_cny: 0.01 }), O("c", { price_cny: 10 })];
   assert.deepEqual(applyFilters(list, { band: "free" }).map(o => o.id), ["a"]);
+});
+test("PAGE_SIZE is 30", () => {
+  assert.equal(PAGE_SIZE, 30);
+});
+test("paginate returns first N slice plus pagination metadata without mutating input", () => {
+  const list = Array.from({ length: 75 }, (_, i) => O("p" + i));
+  const before = list.map(o => o.id);
+  const p1 = paginate(list, 30);
+  assert.equal(p1.items.length, 30);
+  assert.equal(p1.total, 75);
+  assert.equal(p1.shown, 30);
+  assert.equal(p1.hasMore, true);
+  assert.equal(p1.items[0].id, "p0");
+  assert.equal(p1.items[29].id, "p29");
+  const p2 = paginate(list, 60);
+  assert.equal(p2.shown, 60);
+  assert.equal(p2.items[59].id, "p59");
+  assert.equal(p2.hasMore, true);
+  const p3 = paginate(list, 90);
+  assert.equal(p3.items.length, 75);
+  assert.equal(p3.shown, 75);
+  assert.equal(p3.hasMore, false);
+  const p0 = paginate(list, 0);
+  assert.equal(p0.items.length, 0);
+  assert.equal(p0.shown, 0);
+  assert.equal(p0.hasMore, true);
+  const pe = paginate([], 30);
+  assert.deepEqual([pe.items.length, pe.total, pe.shown, pe.hasMore], [0, 0, 0, false]);
+  assert.deepEqual(list.map(o => o.id), before);
+});
+test("verified filter matches only 现货已核 tag and combines with other filters", () => {
+  const list = [
+    O("a", { tags: ["现货已核"], price_cny: 8 }),
+    O("b", { tags: ["现货"], price_cny: 8 }),
+    O("c", { tags: ["现货已核"], price_cny: 30 }),
+    O("d", {}),
+  ];
+  assert.deepEqual(applyFilters(list, { verified: true }).map(o => o.id), ["a", "c"]);
+  assert.deepEqual(applyFilters(list, { verified: true, band: "le10" }).map(o => o.id), ["a"]);
+  assert.equal(applyFilters(list, { verified: false }).length, 4);
+  assert.equal(applyFilters(list, {}).length, 4);
+});
+test("sortOffers free_first puts price 0 first then ascending price then newest", () => {
+  // free_first 规则：0 元免费排最前（同价按最近复核 last_seen 降序），付费项按价格升序、同价按最近复核降序
+  const list = [
+    O("a", { price_cny: 10, last_seen: "2026-12-25" }),
+    O("b", { price_cny: 0, last_seen: "2026-12-20" }),
+    O("c", { price_cny: 0.05, last_seen: "2026-12-25" }),
+    O("d", { price_cny: 0, last_seen: "2026-12-24" }),
+    O("e", { price_cny: 5, last_seen: "2026-12-23" }),
+  ];
+  assert.deepEqual(sortOffers(list, "free_first").map(o => o.id), ["d", "b", "c", "e", "a"]);
+  assert.deepEqual(list.map(o => o.id), ["a", "b", "c", "d", "e"]);
+});
+test("applySeenFilter keeps original order when not hiding and filters seen only when hiding", () => {
+  const list = [O("a"), O("b"), O("c"), O("d")];
+  assert.deepEqual(applySeenFilter(list, new Set(["b", "d"]), false).map(o => o.id), ["a", "b", "c", "d"]);
+  assert.deepEqual(applySeenFilter(list, new Set(["b", "d"]), true).map(o => o.id), ["a", "c"]);
+  assert.deepEqual(applySeenFilter(list, ["b"], true).map(o => o.id), ["a", "c", "d"]);
+  assert.deepEqual(applySeenFilter(list, { b: 123 }, true).map(o => o.id), ["a", "c", "d"]);
+  assert.deepEqual(applySeenFilter(list, null, true).map(o => o.id), ["a", "b", "c", "d"]);
 });
