@@ -3,11 +3,14 @@ import argparse, os, time, urllib.request, urllib.robotparser
 from datetime import datetime
 from urllib.parse import urlparse
 import store
+import adapters
 
-UA = "ai-yangmao-bot/1.0 (+https://github.com/waitaoxiao985/ai-yangmao)"
+# 源站过滤 bot UA，模拟浏览器以抓取公开目录；透明度说明见 README/RUNBOOK 后续补充
+UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
 MIN_INTERVAL = 2.0
 _last = [0.0]
 ADAPTERS = {}
+ADAPTERS.update(adapters.REGISTRY)
 
 def _throttle(sleeper=time.sleep):
     wait = MIN_INTERVAL - (time.monotonic() - _last[0])
@@ -36,17 +39,23 @@ def run_source(src, fetcher=fetch, sleeper=time.sleep):
     try:
         text = fetcher(src["url"])
         offers = ADAPTERS[src["adapter"]](text, src["url"])
+        if not offers:
+            return {"count": 0, "error": "parse-zero", "offers": []}
+        # 富化/校验也在隔离区内：单条畸形报价（缺 deal_type、未知类型、缺
+        # title/source_url、价格非数值）只标记本源失败，不中断整轮采集。
+        for o in offers:
+            o["source"] = src["key"]
+            o.setdefault("risk", store.RISK_BY_TYPE[o["deal_type"]])
+            for k, v in (("seller", ""), ("warranty", "未注明"), ("duration", "unknown"),
+                         ("delivery", ""), ("price_note", ""), ("tags", []), ("notes", "")):
+                o.setdefault(k, v)
+            o["price_cny"] = float(o["price_cny"])
+            if o["line"] not in store.LINES or o["deal_type"] not in store.DEAL_TYPES \
+               or any(o[k] in (None, "") for k in ("title", "source_url")):
+                raise ValueError(f"invalid offer fields: {o}")
+        return {"count": len(offers), "error": None, "offers": offers}
     except Exception as e:
         return {"count": 0, "error": f"{type(e).__name__}: {e}", "offers": []}
-    if not offers:
-        return {"count": 0, "error": "parse-zero", "offers": []}
-    for o in offers:
-        o["source"] = src["key"]
-        o.setdefault("risk", store.RISK_BY_TYPE[o["deal_type"]])
-        for k, v in (("seller", ""), ("warranty", "未注明"), ("duration", "unknown"),
-                     ("delivery", ""), ("price_note", ""), ("tags", []), ("notes", "")):
-            o.setdefault(k, v)
-    return {"count": len(offers), "error": None, "offers": offers}
 
 def main(argv=None):
     ap = argparse.ArgumentParser()

@@ -67,5 +67,37 @@ class TestCollect(unittest.TestCase):
                                sleeper=self.sleeper)
         self.assertEqual(r["offers"][0]["risk"], "high")
 
+    def test_malformed_offer_isolated_keeps_old(self):
+        # Task 4 hardening: an adapter offer missing deal_type must fail ONLY its
+        # source (error string), never abort the run; pre-existing offers survive.
+        def bad_adapter(text, base):
+            return [dict(title="缺 deal_type 的报价", line="gemini",
+                         price_cny=9.9, source_url=base + "/bad")]
+        collect.ADAPTERS["bad"] = bad_adapter
+        bad_src = dict(SRC, key="bad", adapter="bad")
+        with mock.patch.object(collect, "robots_allowed", return_value=(True, "robots")):
+            res = collect.run_source(bad_src, fetcher=lambda u, **kw: "<html>ok</html>")
+        self.assertEqual(res["count"], 0)
+        self.assertEqual(res["offers"], [])
+        self.assertTrue("KeyError" in res["error"] or "ValueError" in res["error"],
+                        res["error"])
+        with tempfile.TemporaryDirectory() as d:
+            store.save_json(os.path.join(d, "offers.json"),
+                            [dict(id="old1", title="old", line="gemini", deal_type="card_key",
+                                  price_cny=1, source="t", source_url="u", first_seen="2026-12-01",
+                                  last_seen="2026-12-24", status="active", price_history=[])])
+            store.save_json(os.path.join(d, "sources.json"), {"sources": [bad_src]})
+            store.save_json(os.path.join(d, "meta.json"), {})
+            with mock.patch.object(collect, "fetch", return_value="<html>ok</html>"), \
+                 mock.patch.object(collect, "robots_allowed", return_value=(True, "robots")):
+                rc = collect.main(["--data-dir", d])
+            self.assertEqual(rc, 0)
+            offers = store.load_json(os.path.join(d, "offers.json"), [])
+            self.assertEqual(len(offers), 1)  # 旧数据保留
+            self.assertEqual(offers[0]["id"], "old1")
+            meta = store.load_json(os.path.join(d, "meta.json"), {})
+            err = meta["sources"]["bad"]["error"]
+            self.assertTrue("KeyError" in err or "ValueError" in err, err)
+
 if __name__ == "__main__":
     unittest.main()
