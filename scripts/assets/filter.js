@@ -8,6 +8,29 @@ export function bandOf(p) {
   return "gt100";
 }
 
+const DEAL_SEARCH_WORDS = {
+  official_trial: "官方免费试用 试用 免费",
+  official_discount: "官方优惠 折扣 教育优惠 地区价",
+  recharge: "直充 官方充值",
+  card_key: "卡密 兑换码 激活码",
+  finished_account: "成品号 成品账号 独享",
+  shared_account: "合租 拼车 车位",
+  mirror_relay: "镜像 relay 中转",
+  promo_code: "促销码 优惠码",
+};
+
+const LINE_SEARCH_WORDS = {
+  gemini: "gemini",
+  chatgpt: "chatgpt",
+  claude: "claude",
+  antigravity: "antigravity 反重力",
+  cursor: "cursor",
+  grok: "grok",
+  midjourney: "midjourney 绘画",
+  api_relay: "api relay 中转",
+  other: "其他",
+};
+
 export function applyFilters(offers, f = {}) {
   const q = (f.q || "").trim().toLowerCase();
   return offers.filter(o => {
@@ -18,7 +41,8 @@ export function applyFilters(offers, f = {}) {
     if (f.risk && o.risk !== f.risk) return false;
     if (f.band && bandOf(o.price_cny) !== f.band) return false;
     if (q) {
-      const hay = (o.title + " " + (o.seller || "") + " " + (o.tags || []).join(" ")).toLowerCase();
+      const hay = (o.title + " " + (o.seller || "") + " " + (o.tags || []).join(" ") +
+        " " + (DEAL_SEARCH_WORDS[o.deal_type] || "") + " " + (LINE_SEARCH_WORDS[o.line] || "")).toLowerCase();
       if (!hay.includes(q)) return false;
     }
     return true;
@@ -44,14 +68,19 @@ export function paginate(list, limit = PAGE_SIZE) {
   return { items, total: list.length, shown: items.length, hasMore: list.length > items.length };
 }
 
-function hasSeen(seen, id) {
-  if (!seen) return false;
-  if (typeof seen.has === "function") return seen.has(id);
-  if (Array.isArray(seen)) return seen.includes(id);
-  return Object.prototype.hasOwnProperty.call(seen, id);
+function hasKey(setLike, id) {
+  if (!setLike) return false;
+  if (typeof setLike.has === "function") return setLike.has(id);
+  if (Array.isArray(setLike)) return setLike.includes(id);
+  return Object.prototype.hasOwnProperty.call(setLike, id);
 }
 
 export function applySeenFilter(list, seen, hideSeen) {
   if (!hideSeen) return list;
-  return list.filter(o => !hasSeen(seen, o.id));
+  return list.filter(o => !hasKey(seen, o.id));
+}
+
+export function applyFavFilter(list, favs, favOnly) {
+  if (!favOnly) return list;
+  return list.filter(o => hasKey(favs, o.id));
 }

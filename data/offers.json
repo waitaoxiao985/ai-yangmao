@@ -31,11 +31,13 @@
   "stock_qty": null,
   "stock_text": "现货可下单（人工发货）",
   "stock_source": "16688 商品接口",
-  "stock_checked_at": "2026-12-25T22:09:34+08:00",
-  "stock_attempt_at": "2026-12-25T22:09:34+08:00",
+  "stock_checked_at": "2026-12-25T23:41:42+08:00",
+  "stock_attempt_at": "2026-12-25T23:41:42+08:00",
   "stock_unverified": false,
   "delist_pending": false,
-  "delist_misses": 0
+  "delist_misses": 0,
+  "live_price": 55.0,
+  "live_price_at": "2026-12-25T23:41:42+08:00"
  },
  {
   "title": "Gemini Pro 1个月会员成品号---2年以上老号---质保订阅及封号---无反重力",
@@ -66,14 +68,16 @@
    }
   ],
   "stock_kind": "exact",
-  "stock_qty": 4,
-  "stock_text": "库存 4 件",
+  "stock_qty": 2,
+  "stock_text": "库存 2 件",
   "stock_source": "16688 商品接口",
-  "stock_checked_at": "2026-12-25T22:09:34+08:00",
-  "stock_attempt_at": "2026-12-25T22:09:34+08:00",
+  "stock_checked_at": "2026-12-25T23:41:42+08:00",
+  "stock_attempt_at": "2026-12-25T23:41:42+08:00",
   "stock_unverified": false,
   "delist_pending": false,
-  "delist_misses": 0
+  "delist_misses": 0,
+  "live_price": 63.8,
+  "live_price_at": "2026-12-25T23:41:42+08:00"
  },
  {
   "title": "Claude pro【官方直充｜月卡｜风控变低，但请看清楚商品介绍】",
@@ -92,7 +96,7 @@
   "risk": "medium",
   "seller": "",
   "warranty": "未注明",
-  "duration": "unknown",
+  "duration": "月卡",
   "id": "d89a7c9d44c5",
   "first_seen": "2026-12-25",
   "last_seen": "2026-12-25",
@@ -107,11 +111,13 @@
   "stock_qty": null,
   "stock_text": "即将售罄",
   "stock_source": "商家库存接口（库存等级）",
-  "stock_checked_at": "2026-12-25T22:09:34+08:00",
-  "stock_attempt_at": "2026-12-25T22:09:34+08:00",
+  "stock_checked_at": "2026-12-25T23:41:42+08:00",
+  "stock_attempt_at": "2026-12-25T23:41:42+08:00",
   "stock_unverified": false,
   "delist_pending": false,
-  "delist_misses": 0
+  "delist_misses": 0,
+  "live_price": 142.0,
+  "live_price_at": "2026-12-25T23:41:42+08:00"
  },
  {
   "title": "GPT PLUS【官方直充｜月卡｜质保30天订阅】",
@@ -129,7 +135,7 @@
   "risk": "medium",
   "seller": "",
   "warranty": "未注明",
-  "duration": "unknown",
+  "duration": "月卡",
   "id": "d0bcc38378c4",
   "first_seen": "2026-12-25",
   "last_seen": "2026-12-25",
@@ -144,11 +150,13 @@
   "stock_qty": null,
   "stock_text": "库存非常多",
   "stock_source": "商家库存接口（库存等级）",
-  "stock_checked_at": "2026-12-25T22:09:34+08:00",
-  "stock_attempt_at": "2026-12-25T22:09:34+08:00",
+  "stock_checked_at": "2026-12-25T23:41:42+08:00",
+  "stock_attempt_at": "2026-12-25T23:41:42+08:00",
   "stock_unverified": false,
   "delist_pending": false,
-  "delist_misses": 0
+  "delist_misses": 0,
+  "live_price": 110.0,
+  "live_price_at": "2026-12-25T23:41:42+08:00"
  },
  {
   "title": "GROK 专属普号（没有会员的普通号 适合用来开通 grok 会员）",
@@ -182,11 +190,13 @@
   "stock_qty": null,
   "stock_text": "库存非常多",
   "stock_source": "商家库存接口（库存等级）",
-  "stock_checked_at": "2026-12-25T22:09:34+08:00",
-  "stock_attempt_at": "2026-12-25T22:09:34+08:00",
+  "stock_checked_at": "2026-12-25T23:41:42+08:00",
+  "stock_attempt_at": "2026-12-25T23:41:42+08:00",
   "stock_unverified": false,
   "delist_pending": false,
-  "delist_misses": 0
+  "delist_misses": 0,
+  "live_price": 5.8,
+  "live_price_at": "2026-12-25T23:41:42+08:00"
  },
  {
   "title": "muse成品账号｜10/300亿额度｜仅质保发货后1小时内",
@@ -220,11 +230,13 @@
   "stock_qty": null,
   "stock_text": "即将售罄",
   "stock_source": "商家库存接口（库存等级）",
-  "stock_checked_at": "2026-12-25T22:09:34+08:00",
-  "stock_attempt_at": "2026-12-25T22:09:34+08:00",
+  "stock_checked_at": "2026-12-25T23:41:42+08:00",
+  "stock_attempt_at": "2026-12-25T23:41:42+08:00",
   "stock_unverified": false,
   "delist_pending": false,
-  "delist_misses": 0
+  "delist_misses": 0,
+  "live_price": 7.8,
+  "live_price_at": "2026-12-25T23:41:42+08:00"
  },
  {
   "title": "Grok·X推特·Cursor 8 美刀三合一订阅 Plus 月卡",
@@ -243,7 +255,7 @@
   "risk": "medium",
   "seller": "",
   "warranty": "未注明",
-  "duration": "unknown",
+  "duration": "月卡",
   "id": "7112ac9bd4e4",
   "first_seen": "2026-12-25",
   "last_seen": "2026-12-25",
@@ -258,11 +270,13 @@
   "stock_qty": null,
   "stock_text": "库存充足",
   "stock_source": "商家库存接口（库存等级）",
-  "stock_checked_at": "2026-12-25T22:09:34+08:00",
-  "stock_attempt_at": "2026-12-25T22:09:34+08:00",
+  "stock_checked_at": "2026-12-25T23:41:42+08:00",
+  "stock_attempt_at": "2026-12-25T23:41:42+08:00",
   "stock_unverified": false,
   "delist_pending": false,
-  "delist_misses": 0
+  "delist_misses": 0,
+  "live_price": 54.0,
+  "live_price_at": "2026-12-25T23:41:42+08:00"
  },
  {
   "title": "Grok·X·Cursor 三合一订阅 30美刀 Premium 月卡",
@@ -281,7 +295,7 @@
   "risk": "medium",
   "seller": "",
   "warranty": "未注明",
-  "duration": "unknown",
+  "duration": "月卡",
   "id": "707aea5433bd",
   "first_seen": "2026-12-25",
   "last_seen": "2026-12-25",
@@ -296,11 +310,13 @@
   "stock_qty": null,
   "stock_text": "库存充足",
   "stock_source": "商家库存接口（库存等级）",
-  "stock_checked_at": "2026-12-25T22:09:34+08:00",
-  "stock_attempt_at": "2026-12-25T22:09:34+08:00",
+  "stock_checked_at": "2026-12-25T23:41:42+08:00",
+  "stock_attempt_at": "2026-12-25T23:41:42+08:00",
   "stock_unverified": false,
   "delist_pending": false,
-  "delist_misses": 0
+  "delist_misses": 0,
+  "live_price": 207.0,
+  "live_price_at": "2026-12-25T23:41:42+08:00"
  },
  {
   "title": "🔥Gemini正规充值pro1个月成品账号（ 反重力封禁可换，可用最新模型）",
@@ -319,7 +335,7 @@
   "risk": "high",
   "seller": "",
   "warranty": "未注明",
-  "duration": "unknown",
+  "duration": "月卡",
   "id": "9f4aebd0b36b",
   "first_seen": "2026-12-25",
   "last_seen": "2026-12-25",
@@ -334,11 +350,13 @@
   "stock_qty": null,
   "stock_text": "库存非常多",
   "stock_source": "商家库存接口（库存等级）",
-  "stock_checked_at": "2026-12-25T22:09:34+08:00",
-  "stock_attempt_at": "2026-12-25T22:09:34+08:00",
+  "stock_checked_at": "2026-12-25T23:41:42+08:00",
+  "stock_attempt_at": "2026-12-25T23:41:42+08:00",
   "stock_unverified": false,
   "delist_pending": false,
-  "delist_misses": 0
+  "delist_misses": 0,
+  "live_price": 92.0,
+  "live_price_at": "2026-12-25T23:41:42+08:00"
  },
  {
   "title": "CapCut（国际剪映）个人版 pro 账号 1 个月会员",
@@ -357,7 +375,7 @@
   "risk": "high",
   "seller": "",
   "warranty": "未注明",
-  "duration": "unknown",
+  "duration": "月卡",
   "id": "004a27942db6",
   "first_seen": "2026-12-25",
   "last_seen": "2026-12-25",
@@ -372,11 +390,13 @@
   "stock_qty": null,
   "stock_text": "即将售罄",
   "stock_source": "商家库存接口（库存等级）",
-  "stock_checked_at": "2026-12-25T22:09:34+08:00",
-  "stock_attempt_at": "2026-12-25T22:09:34+08:00",
+  "stock_checked_at": "2026-12-25T23:41:42+08:00",
+  "stock_attempt_at": "2026-12-25T23:41:42+08:00",
   "stock_unverified": false,
   "delist_pending": false,
-  "delist_misses": 0
+  "delist_misses": 0,
+  "live_price": 10.0,
+  "live_price_at": "2026-12-25T23:41:42+08:00"
  },
  {
   "title": "Claude pro 1个月官方直充免k美区成品账号（稳定）",
@@ -396,7 +416,7 @@
   "risk": "high",
   "seller": "",
   "warranty": "未注明",
-  "duration": "unknown",
+  "duration": "月卡",
   "id": "58bcda345b79",
   "first_seen": "2026-12-25",
   "last_seen": "2026-12-25",
@@ -412,8 +432,8 @@
   "stock_qty": null,
   "stock_text": "已售罄",
   "stock_source": "商家库存接口（库存等级）",
-  "stock_checked_at": "2026-12-25T22:09:34+08:00",
-  "stock_attempt_at": "2026-12-25T22:09:34+08:00",
+  "stock_checked_at": "2026-12-25T23:41:42+08:00",
+  "stock_attempt_at": "2026-12-25T23:41:42+08:00",
   "stock_unverified": false,
   "delist_reason": "商家接口标记库存售罄",
   "delist_pending": false,
@@ -440,24 +460,25 @@
   "id": "cb91b410068f",
   "first_seen": "2026-12-25",
   "last_seen": "2026-12-25",
-  "status": "archived",
+  "status": "active",
   "price_history": [
    {
     "date": "2026-12-25",
     "price": 43.0
    }
   ],
-  "stock_kind": "out",
+  "stock_kind": "level",
   "stock_qty": null,
-  "stock_text": "已售罄",
+  "stock_text": "即将售罄",
   "stock_source": "商家库存接口（库存等级）",
-  "stock_checked_at": "2026-12-25T22:09:34+08:00",
-  "stock_attempt_at": "2026-12-25T22:09:34+08:00",
+  "stock_checked_at": "2026-12-25T23:41:42+08:00",
+  "stock_attempt_at": "2026-12-25T23:41:42+08:00",
   "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0,
-  "unlisted": true,
-  "delist_reason": "商家接口标记库存售罄"
+  "unlisted": false,
+  "live_price": 43.0,
+  "live_price_at": "2026-12-25T23:41:42+08:00"
  },
  {
   "title": "Super Grok 3月 CDK （旧版丨非3合1）仅Grok 用不了cursor和推特会员",
@@ -476,7 +497,7 @@
   "risk": "medium",
   "seller": "",
   "warranty": "未注明",
-  "duration": "unknown",
+  "duration": "季卡",
   "id": "dfdc30c62740",
   "first_seen": "2026-12-25",
   "last_seen": "2026-12-25",
@@ -491,11 +512,13 @@
   "stock_qty": null,
   "stock_text": "库存一般",
   "stock_source": "商家库存接口（库存等级）",
-  "stock_checked_at": "2026-12-25T22:09:34+08:00",
-  "stock_attempt_at": "2026-12-25T22:09:34+08:00",
+  "stock_checked_at": "2026-12-25T23:41:42+08:00",
+  "stock_attempt_at": "2026-12-25T23:41:42+08:00",
   "stock_unverified": false,
   "delist_pending": false,
-  "delist_misses": 0
+  "delist_misses": 0,
+  "live_price": 270.0,
+  "live_price_at": "2026-12-25T23:41:42+08:00"
  },
  {
   "title": "Claude MAX5x/20x IOS 渠道官方订阅到你账号【 cdk自动充值】",
@@ -528,11 +551,13 @@
   "stock_qty": null,
   "stock_text": "即将售罄",
   "stock_source": "商家库存接口（库存等级）",
-  "stock_checked_at": "2026-12-25T22:09:34+08:00",
-  "stock_attempt_at": "2026-12-25T22:09:34+08:00",
+  "stock_checked_at": "2026-12-25T23:41:42+08:00",
+  "stock_attempt_at": "2026-12-25T23:41:42+08:00",
   "stock_unverified": false,
   "delist_pending": false,
-  "delist_misses": 0
+  "delist_misses": 0,
+  "live_price": 778.0,
+  "live_price_at": "2026-12-25T23:41:42+08:00"
  },
  {
   "title": "ChatGPT 5X 100 美刀官方充值",
@@ -566,11 +591,13 @@
   "stock_qty": null,
   "stock_text": "库存非常多",
   "stock_source": "商家库存接口（库存等级）",
-  "stock_checked_at": "2026-12-25T22:09:34+08:00",
-  "stock_attempt_at": "2026-12-25T22:09:34+08:00",
+  "stock_checked_at": "2026-12-25T23:41:42+08:00",
+  "stock_attempt_at": "2026-12-25T23:41:42+08:00",
   "stock_unverified": false,
   "delist_pending": false,
-  "delist_misses": 0
+  "delist_misses": 0,
+  "live_price": 598.0,
+  "live_price_at": "2026-12-25T23:41:42+08:00"
  },
  {
   "title": "Kling可灵 AI Standard 账号 1 个月 — 660–1000 积分（质保 2 天）",
@@ -589,7 +616,7 @@
   "risk": "high",
   "seller": "",
   "warranty": "未注明",
-  "duration": "unknown",
+  "duration": "天卡",
   "id": "589b386e4edd",
   "first_seen": "2026-12-25",
   "last_seen": "2026-12-25",
@@ -604,11 +631,13 @@
   "stock_qty": null,
   "stock_text": "即将售罄",
   "stock_source": "商家库存接口（库存等级）",
-  "stock_checked_at": "2026-12-25T22:09:34+08:00",
-  "stock_attempt_at": "2026-12-25T22:09:34+08:00",
+  "stock_checked_at": "2026-12-25T23:41:42+08:00",
+  "stock_attempt_at": "2026-12-25T23:41:42+08:00",
   "stock_unverified": false,
   "delist_pending": false,
-  "delist_misses": 0
+  "delist_misses": 0,
+  "live_price": 45.0,
+  "live_price_at": "2026-12-25T23:41:42+08:00"
  },
  {
   "title": "Gemini Pro代开通",
@@ -642,11 +671,13 @@
   "stock_qty": null,
   "stock_text": "库存充足",
   "stock_source": "商家库存接口（库存等级）",
-  "stock_checked_at": "2026-12-25T22:09:34+08:00",
-  "stock_attempt_at": "2026-12-25T22:09:34+08:00",
+  "stock_checked_at": "2026-12-25T23:41:42+08:00",
+  "stock_attempt_at": "2026-12-25T23:41:42+08:00",
   "stock_unverified": false,
   "delist_pending": false,
-  "delist_misses": 0
+  "delist_misses": 0,
+  "live_price": 110.0,
+  "live_price_at": "2026-12-25T23:41:42+08:00"
  },
  {
   "title": "【请下预定单】反重力 ulrta 企业team版母号 5x 额度（包反重力首登）",
@@ -680,11 +711,13 @@
   "stock_qty": null,
   "stock_text": "即将售罄",
   "stock_source": "商家库存接口（库存等级）",
-  "stock_checked_at": "2026-12-25T22:09:34+08:00",
-  "stock_attempt_at": "2026-12-25T22:09:34+08:00",
+  "stock_checked_at": "2026-12-25T23:41:42+08:00",
+  "stock_attempt_at": "2026-12-25T23:41:42+08:00",
   "stock_unverified": false,
   "delist_pending": false,
-  "delist_misses": 0
+  "delist_misses": 0,
+  "live_price": 558.0,
+  "live_price_at": "2026-12-25T23:41:42+08:00"
  },
  {
   "title": "ChatGPT 200 美刀官方充值",
@@ -718,11 +751,13 @@
   "stock_qty": null,
   "stock_text": "库存充足",
   "stock_source": "商家库存接口（库存等级）",
-  "stock_checked_at": "2026-12-25T22:09:34+08:00",
-  "stock_attempt_at": "2026-12-25T22:09:34+08:00",
+  "stock_checked_at": "2026-12-25T23:41:42+08:00",
+  "stock_attempt_at": "2026-12-25T23:41:42+08:00",
   "stock_unverified": false,
   "delist_pending": false,
-  "delist_misses": 0
+  "delist_misses": 0,
+  "live_price": 988.0,
+  "live_price_at": "2026-12-25T23:41:42+08:00"
  },
  {
   "title": "Grok·X·Cursor 三合一订阅 100美刀 Super 月卡",
@@ -741,7 +776,7 @@
   "risk": "medium",
   "seller": "",
   "warranty": "未注明",
-  "duration": "unknown",
+  "duration": "月卡",
   "id": "a877039f6795",
   "first_seen": "2026-12-25",
   "last_seen": "2026-12-25",
@@ -756,11 +791,13 @@
   "stock_qty": null,
   "stock_text": "库存充足",
   "stock_source": "商家库存接口（库存等级）",
-  "stock_checked_at": "2026-12-25T22:09:34+08:00",
-  "stock_attempt_at": "2026-12-25T22:09:34+08:00",
+  "stock_checked_at": "2026-12-25T23:41:42+08:00",
+  "stock_attempt_at": "2026-12-25T23:41:42+08:00",
   "stock_unverified": false,
   "delist_pending": false,
-  "delist_misses": 0
+  "delist_misses": 0,
+  "live_price": 668.0,
+  "live_price_at": "2026-12-25T23:41:42+08:00"
  },
  {
   "title": "最新ChatGPT 50X 500 美刀官方充值",
@@ -794,11 +831,13 @@
   "stock_qty": null,
   "stock_text": "库存非常多",
   "stock_source": "商家库存接口（库存等级）",
-  "stock_checked_at": "2026-12-25T22:09:34+08:00",
-  "stock_attempt_at": "2026-12-25T22:09:34+08:00",
+  "stock_checked_at": "2026-12-25T23:41:42+08:00",
+  "stock_attempt_at": "2026-12-25T23:41:42+08:00",
   "stock_unverified": false,
   "delist_pending": false,
-  "delist_misses": 0
+  "delist_misses": 0,
+  "live_price": 2968.0,
+  "live_price_at": "2026-12-25T23:41:42+08:00"
  },
  {
   "title": "Grok·X·Cursor 三合一订阅 200美刀 Ultra 月卡",
@@ -817,7 +856,7 @@
   "risk": "medium",
   "seller": "",
   "warranty": "未注明",
-  "duration": "unknown",
+  "duration": "月卡",
   "id": "8f19f3ef7a86",
   "first_seen": "2026-12-25",
   "last_seen": "2026-12-25",
@@ -832,11 +871,13 @@
   "stock_qty": null,
   "stock_text": "库存充足",
   "stock_source": "商家库存接口（库存等级）",
-  "stock_checked_at": "2026-12-25T22:09:34+08:00",
-  "stock_attempt_at": "2026-12-25T22:09:34+08:00",
+  "stock_checked_at": "2026-12-25T23:41:42+08:00",
+  "stock_attempt_at": "2026-12-25T23:41:42+08:00",
   "stock_unverified": false,
   "delist_pending": false,
-  "delist_misses": 0
+  "delist_misses": 0,
+  "live_price": 1288.0,
+  "live_price_at": "2026-12-25T23:41:42+08:00"
  },
  {
   "title": "GPT GO 官方直充月卡【真实付费开通！保证正规充值】",
@@ -855,7 +896,7 @@
   "risk": "medium",
   "seller": "",
   "warranty": "未注明",
-  "duration": "unknown",
+  "duration": "月卡",
   "id": "785deca8892e",
   "first_seen": "2026-12-25",
   "last_seen": "2026-12-25",
@@ -870,11 +911,13 @@
   "stock_qty": null,
   "stock_text": "库存非常多",
   "stock_source": "商家库存接口（库存等级）",
-  "stock_checked_at": "2026-12-25T22:09:34+08:00",
-  "stock_attempt_at": "2026-12-25T22:09:34+08:00",
+  "stock_checked_at": "2026-12-25T23:41:42+08:00",
+  "stock_attempt_at": "2026-12-25T23:41:42+08:00",
   "stock_unverified": false,
   "delist_pending": false,
-  "delist_misses": 0
+  "delist_misses": 0,
+  "live_price": 35.0,
+  "live_price_at": "2026-12-25T23:41:42+08:00"
  },
  {
   "title": "ChatGPT的Codex 点数充值（下单后卡密自助充值）",
@@ -908,11 +951,13 @@
   "stock_qty": null,
   "stock_text": "库存充足",
   "stock_source": "商家库存接口（库存等级）",
-  "stock_checked_at": "2026-12-25T22:09:34+08:00",
-  "stock_attempt_at": "2026-12-25T22:09:34+08:00",
+  "stock_checked_at": "2026-12-25T23:41:42+08:00",
+  "stock_attempt_at": "2026-12-25T23:41:42+08:00",
   "stock_unverified": false,
   "delist_pending": false,
-  "delist_misses": 0
+  "delist_misses": 0,
+  "live_price": 90.0,
+  "live_price_at": "2026-12-25T23:41:42+08:00"
  },
  {
   "title": "ChatGPT ｜ 基础普通号 / 白号",
@@ -945,12 +990,14 @@
   "stock_qty": 246,
   "stock_text": "库存 246 件",
   "stock_source": "16688 商品接口",
-  "stock_checked_at": "2026-12-25T22:09:34+08:00",
-  "stock_attempt_at": "2026-12-25T22:09:34+08:00",
+  "stock_checked_at": "2026-12-25T23:41:42+08:00",
+  "stock_attempt_at": "2026-12-25T23:41:42+08:00",
   "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0,
-  "merchant_goods_no": "G33418493"
+  "merchant_goods_no": "G33418493",
+  "live_price": 0.06,
+  "live_price_at": "2026-12-25T23:41:42+08:00"
  },
  {
   "title": "ChatGPT Go ｜ 官方轻量订阅",
@@ -967,32 +1014,36 @@
   "warranty": "",
   "source": "aiapiprice",
   "risk": "high",
-  "duration": "unknown",
+  "duration": "月卡",
   "delivery": "",
   "id": "3da036283f82",
   "first_seen": "2026-12-25",
   "last_seen": "2026-12-25",
-  "status": "active",
+  "status": "archived",
   "price_history": [
    {
     "date": "2026-12-25",
     "price": 11.5
    }
   ],
-  "stock_kind": "listed",
+  "stock_kind": "out",
   "stock_qty": null,
-  "stock_text": "源站在售·未标库存数",
-  "stock_source": "wzyp 商品接口 status=1",
-  "stock_checked_at": "2026-12-25T20:49:45+08:00",
-  "stock_attempt_at": "2026-12-25T22:09:34+08:00",
-  "stock_unverified": true,
+  "stock_text": "链接商品不符",
+  "stock_source": "wzyp 商品接口 货不对板检测",
+  "stock_checked_at": "2026-12-25T23:41:42+08:00",
+  "stock_attempt_at": "2026-12-25T23:41:42+08:00",
+  "stock_unverified": false,
   "delist_pending": false,
-  "delist_misses": 0
+  "delist_misses": 0,
+  "live_price": 11.5,
+  "live_price_at": "2026-12-25T23:30:29+08:00",
+  "unlisted": true,
+  "delist_reason": "链接实售「Go支付协议机-打野-注册-登录」与标题不符（疑似协议机类非订阅商品）"
  },
  {
   "title": "ChatGPT Plus ｜ 拼车车位",
   "line": "chatgpt",
-  "deal_type": "finished_account",
+  "deal_type": "shared_account",
   "price_cny": 19.9,
   "price_note": "",
   "source_url": "https://wzyp.cn/item/ud9e8w",
@@ -1009,22 +1060,26 @@
   "id": "935208a3c77e",
   "first_seen": "2026-12-25",
   "last_seen": "2026-12-25",
-  "status": "active",
+  "status": "archived",
   "price_history": [
    {
     "date": "2026-12-25",
     "price": 19.9
    }
   ],
-  "stock_kind": "listed",
+  "stock_kind": "out",
   "stock_qty": null,
-  "stock_text": "源站在售·未标库存数",
-  "stock_source": "wzyp 商品接口 status=1",
-  "stock_checked_at": "2026-12-25T20:49:45+08:00",
-  "stock_attempt_at": "2026-12-25T22:09:34+08:00",
-  "stock_unverified": true,
+  "stock_text": "链接商品不符",
+  "stock_source": "wzyp 商品接口 货不对板检测",
+  "stock_checked_at": "2026-12-25T23:41:42+08:00",
+  "stock_attempt_at": "2026-12-25T23:41:42+08:00",
+  "stock_unverified": false,
   "delist_pending": false,
-  "delist_misses": 0
+  "delist_misses": 0,
+  "live_price": 19.9,
+  "live_price_at": "2026-12-25T23:30:29+08:00",
+  "unlisted": true,
+  "delist_reason": "链接实售「自动化开通 GP替付费订阅（Team/Plus）工具」与标题不符（疑似源码类非订阅商品）"
  },
  {
   "title": "ChatGPT Plus 成品号",
@@ -1057,11 +1112,13 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "wzyp 商品接口 status=1",
-  "stock_checked_at": "2026-12-25T20:49:45+08:00",
-  "stock_attempt_at": "2026-12-25T22:09:34+08:00",
-  "stock_unverified": true,
+  "stock_checked_at": "2026-12-25T23:41:42+08:00",
+  "stock_attempt_at": "2026-12-25T23:41:42+08:00",
+  "stock_unverified": false,
   "delist_pending": false,
-  "delist_misses": 0
+  "delist_misses": 0,
+  "live_price": 38.85,
+  "live_price_at": "2026-12-25T23:41:42+08:00"
  },
  {
   "title": "ChatGPT Plus ｜ 代充 / 卡密",
@@ -1069,7 +1126,7 @@
   "deal_type": "recharge",
   "price_cny": 51.0,
   "price_note": "",
-  "source_url": "https://www.16688.com.cn/shop/S569657",
+  "source_url": "https://www.16688.com.cn/goods/G90499303",
   "notes": "质保最低 ¥51保28天 · 详情 https://aiapiprice.com/gpt-plus-card",
   "seller": "小鸟 ai",
   "tags": [
@@ -1094,13 +1151,16 @@
   "stock_kind": "out",
   "stock_qty": null,
   "stock_text": "已售罄",
-  "stock_source": "16688 店铺商品接口",
-  "stock_checked_at": "2026-12-25T22:09:34+08:00",
-  "stock_attempt_at": "2026-12-25T22:09:34+08:00",
+  "stock_source": "16688 商品接口",
+  "stock_checked_at": "2026-12-25T23:41:42+08:00",
+  "stock_attempt_at": "2026-12-25T23:41:42+08:00",
   "stock_unverified": false,
-  "delist_reason": "商家接口确认库存售罄",
   "delist_pending": false,
-  "delist_misses": 0
+  "delist_misses": 0,
+  "live_price": 51.0,
+  "live_price_at": "2026-12-25T23:40:19+08:00",
+  "merchant_goods_no": "G90499303",
+  "delist_reason": "商家接口确认库存售罄"
  },
  {
   "title": "ChatGPT Plus ｜ 官方直充",
@@ -1117,7 +1177,7 @@
   "warranty": "",
   "source": "aiapiprice",
   "risk": "medium",
-  "duration": "unknown",
+  "duration": "月卡",
   "delivery": "",
   "id": "83f81a961596",
   "first_seen": "2026-12-25",
@@ -1133,9 +1193,9 @@
   "stock_qty": null,
   "stock_text": "源站收录在榜·库存待核",
   "stock_source": "16688 店铺接口（待核）",
-  "stock_checked_at": "2026-12-25T22:09:34+08:00",
-  "stock_attempt_at": "2026-12-25T22:09:34+08:00",
-  "stock_unverified": false,
+  "stock_checked_at": "2026-12-25T23:30:29+08:00",
+  "stock_attempt_at": "2026-12-25T23:41:42+08:00",
+  "stock_unverified": true,
   "delist_pending": false,
   "delist_misses": 0
  },
@@ -1171,9 +1231,9 @@
   "stock_qty": null,
   "stock_text": "已下架",
   "stock_source": "wzyp 商品接口",
-  "stock_checked_at": "2026-12-25T20:49:45+08:00",
-  "stock_attempt_at": "2026-12-25T22:09:34+08:00",
-  "stock_unverified": true,
+  "stock_checked_at": "2026-12-25T23:41:42+08:00",
+  "stock_attempt_at": "2026-12-25T23:41:42+08:00",
+  "stock_unverified": false,
   "delist_reason": "源站接口：商品未上架，如有疑问请联系商家",
   "delist_pending": false,
   "delist_misses": 0
@@ -1209,11 +1269,13 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "wzyp 商品接口 status=1",
-  "stock_checked_at": "2026-12-25T20:49:45+08:00",
-  "stock_attempt_at": "2026-12-25T22:09:34+08:00",
-  "stock_unverified": true,
+  "stock_checked_at": "2026-12-25T23:41:42+08:00",
+  "stock_attempt_at": "2026-12-25T23:41:42+08:00",
+  "stock_unverified": false,
   "delist_pending": false,
-  "delist_misses": 0
+  "delist_misses": 0,
+  "live_price": 385.0,
+  "live_price_at": "2026-12-25T23:41:42+08:00"
  },
  {
   "title": "ChatGPT Pro ｜ 5X/10X/25X 成品号",
@@ -1246,11 +1308,13 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "wzyp 商品接口 status=1",
-  "stock_checked_at": "2026-12-25T20:49:45+08:00",
-  "stock_attempt_at": "2026-12-25T22:09:34+08:00",
-  "stock_unverified": true,
+  "stock_checked_at": "2026-12-25T23:41:42+08:00",
+  "stock_attempt_at": "2026-12-25T23:41:42+08:00",
+  "stock_unverified": false,
   "delist_pending": false,
-  "delist_misses": 0
+  "delist_misses": 0,
+  "live_price": 450.0,
+  "live_price_at": "2026-12-25T23:41:42+08:00"
  },
  {
   "title": "ChatGPT Pro 10X ｜ 官方代充（200刀档）",
@@ -1272,22 +1336,26 @@
   "id": "11505fadbcf9",
   "first_seen": "2026-12-25",
   "last_seen": "2026-12-25",
-  "status": "active",
+  "status": "archived",
   "price_history": [
    {
     "date": "2026-12-25",
     "price": 480.0
    }
   ],
-  "stock_kind": "listed",
+  "stock_kind": "out",
   "stock_qty": null,
-  "stock_text": "源站在售·未标库存数",
-  "stock_source": "wzyp 商品接口 status=1",
-  "stock_checked_at": "2026-12-25T20:49:45+08:00",
-  "stock_attempt_at": "2026-12-25T22:09:34+08:00",
-  "stock_unverified": true,
+  "stock_text": "链接商品不符",
+  "stock_source": "wzyp 商品接口 货不对板检测",
+  "stock_checked_at": "2026-12-25T23:41:42+08:00",
+  "stock_attempt_at": "2026-12-25T23:41:42+08:00",
+  "stock_unverified": false,
   "delist_pending": false,
-  "delist_misses": 0
+  "delist_misses": 0,
+  "live_price": 480.0,
+  "live_price_at": "2026-12-25T23:30:29+08:00",
+  "unlisted": true,
+  "delist_reason": "链接实售「Gpro20x拼车四人车（质保掉订阅封号30天官充）」档位倍率与标题不符"
  },
  {
   "title": "ChatGPT Pro 25X ｜ 官方代充（500刀档）",
@@ -1304,27 +1372,31 @@
   "warranty": "",
   "source": "aiapiprice",
   "risk": "medium",
-  "duration": "unknown",
+  "duration": "月卡",
   "delivery": "",
   "id": "71734f2aae6e",
   "first_seen": "2026-12-25",
   "last_seen": "2026-12-25",
-  "status": "active",
+  "status": "archived",
   "price_history": [
    {
     "date": "2026-12-25",
     "price": 1275.99
    }
   ],
-  "stock_kind": "listed",
+  "stock_kind": "out",
   "stock_qty": null,
-  "stock_text": "源站在售·未标库存数",
-  "stock_source": "wzyp 商品接口 status=1",
-  "stock_checked_at": "2026-12-25T20:49:45+08:00",
-  "stock_attempt_at": "2026-12-25T22:09:34+08:00",
-  "stock_unverified": true,
+  "stock_text": "链接商品不符",
+  "stock_source": "wzyp 商品接口 货不对板检测",
+  "stock_checked_at": "2026-12-25T23:41:42+08:00",
+  "stock_attempt_at": "2026-12-25T23:41:42+08:00",
+  "stock_unverified": false,
   "delist_pending": false,
-  "delist_misses": 0
+  "delist_misses": 0,
+  "live_price": 1275.99,
+  "live_price_at": "2026-12-25T23:30:29+08:00",
+  "unlisted": true,
+  "delist_reason": "链接实售「G Pro 50x一个月|质保2天|高质量」档位倍率与标题不符"
  },
  {
   "title": "Claude ｜ 基础账号 / 普号",
@@ -1354,15 +1426,17 @@
    }
   ],
   "stock_kind": "exact",
-  "stock_qty": 829,
-  "stock_text": "库存 829 件",
+  "stock_qty": 822,
+  "stock_text": "库存 822 件",
   "stock_source": "16688 商品接口",
-  "stock_checked_at": "2026-12-25T22:09:34+08:00",
-  "stock_attempt_at": "2026-12-25T22:09:34+08:00",
+  "stock_checked_at": "2026-12-25T23:41:42+08:00",
+  "stock_attempt_at": "2026-12-25T23:41:42+08:00",
   "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0,
-  "merchant_goods_no": "G66228581"
+  "merchant_goods_no": "G66228581",
+  "live_price": 1.7,
+  "live_price_at": "2026-12-25T23:41:42+08:00"
  },
  {
   "title": "Claude Pro ｜ 独享成品号",
@@ -1395,8 +1469,8 @@
   "stock_qty": null,
   "stock_text": "源站可达·未标库存数",
   "stock_source": "外链可达性",
-  "stock_checked_at": "2026-12-25T22:09:34+08:00",
-  "stock_attempt_at": "2026-12-25T22:09:34+08:00",
+  "stock_checked_at": "2026-12-25T23:41:42+08:00",
+  "stock_attempt_at": "2026-12-25T23:41:42+08:00",
   "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0
@@ -1432,11 +1506,13 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "wzyp 商品接口 status=1",
-  "stock_checked_at": "2026-12-25T20:49:45+08:00",
-  "stock_attempt_at": "2026-12-25T22:09:34+08:00",
-  "stock_unverified": true,
+  "stock_checked_at": "2026-12-25T23:41:42+08:00",
+  "stock_attempt_at": "2026-12-25T23:41:42+08:00",
+  "stock_unverified": false,
   "delist_pending": false,
-  "delist_misses": 0
+  "delist_misses": 0,
+  "live_price": 127.0,
+  "live_price_at": "2026-12-25T23:41:42+08:00"
  },
  {
   "title": "Claude Max 5X ｜ 成品号",
@@ -1469,11 +1545,13 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "wzyp 商品接口 status=1",
-  "stock_checked_at": "2026-12-25T20:49:45+08:00",
-  "stock_attempt_at": "2026-12-25T22:09:34+08:00",
-  "stock_unverified": true,
+  "stock_checked_at": "2026-12-25T23:41:42+08:00",
+  "stock_attempt_at": "2026-12-25T23:41:42+08:00",
+  "stock_unverified": false,
   "delist_pending": false,
-  "delist_misses": 0
+  "delist_misses": 0,
+  "live_price": 490.0,
+  "live_price_at": "2026-12-25T23:41:42+08:00"
  },
  {
   "title": "Claude Max 20X ｜ 官方代充（200刀档）",
@@ -1506,11 +1584,13 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "wzyp 商品接口 status=1",
-  "stock_checked_at": "2026-12-25T20:49:45+08:00",
-  "stock_attempt_at": "2026-12-25T22:09:34+08:00",
-  "stock_unverified": true,
+  "stock_checked_at": "2026-12-25T23:41:42+08:00",
+  "stock_attempt_at": "2026-12-25T23:41:42+08:00",
+  "stock_unverified": false,
   "delist_pending": false,
-  "delist_misses": 0
+  "delist_misses": 0,
+  "live_price": 700.0,
+  "live_price_at": "2026-12-25T23:41:42+08:00"
  },
  {
   "title": "Claude Max 5X ｜ 官方代充（100刀档）",
@@ -1543,12 +1623,14 @@
   "stock_qty": 14,
   "stock_text": "库存 14 件",
   "stock_source": "16688 商品接口",
-  "stock_checked_at": "2026-12-25T22:09:34+08:00",
-  "stock_attempt_at": "2026-12-25T22:09:34+08:00",
+  "stock_checked_at": "2026-12-25T23:41:42+08:00",
+  "stock_attempt_at": "2026-12-25T23:41:42+08:00",
   "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0,
-  "merchant_goods_no": "G12416427"
+  "merchant_goods_no": "G12416427",
+  "live_price": 720.0,
+  "live_price_at": "2026-12-25T23:41:42+08:00"
  },
  {
   "title": "Claude Max 20X ｜ 成品号",
@@ -1581,11 +1663,13 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "wzyp 商品接口 status=1",
-  "stock_checked_at": "2026-12-25T20:49:45+08:00",
-  "stock_attempt_at": "2026-12-25T22:09:34+08:00",
-  "stock_unverified": true,
+  "stock_checked_at": "2026-12-25T23:41:42+08:00",
+  "stock_attempt_at": "2026-12-25T23:41:42+08:00",
+  "stock_unverified": false,
   "delist_pending": false,
-  "delist_misses": 0
+  "delist_misses": 0,
+  "live_price": 800.0,
+  "live_price_at": "2026-12-25T23:41:42+08:00"
  },
  {
   "title": "Claude Team ｜ 独享席位 / 6.25x",
@@ -1618,16 +1702,18 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "wzyp 商品接口 status=1",
-  "stock_checked_at": "2026-12-25T20:49:45+08:00",
-  "stock_attempt_at": "2026-12-25T22:09:34+08:00",
-  "stock_unverified": true,
+  "stock_checked_at": "2026-12-25T23:41:42+08:00",
+  "stock_attempt_at": "2026-12-25T23:41:42+08:00",
+  "stock_unverified": false,
   "delist_pending": false,
-  "delist_misses": 0
+  "delist_misses": 0,
+  "live_price": 1058.0,
+  "live_price_at": "2026-12-25T23:41:42+08:00"
  },
  {
   "title": "Gemini Pro ｜ 家庭组车位",
   "line": "gemini",
-  "deal_type": "finished_account",
+  "deal_type": "shared_account",
   "price_cny": 15.0,
   "price_note": "",
   "source_url": "https://www.16688.com.cn/goods/G31657421",
@@ -1639,7 +1725,7 @@
   "warranty": "",
   "source": "aiapiprice",
   "risk": "high",
-  "duration": "unknown",
+  "duration": "月卡",
   "delivery": "",
   "id": "9ab972a08eff",
   "first_seen": "2026-12-25",
@@ -1652,15 +1738,17 @@
    }
   ],
   "stock_kind": "exact",
-  "stock_qty": 13,
-  "stock_text": "库存 13 件",
+  "stock_qty": 11,
+  "stock_text": "库存 11 件",
   "stock_source": "16688 商品接口",
-  "stock_checked_at": "2026-12-25T22:09:34+08:00",
-  "stock_attempt_at": "2026-12-25T22:09:34+08:00",
+  "stock_checked_at": "2026-12-25T23:41:42+08:00",
+  "stock_attempt_at": "2026-12-25T23:41:42+08:00",
   "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0,
-  "merchant_goods_no": "G31657421"
+  "merchant_goods_no": "G31657421",
+  "live_price": 15.0,
+  "live_price_at": "2026-12-25T23:41:42+08:00"
  },
  {
   "title": "Gemini ｜ 5x/10x 团队轮转车",
@@ -1693,11 +1781,13 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "wzyp 商品接口 status=1",
-  "stock_checked_at": "2026-12-25T20:49:45+08:00",
-  "stock_attempt_at": "2026-12-25T22:09:34+08:00",
-  "stock_unverified": true,
+  "stock_checked_at": "2026-12-25T23:41:42+08:00",
+  "stock_attempt_at": "2026-12-25T23:41:42+08:00",
+  "stock_unverified": false,
   "delist_pending": false,
-  "delist_misses": 0
+  "delist_misses": 0,
+  "live_price": 20.0,
+  "live_price_at": "2026-12-25T23:41:42+08:00"
  },
  {
   "title": "Gemini Plus ｜ 激活链接 / 试用",
@@ -1714,7 +1804,7 @@
   "warranty": "",
   "source": "aiapiprice",
   "risk": "low",
-  "duration": "unknown",
+  "duration": "月卡",
   "delivery": "",
   "id": "4689c88a58e2",
   "first_seen": "2026-12-25",
@@ -1731,9 +1821,9 @@
   "stock_qty": null,
   "stock_text": "已下架",
   "stock_source": "wzyp 商品接口",
-  "stock_checked_at": "2026-12-25T20:49:45+08:00",
-  "stock_attempt_at": "2026-12-25T22:09:34+08:00",
-  "stock_unverified": true,
+  "stock_checked_at": "2026-12-25T23:41:42+08:00",
+  "stock_attempt_at": "2026-12-25T23:41:42+08:00",
+  "stock_unverified": false,
   "delist_reason": "源站接口：商品未上架，如有疑问请联系商家",
   "delist_pending": false,
   "delist_misses": 0
@@ -1753,7 +1843,7 @@
   "warranty": "",
   "source": "aiapiprice",
   "risk": "high",
-  "duration": "unknown",
+  "duration": "季卡",
   "delivery": "",
   "id": "f2971f80682f",
   "first_seen": "2026-12-25",
@@ -1769,8 +1859,8 @@
   "stock_qty": null,
   "stock_text": "源站可达·未标库存数",
   "stock_source": "外链可达性",
-  "stock_checked_at": "2026-12-25T22:09:34+08:00",
-  "stock_attempt_at": "2026-12-25T22:09:34+08:00",
+  "stock_checked_at": "2026-12-25T23:41:42+08:00",
+  "stock_attempt_at": "2026-12-25T23:41:42+08:00",
   "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0
@@ -1806,11 +1896,13 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "wzyp 商品接口 status=1",
-  "stock_checked_at": "2026-12-25T20:49:45+08:00",
-  "stock_attempt_at": "2026-12-25T22:09:34+08:00",
-  "stock_unverified": true,
+  "stock_checked_at": "2026-12-25T23:41:42+08:00",
+  "stock_attempt_at": "2026-12-25T23:41:42+08:00",
+  "stock_unverified": false,
   "delist_pending": false,
-  "delist_misses": 0
+  "delist_misses": 0,
+  "live_price": 50.0,
+  "live_price_at": "2026-12-25T23:41:42+08:00"
  },
  {
   "title": "Gemini Pro 充值与代充",
@@ -1818,7 +1910,7 @@
   "deal_type": "recharge",
   "price_cny": 86.5,
   "price_note": "",
-  "source_url": "https://www.16688.com.cn/shop/S205325",
+  "source_url": "https://www.16688.com.cn/goods/G45404646",
   "notes": "质保最低 ¥86.5订阅30天 · 月卡 · 详情 https://aiapiprice.com/gemini-pro-recharge",
   "seller": "AI奥特曼【源头批发商】欢迎企业和代理对接 对接马：88888",
   "tags": [
@@ -1827,7 +1919,7 @@
   "warranty": "",
   "source": "aiapiprice",
   "risk": "medium",
-  "duration": "unknown",
+  "duration": "月卡",
   "delivery": "",
   "id": "8973884d0035",
   "first_seen": "2026-12-25",
@@ -1839,20 +1931,23 @@
     "price": 86.5
    }
   ],
-  "stock_kind": "listed",
-  "stock_qty": null,
-  "stock_text": "源站收录在榜·库存待核",
-  "stock_source": "16688 店铺接口（待核）",
-  "stock_checked_at": "2026-12-25T22:09:34+08:00",
-  "stock_attempt_at": "2026-12-25T22:09:34+08:00",
+  "stock_kind": "exact",
+  "stock_qty": 221,
+  "stock_text": "库存 221 件",
+  "stock_source": "16688 商品接口",
+  "stock_checked_at": "2026-12-25T23:41:42+08:00",
+  "stock_attempt_at": "2026-12-25T23:41:42+08:00",
   "stock_unverified": false,
   "delist_pending": false,
-  "delist_misses": 0
+  "delist_misses": 0,
+  "live_price": 86.5,
+  "live_price_at": "2026-12-25T23:41:42+08:00",
+  "merchant_goods_no": "G45404646"
  },
  {
   "title": "Google AI Ultra 5x ｜ 车位 / 代充",
   "line": "other",
-  "deal_type": "recharge",
+  "deal_type": "shared_account",
   "price_cny": 200.0,
   "price_note": "",
   "source_url": "https://wzyp.cn/item/mymyfc",
@@ -1863,7 +1958,7 @@
   ],
   "warranty": "",
   "source": "aiapiprice",
-  "risk": "medium",
+  "risk": "high",
   "duration": "unknown",
   "delivery": "",
   "id": "ccdd30d420c7",
@@ -1880,16 +1975,18 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "wzyp 商品接口 status=1",
-  "stock_checked_at": "2026-12-25T20:49:45+08:00",
-  "stock_attempt_at": "2026-12-25T22:09:34+08:00",
-  "stock_unverified": true,
+  "stock_checked_at": "2026-12-25T23:41:42+08:00",
+  "stock_attempt_at": "2026-12-25T23:41:42+08:00",
+  "stock_unverified": false,
   "delist_pending": false,
-  "delist_misses": 0
+  "delist_misses": 0,
+  "live_price": 200.0,
+  "live_price_at": "2026-12-25T23:41:42+08:00"
  },
  {
   "title": "Gemini Ultra 20x 拼车与代充",
   "line": "gemini",
-  "deal_type": "recharge",
+  "deal_type": "shared_account",
   "price_cny": 360.0,
   "price_note": "",
   "source_url": "https://wzyp.cn/item/w576jg",
@@ -1900,7 +1997,7 @@
   ],
   "warranty": "",
   "source": "aiapiprice",
-  "risk": "medium",
+  "risk": "high",
   "duration": "unknown",
   "delivery": "",
   "id": "b141c18b6462",
@@ -1917,11 +2014,13 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "wzyp 商品接口 status=1",
-  "stock_checked_at": "2026-12-25T20:49:45+08:00",
-  "stock_attempt_at": "2026-12-25T22:09:34+08:00",
-  "stock_unverified": true,
+  "stock_checked_at": "2026-12-25T23:41:42+08:00",
+  "stock_attempt_at": "2026-12-25T23:41:42+08:00",
+  "stock_unverified": false,
   "delist_pending": false,
-  "delist_misses": 0
+  "delist_misses": 0,
+  "live_price": 250.0,
+  "live_price_at": "2026-12-25T23:41:42+08:00"
  },
  {
   "title": "Google AI Ultra ｜ 独享成品号",
@@ -1954,11 +2053,13 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "wzyp 商品接口 status=1",
-  "stock_checked_at": "2026-12-25T20:49:45+08:00",
-  "stock_attempt_at": "2026-12-25T22:09:34+08:00",
-  "stock_unverified": true,
+  "stock_checked_at": "2026-12-25T23:41:42+08:00",
+  "stock_attempt_at": "2026-12-25T23:41:42+08:00",
+  "stock_unverified": false,
   "delist_pending": false,
-  "delist_misses": 0
+  "delist_misses": 0,
+  "live_price": 567.0,
+  "live_price_at": "2026-12-25T23:41:42+08:00"
  },
  {
   "title": "Google AI / Gemini ｜ 母号（可开组）",
@@ -1991,11 +2092,13 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "wzyp 商品接口 status=1",
-  "stock_checked_at": "2026-12-25T20:49:45+08:00",
-  "stock_attempt_at": "2026-12-25T22:09:34+08:00",
-  "stock_unverified": true,
+  "stock_checked_at": "2026-12-25T23:41:42+08:00",
+  "stock_attempt_at": "2026-12-25T23:41:42+08:00",
+  "stock_unverified": false,
   "delist_pending": false,
-  "delist_misses": 0
+  "delist_misses": 0,
+  "live_price": 858.0,
+  "live_price_at": "2026-12-25T23:41:42+08:00"
  },
  {
   "title": "Grok ｜ 普号 / Free 号（不含会员）",
@@ -2012,7 +2115,7 @@
   "warranty": "",
   "source": "aiapiprice",
   "risk": "high",
-  "duration": "unknown",
+  "duration": "月卡",
   "delivery": "",
   "id": "b267e736e0d4",
   "first_seen": "2026-12-25",
@@ -2024,7 +2127,7 @@
     "price": 0.05
    }
   ],
-  "stock_attempt_at": "2026-12-25T22:09:34+08:00",
+  "stock_attempt_at": "2026-12-25T23:41:42+08:00",
   "stock_unverified": true
  },
  {
@@ -2042,7 +2145,7 @@
   "warranty": "",
   "source": "aiapiprice",
   "risk": "high",
-  "duration": "unknown",
+  "duration": "月卡",
   "delivery": "",
   "id": "3e37dbcb18e0",
   "first_seen": "2026-12-25",
@@ -2058,8 +2161,8 @@
   "stock_qty": null,
   "stock_text": "源站可达·未标库存数",
   "stock_source": "外链可达性",
-  "stock_checked_at": "2026-12-25T22:09:34+08:00",
-  "stock_attempt_at": "2026-12-25T22:09:34+08:00",
+  "stock_checked_at": "2026-12-25T23:41:42+08:00",
+  "stock_attempt_at": "2026-12-25T23:41:42+08:00",
   "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0
@@ -2095,11 +2198,13 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "wzyp 商品接口 status=1",
-  "stock_checked_at": "2026-12-25T20:49:45+08:00",
-  "stock_attempt_at": "2026-12-25T22:09:34+08:00",
-  "stock_unverified": true,
+  "stock_checked_at": "2026-12-25T23:41:42+08:00",
+  "stock_attempt_at": "2026-12-25T23:41:42+08:00",
+  "stock_unverified": false,
   "delist_pending": false,
-  "delist_misses": 0
+  "delist_misses": 0,
+  "live_price": 60.0,
+  "live_price_at": "2026-12-25T23:41:42+08:00"
  },
  {
   "title": "Grok Super ｜ 100 刀档",
@@ -2132,11 +2237,13 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "wzyp 商品接口 status=1",
-  "stock_checked_at": "2026-12-25T20:49:45+08:00",
-  "stock_attempt_at": "2026-12-25T22:09:34+08:00",
-  "stock_unverified": true,
+  "stock_checked_at": "2026-12-25T23:41:42+08:00",
+  "stock_attempt_at": "2026-12-25T23:41:42+08:00",
+  "stock_unverified": false,
   "delist_pending": false,
-  "delist_misses": 0
+  "delist_misses": 0,
+  "live_price": 280.0,
+  "live_price_at": "2026-12-25T23:41:42+08:00"
  },
  {
   "title": "Grok Ultra ｜ 200 刀档（原 Heavy）",
@@ -2153,7 +2260,7 @@
   "warranty": "",
   "source": "aiapiprice",
   "risk": "high",
-  "duration": "unknown",
+  "duration": "月卡",
   "delivery": "",
   "id": "efc717e4310d",
   "first_seen": "2026-12-25",
@@ -2169,11 +2276,13 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "wzyp 商品接口 status=1",
-  "stock_checked_at": "2026-12-25T20:49:45+08:00",
-  "stock_attempt_at": "2026-12-25T22:09:34+08:00",
-  "stock_unverified": true,
+  "stock_checked_at": "2026-12-25T23:41:42+08:00",
+  "stock_attempt_at": "2026-12-25T23:41:42+08:00",
+  "stock_unverified": false,
   "delist_pending": false,
-  "delist_misses": 0
+  "delist_misses": 0,
+  "live_price": 558.0,
+  "live_price_at": "2026-12-25T23:41:42+08:00"
  },
  {
   "title": "Codex ｜ 点数额度充值",
@@ -2190,7 +2299,7 @@
   "warranty": "",
   "source": "aiapiprice",
   "risk": "medium",
-  "duration": "unknown",
+  "duration": "月卡",
   "delivery": "",
   "id": "21f8ea7e774b",
   "first_seen": "2026-12-25",
@@ -2203,15 +2312,17 @@
    }
   ],
   "stock_kind": "exact",
-  "stock_qty": 492,
-  "stock_text": "库存 492 件",
+  "stock_qty": 483,
+  "stock_text": "库存 483 件",
   "stock_source": "16688 商品接口",
-  "stock_checked_at": "2026-12-25T22:09:34+08:00",
-  "stock_attempt_at": "2026-12-25T22:09:34+08:00",
+  "stock_checked_at": "2026-12-25T23:41:42+08:00",
+  "stock_attempt_at": "2026-12-25T23:41:42+08:00",
   "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0,
-  "merchant_goods_no": "G90436841"
+  "merchant_goods_no": "G90436841",
+  "live_price": 67.0,
+  "live_price_at": "2026-12-25T23:41:42+08:00"
  },
  {
   "title": "Cursor ｜ 日卡 / 周卡",
@@ -2228,7 +2339,7 @@
   "warranty": "",
   "source": "aiapiprice",
   "risk": "high",
-  "duration": "unknown",
+  "duration": "周卡",
   "delivery": "",
   "id": "d4b08482618a",
   "first_seen": "2026-12-25",
@@ -2244,11 +2355,13 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "wzyp 商品接口 status=1",
-  "stock_checked_at": "2026-12-25T20:49:45+08:00",
-  "stock_attempt_at": "2026-12-25T22:09:34+08:00",
-  "stock_unverified": true,
+  "stock_checked_at": "2026-12-25T23:41:42+08:00",
+  "stock_attempt_at": "2026-12-25T23:41:42+08:00",
+  "stock_unverified": false,
   "delist_pending": false,
-  "delist_misses": 0
+  "delist_misses": 0,
+  "live_price": 8.88,
+  "live_price_at": "2026-12-25T23:41:42+08:00"
  },
  {
   "title": "Cursor ｜ 共享额度 / 插件计费",
@@ -2265,7 +2378,7 @@
   "warranty": "",
   "source": "aiapiprice",
   "risk": "high",
-  "duration": "unknown",
+  "duration": "月卡",
   "delivery": "",
   "id": "a67bdd20698a",
   "first_seen": "2026-12-25",
@@ -2281,11 +2394,13 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "wzyp 商品接口 status=1",
-  "stock_checked_at": "2026-12-25T20:49:45+08:00",
-  "stock_attempt_at": "2026-12-25T22:09:34+08:00",
-  "stock_unverified": true,
+  "stock_checked_at": "2026-12-25T23:41:42+08:00",
+  "stock_attempt_at": "2026-12-25T23:41:42+08:00",
+  "stock_unverified": false,
   "delist_pending": false,
-  "delist_misses": 0
+  "delist_misses": 0,
+  "live_price": 27.0,
+  "live_price_at": "2026-12-25T23:41:42+08:00"
  },
  {
   "title": "Cursor Pro ｜ 独享月卡现号",
@@ -2302,7 +2417,7 @@
   "warranty": "",
   "source": "aiapiprice",
   "risk": "high",
-  "duration": "unknown",
+  "duration": "月卡",
   "delivery": "",
   "id": "c49b5c040e88",
   "first_seen": "2026-12-25",
@@ -2318,8 +2433,8 @@
   "stock_qty": null,
   "stock_text": "源站可达·未标库存数",
   "stock_source": "外链可达性",
-  "stock_checked_at": "2026-12-25T22:09:34+08:00",
-  "stock_attempt_at": "2026-12-25T22:09:34+08:00",
+  "stock_checked_at": "2026-12-25T23:41:42+08:00",
+  "stock_attempt_at": "2026-12-25T23:41:42+08:00",
   "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0
@@ -2355,9 +2470,9 @@
   "stock_qty": null,
   "stock_text": "源站收录在榜·库存待核",
   "stock_source": "16688 店铺接口（待核）",
-  "stock_checked_at": "2026-12-25T22:09:34+08:00",
-  "stock_attempt_at": "2026-12-25T22:09:34+08:00",
-  "stock_unverified": false,
+  "stock_checked_at": "2026-12-25T23:30:29+08:00",
+  "stock_attempt_at": "2026-12-25T23:41:42+08:00",
+  "stock_unverified": true,
   "delist_pending": false,
   "delist_misses": 0
  },
@@ -2389,15 +2504,17 @@
    }
   ],
   "stock_kind": "exact",
-  "stock_qty": 297,
-  "stock_text": "库存 297 件",
+  "stock_qty": 295,
+  "stock_text": "库存 295 件",
   "stock_source": "16688 商品接口",
-  "stock_checked_at": "2026-12-25T22:09:34+08:00",
-  "stock_attempt_at": "2026-12-25T22:09:34+08:00",
+  "stock_checked_at": "2026-12-25T23:41:42+08:00",
+  "stock_attempt_at": "2026-12-25T23:41:42+08:00",
   "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0,
-  "merchant_goods_no": "G17731703"
+  "merchant_goods_no": "G17731703",
+  "live_price": 0.53,
+  "live_price_at": "2026-12-25T23:41:42+08:00"
  },
  {
   "title": "Notion ｜ 商业版 / Plus 激活",
@@ -2414,7 +2531,7 @@
   "warranty": "",
   "source": "aiapiprice",
   "risk": "high",
-  "duration": "unknown",
+  "duration": "年卡",
   "delivery": "",
   "id": "aec78f98779d",
   "first_seen": "2026-12-25",
@@ -2430,9 +2547,9 @@
   "stock_qty": null,
   "stock_text": "源站收录在榜·库存待核",
   "stock_source": "16688 店铺接口（待核）",
-  "stock_checked_at": "2026-12-25T22:09:34+08:00",
-  "stock_attempt_at": "2026-12-25T22:09:34+08:00",
-  "stock_unverified": false,
+  "stock_checked_at": "2026-12-25T23:30:29+08:00",
+  "stock_attempt_at": "2026-12-25T23:41:42+08:00",
+  "stock_unverified": true,
   "delist_pending": false,
   "delist_misses": 0
  },
@@ -2467,11 +2584,13 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "wzyp 商品接口 status=1",
-  "stock_checked_at": "2026-12-25T20:49:45+08:00",
-  "stock_attempt_at": "2026-12-25T22:09:34+08:00",
-  "stock_unverified": true,
+  "stock_checked_at": "2026-12-25T23:41:42+08:00",
+  "stock_attempt_at": "2026-12-25T23:41:42+08:00",
+  "stock_unverified": false,
   "delist_pending": false,
-  "delist_misses": 0
+  "delist_misses": 0,
+  "live_price": 200.0,
+  "live_price_at": "2026-12-25T23:41:42+08:00"
  },
  {
   "title": "Muse AI ｜ 大额 token 成品号",
@@ -2501,15 +2620,17 @@
    }
   ],
   "stock_kind": "exact",
-  "stock_qty": 56,
-  "stock_text": "库存 56 件",
+  "stock_qty": 52,
+  "stock_text": "库存 52 件",
   "stock_source": "16688 商品接口",
-  "stock_checked_at": "2026-12-25T22:09:34+08:00",
-  "stock_attempt_at": "2026-12-25T22:09:34+08:00",
+  "stock_checked_at": "2026-12-25T23:41:42+08:00",
+  "stock_attempt_at": "2026-12-25T23:41:42+08:00",
   "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0,
-  "merchant_goods_no": "G22994211"
+  "merchant_goods_no": "G22994211",
+  "live_price": 1.0,
+  "live_price_at": "2026-12-25T23:41:42+08:00"
  },
  {
   "title": "短时号 ｜ 日抛·速刷·天卡·周卡·体验卡",
@@ -2526,7 +2647,7 @@
   "warranty": "",
   "source": "aiapiprice",
   "risk": "high",
-  "duration": "unknown",
+  "duration": "周卡",
   "delivery": "",
   "id": "f00291d0ecdc",
   "first_seen": "2026-12-25",
@@ -2542,11 +2663,13 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "wzyp 商品接口 status=1",
-  "stock_checked_at": "2026-12-25T20:49:45+08:00",
-  "stock_attempt_at": "2026-12-25T22:09:34+08:00",
-  "stock_unverified": true,
+  "stock_checked_at": "2026-12-25T23:41:42+08:00",
+  "stock_attempt_at": "2026-12-25T23:41:42+08:00",
+  "stock_unverified": false,
   "delist_pending": false,
-  "delist_misses": 0
+  "delist_misses": 0,
+  "live_price": 32.99,
+  "live_price_at": "2026-12-25T23:41:42+08:00"
  },
  {
   "title": "中转站额度 ｜ 兑换码 / 充值卡",
@@ -2579,11 +2702,13 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "wzyp 商品接口 status=1",
-  "stock_checked_at": "2026-12-25T20:49:45+08:00",
-  "stock_attempt_at": "2026-12-25T22:09:34+08:00",
-  "stock_unverified": true,
+  "stock_checked_at": "2026-12-25T23:41:42+08:00",
+  "stock_attempt_at": "2026-12-25T23:41:42+08:00",
+  "stock_unverified": false,
   "delist_pending": false,
-  "delist_misses": 0
+  "delist_misses": 0,
+  "live_price": 1.0,
+  "live_price_at": "2026-12-25T23:41:42+08:00"
  },
  {
   "title": "多模态创作 ｜ 即梦 / 可灵 / Runway / MJ / Suno",
@@ -2600,7 +2725,7 @@
   "warranty": "",
   "source": "aiapiprice",
   "risk": "high",
-  "duration": "unknown",
+  "duration": "月卡",
   "delivery": "",
   "id": "30952b8b6b67",
   "first_seen": "2026-12-25",
@@ -2616,11 +2741,13 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "wzyp 商品接口 status=1",
-  "stock_checked_at": "2026-12-25T20:49:45+08:00",
-  "stock_attempt_at": "2026-12-25T22:09:34+08:00",
-  "stock_unverified": true,
+  "stock_checked_at": "2026-12-25T23:41:42+08:00",
+  "stock_attempt_at": "2026-12-25T23:41:42+08:00",
+  "stock_unverified": false,
   "delist_pending": false,
-  "delist_misses": 0
+  "delist_misses": 0,
+  "live_price": 36.0,
+  "live_price_at": "2026-12-25T23:41:42+08:00"
  },
  {
   "title": "CapCut / 剪映会员 ｜ Pro 成品号 / 代充",
@@ -2654,9 +2781,9 @@
   "stock_qty": null,
   "stock_text": "已下架",
   "stock_source": "wzyp 商品接口",
-  "stock_checked_at": "2026-12-25T20:49:45+08:00",
-  "stock_attempt_at": "2026-12-25T22:09:34+08:00",
-  "stock_unverified": true,
+  "stock_checked_at": "2026-12-25T23:41:42+08:00",
+  "stock_attempt_at": "2026-12-25T23:41:42+08:00",
+  "stock_unverified": false,
   "delist_reason": "源站接口：商品未上架，如有疑问请联系商家",
   "delist_pending": false,
   "delist_misses": 0
@@ -2676,7 +2803,7 @@
   "risk": "high",
   "seller": "",
   "warranty": "未注明",
-  "duration": "unknown",
+  "duration": "天卡",
   "delivery": "",
   "id": "d13ceac08e74",
   "first_seen": "2026-12-25",
@@ -2692,8 +2819,8 @@
   "stock_qty": 43,
   "stock_text": "库存 43 件",
   "stock_source": "源站库存数字",
-  "stock_checked_at": "2026-12-25T22:09:34+08:00",
-  "stock_attempt_at": "2026-12-25T22:09:34+08:00",
+  "stock_checked_at": "2026-12-25T23:41:42+08:00",
+  "stock_attempt_at": "2026-12-25T23:41:42+08:00",
   "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0
@@ -2713,7 +2840,7 @@
   "risk": "high",
   "seller": "",
   "warranty": "未注明",
-  "duration": "unknown",
+  "duration": "周卡",
   "delivery": "",
   "id": "62d6906b6818",
   "first_seen": "2026-12-25",
@@ -2729,8 +2856,8 @@
   "stock_qty": 5,
   "stock_text": "库存 5 件",
   "stock_source": "源站库存数字",
-  "stock_checked_at": "2026-12-25T22:09:34+08:00",
-  "stock_attempt_at": "2026-12-25T22:09:34+08:00",
+  "stock_checked_at": "2026-12-25T23:41:42+08:00",
+  "stock_attempt_at": "2026-12-25T23:41:42+08:00",
   "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0
@@ -2750,7 +2877,7 @@
   "risk": "high",
   "seller": "",
   "warranty": "未注明",
-  "duration": "unknown",
+  "duration": "月卡",
   "delivery": "",
   "id": "d12627bcab9c",
   "first_seen": "2026-12-25",
@@ -2766,8 +2893,8 @@
   "stock_qty": 6,
   "stock_text": "库存 6 件",
   "stock_source": "源站库存数字",
-  "stock_checked_at": "2026-12-25T22:09:34+08:00",
-  "stock_attempt_at": "2026-12-25T22:09:34+08:00",
+  "stock_checked_at": "2026-12-25T23:41:42+08:00",
+  "stock_attempt_at": "2026-12-25T23:41:42+08:00",
   "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0
@@ -2801,8 +2928,8 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "gpthubs_recharge 列表在架",
-  "stock_checked_at": "2026-12-25T22:09:34+08:00",
-  "stock_attempt_at": "2026-12-25T22:09:34+08:00",
+  "stock_checked_at": "2026-12-25T23:41:42+08:00",
+  "stock_attempt_at": "2026-12-25T23:41:42+08:00",
   "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0
@@ -2836,8 +2963,8 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "gpthubs_recharge 列表在架",
-  "stock_checked_at": "2026-12-25T22:09:34+08:00",
-  "stock_attempt_at": "2026-12-25T22:09:34+08:00",
+  "stock_checked_at": "2026-12-25T23:41:42+08:00",
+  "stock_attempt_at": "2026-12-25T23:41:42+08:00",
   "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0
@@ -2871,8 +2998,8 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "gpthubs_recharge 列表在架",
-  "stock_checked_at": "2026-12-25T22:09:34+08:00",
-  "stock_attempt_at": "2026-12-25T22:09:34+08:00",
+  "stock_checked_at": "2026-12-25T23:41:42+08:00",
+  "stock_attempt_at": "2026-12-25T23:41:42+08:00",
   "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0
@@ -2906,11 +3033,12 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "mygpt_plans 列表在架",
-  "stock_checked_at": "2026-12-25T22:09:34+08:00",
-  "stock_attempt_at": "2026-12-25T22:09:34+08:00",
+  "stock_checked_at": "2026-12-25T23:41:42+08:00",
+  "stock_attempt_at": "2026-12-25T23:41:42+08:00",
   "stock_unverified": false,
   "delist_pending": false,
-  "delist_misses": 0
+  "delist_misses": 0,
+  "browse_url": "https://my-gpt.net/plans#plan-options"
  },
  {
   "title": "ChatGPT Plus",
@@ -2941,11 +3069,12 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "mygpt_plans 列表在架",
-  "stock_checked_at": "2026-12-25T22:09:34+08:00",
-  "stock_attempt_at": "2026-12-25T22:09:34+08:00",
+  "stock_checked_at": "2026-12-25T23:41:42+08:00",
+  "stock_attempt_at": "2026-12-25T23:41:42+08:00",
   "stock_unverified": false,
   "delist_pending": false,
-  "delist_misses": 0
+  "delist_misses": 0,
+  "browse_url": "https://my-gpt.net/plans#plan-options"
  },
  {
   "title": "ChatGPT Pro 100 美元档",
@@ -2976,11 +3105,12 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "mygpt_plans 列表在架",
-  "stock_checked_at": "2026-12-25T22:09:34+08:00",
-  "stock_attempt_at": "2026-12-25T22:09:34+08:00",
+  "stock_checked_at": "2026-12-25T23:41:42+08:00",
+  "stock_attempt_at": "2026-12-25T23:41:42+08:00",
   "stock_unverified": false,
   "delist_pending": false,
-  "delist_misses": 0
+  "delist_misses": 0,
+  "browse_url": "https://my-gpt.net/plans#plan-options"
  },
  {
   "title": "ChatGPT Pro 200 美元档",
@@ -3011,11 +3141,12 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "mygpt_plans 列表在架",
-  "stock_checked_at": "2026-12-25T22:09:34+08:00",
-  "stock_attempt_at": "2026-12-25T22:09:34+08:00",
+  "stock_checked_at": "2026-12-25T23:41:42+08:00",
+  "stock_attempt_at": "2026-12-25T23:41:42+08:00",
   "stock_unverified": false,
   "delist_pending": false,
-  "delist_misses": 0
+  "delist_misses": 0,
+  "browse_url": "https://my-gpt.net/plans#plan-options"
  },
  {
   "title": "ChatGPT Pro 500 美元档",
@@ -3046,11 +3177,12 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "mygpt_plans 列表在架",
-  "stock_checked_at": "2026-12-25T22:09:34+08:00",
-  "stock_attempt_at": "2026-12-25T22:09:34+08:00",
+  "stock_checked_at": "2026-12-25T23:41:42+08:00",
+  "stock_attempt_at": "2026-12-25T23:41:42+08:00",
   "stock_unverified": false,
   "delist_pending": false,
-  "delist_misses": 0
+  "delist_misses": 0,
+  "browse_url": "https://my-gpt.net/plans#plan-options"
  },
  {
   "title": "Codex 额度充值",
@@ -3081,8 +3213,8 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "mygpt_plans 列表在架",
-  "stock_checked_at": "2026-12-25T22:09:34+08:00",
-  "stock_attempt_at": "2026-12-25T22:09:34+08:00",
+  "stock_checked_at": "2026-12-25T23:41:42+08:00",
+  "stock_attempt_at": "2026-12-25T23:41:42+08:00",
   "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0
@@ -3116,11 +3248,12 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "mygpt_gemini 列表在架",
-  "stock_checked_at": "2026-12-25T22:09:34+08:00",
-  "stock_attempt_at": "2026-12-25T22:09:34+08:00",
+  "stock_checked_at": "2026-12-25T23:41:42+08:00",
+  "stock_attempt_at": "2026-12-25T23:41:42+08:00",
   "stock_unverified": false,
   "delist_pending": false,
-  "delist_misses": 0
+  "delist_misses": 0,
+  "browse_url": "https://my-gpt.net/gemini#gm-plan-pro"
  },
  {
   "title": "Gemini Ultra 5x 代充",
@@ -3151,11 +3284,12 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "mygpt_gemini 列表在架",
-  "stock_checked_at": "2026-12-25T22:09:34+08:00",
-  "stock_attempt_at": "2026-12-25T22:09:34+08:00",
+  "stock_checked_at": "2026-12-25T23:41:42+08:00",
+  "stock_attempt_at": "2026-12-25T23:41:42+08:00",
   "stock_unverified": false,
   "delist_pending": false,
-  "delist_misses": 0
+  "delist_misses": 0,
+  "browse_url": "https://my-gpt.net/gemini#gm-plan-ultra-5x"
  },
  {
   "title": "Gemini Ultra 20x 代充",
@@ -3186,11 +3320,12 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "mygpt_gemini 列表在架",
-  "stock_checked_at": "2026-12-25T22:09:34+08:00",
-  "stock_attempt_at": "2026-12-25T22:09:34+08:00",
+  "stock_checked_at": "2026-12-25T23:41:42+08:00",
+  "stock_attempt_at": "2026-12-25T23:41:42+08:00",
   "stock_unverified": false,
   "delist_pending": false,
-  "delist_misses": 0
+  "delist_misses": 0,
+  "browse_url": "https://my-gpt.net/gemini#gm-plan-ultra-20x"
  },
  {
   "title": "XYAI ChatGPT 标准 天卡",
@@ -3205,7 +3340,7 @@
   "risk": "high",
   "seller": "",
   "warranty": "未注明",
-  "duration": "unknown",
+  "duration": "天卡",
   "delivery": "",
   "id": "b54d9601dc8a",
   "first_seen": "2026-12-25",
@@ -3221,11 +3356,12 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "xychai 列表在架",
-  "stock_checked_at": "2026-12-25T22:09:34+08:00",
-  "stock_attempt_at": "2026-12-25T22:09:34+08:00",
+  "stock_checked_at": "2026-12-25T23:41:42+08:00",
+  "stock_attempt_at": "2026-12-25T23:41:42+08:00",
   "stock_unverified": false,
   "delist_pending": false,
-  "delist_misses": 0
+  "delist_misses": 0,
+  "browse_url": "https://www.xychatai.com/pricing#chatgpt"
  },
  {
   "title": "XYAI ChatGPT 标准 周卡",
@@ -3240,7 +3376,7 @@
   "risk": "high",
   "seller": "",
   "warranty": "未注明",
-  "duration": "unknown",
+  "duration": "周卡",
   "delivery": "",
   "id": "c11de379283b",
   "first_seen": "2026-12-25",
@@ -3256,11 +3392,12 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "xychai 列表在架",
-  "stock_checked_at": "2026-12-25T22:09:34+08:00",
-  "stock_attempt_at": "2026-12-25T22:09:34+08:00",
+  "stock_checked_at": "2026-12-25T23:41:42+08:00",
+  "stock_attempt_at": "2026-12-25T23:41:42+08:00",
   "stock_unverified": false,
   "delist_pending": false,
-  "delist_misses": 0
+  "delist_misses": 0,
+  "browse_url": "https://www.xychatai.com/pricing#chatgpt"
  },
  {
   "title": "XYAI ChatGPT 标准 月卡",
@@ -3275,7 +3412,7 @@
   "risk": "high",
   "seller": "",
   "warranty": "未注明",
-  "duration": "unknown",
+  "duration": "月卡",
   "delivery": "",
   "id": "5d1ae9375fcb",
   "first_seen": "2026-12-25",
@@ -3291,11 +3428,12 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "xychai 列表在架",
-  "stock_checked_at": "2026-12-25T22:09:34+08:00",
-  "stock_attempt_at": "2026-12-25T22:09:34+08:00",
+  "stock_checked_at": "2026-12-25T23:41:42+08:00",
+  "stock_attempt_at": "2026-12-25T23:41:42+08:00",
   "stock_unverified": false,
   "delist_pending": false,
-  "delist_misses": 0
+  "delist_misses": 0,
+  "browse_url": "https://www.xychatai.com/pricing#chatgpt"
  },
  {
   "title": "XYAI ChatGPT 标准 季卡",
@@ -3310,7 +3448,7 @@
   "risk": "high",
   "seller": "",
   "warranty": "未注明",
-  "duration": "unknown",
+  "duration": "季卡",
   "delivery": "",
   "id": "7fc76aa7a244",
   "first_seen": "2026-12-25",
@@ -3326,11 +3464,12 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "xychai 列表在架",
-  "stock_checked_at": "2026-12-25T22:09:34+08:00",
-  "stock_attempt_at": "2026-12-25T22:09:34+08:00",
+  "stock_checked_at": "2026-12-25T23:41:42+08:00",
+  "stock_attempt_at": "2026-12-25T23:41:42+08:00",
   "stock_unverified": false,
   "delist_pending": false,
-  "delist_misses": 0
+  "delist_misses": 0,
+  "browse_url": "https://www.xychatai.com/pricing#chatgpt"
  },
  {
   "title": "XYAI ChatGPT 标准 年卡",
@@ -3345,7 +3484,7 @@
   "risk": "high",
   "seller": "",
   "warranty": "未注明",
-  "duration": "unknown",
+  "duration": "年卡",
   "delivery": "",
   "id": "f4c7de8481a7",
   "first_seen": "2026-12-25",
@@ -3361,11 +3500,12 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "xychai 列表在架",
-  "stock_checked_at": "2026-12-25T22:09:34+08:00",
-  "stock_attempt_at": "2026-12-25T22:09:34+08:00",
+  "stock_checked_at": "2026-12-25T23:41:42+08:00",
+  "stock_attempt_at": "2026-12-25T23:41:42+08:00",
   "stock_unverified": false,
   "delist_pending": false,
-  "delist_misses": 0
+  "delist_misses": 0,
+  "browse_url": "https://www.xychatai.com/pricing#chatgpt"
  },
  {
   "title": "XYAI ChatGPT 轻量 天卡",
@@ -3380,7 +3520,7 @@
   "risk": "high",
   "seller": "",
   "warranty": "未注明",
-  "duration": "unknown",
+  "duration": "天卡",
   "delivery": "",
   "id": "cdc3b0dd3a9c",
   "first_seen": "2026-12-25",
@@ -3396,11 +3536,12 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "xychai 列表在架",
-  "stock_checked_at": "2026-12-25T22:09:34+08:00",
-  "stock_attempt_at": "2026-12-25T22:09:34+08:00",
+  "stock_checked_at": "2026-12-25T23:41:42+08:00",
+  "stock_attempt_at": "2026-12-25T23:41:42+08:00",
   "stock_unverified": false,
   "delist_pending": false,
-  "delist_misses": 0
+  "delist_misses": 0,
+  "browse_url": "https://www.xychatai.com/pricing#chatgpt"
  },
  {
   "title": "XYAI ChatGPT 轻量 周卡",
@@ -3415,7 +3556,7 @@
   "risk": "high",
   "seller": "",
   "warranty": "未注明",
-  "duration": "unknown",
+  "duration": "周卡",
   "delivery": "",
   "id": "899100a9be2d",
   "first_seen": "2026-12-25",
@@ -3431,11 +3572,12 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "xychai 列表在架",
-  "stock_checked_at": "2026-12-25T22:09:34+08:00",
-  "stock_attempt_at": "2026-12-25T22:09:34+08:00",
+  "stock_checked_at": "2026-12-25T23:41:42+08:00",
+  "stock_attempt_at": "2026-12-25T23:41:42+08:00",
   "stock_unverified": false,
   "delist_pending": false,
-  "delist_misses": 0
+  "delist_misses": 0,
+  "browse_url": "https://www.xychatai.com/pricing#chatgpt"
  },
  {
   "title": "XYAI ChatGPT 轻量 月卡",
@@ -3450,7 +3592,7 @@
   "risk": "high",
   "seller": "",
   "warranty": "未注明",
-  "duration": "unknown",
+  "duration": "月卡",
   "delivery": "",
   "id": "b65c5d669a27",
   "first_seen": "2026-12-25",
@@ -3466,11 +3608,12 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "xychai 列表在架",
-  "stock_checked_at": "2026-12-25T22:09:34+08:00",
-  "stock_attempt_at": "2026-12-25T22:09:34+08:00",
+  "stock_checked_at": "2026-12-25T23:41:42+08:00",
+  "stock_attempt_at": "2026-12-25T23:41:42+08:00",
   "stock_unverified": false,
   "delist_pending": false,
-  "delist_misses": 0
+  "delist_misses": 0,
+  "browse_url": "https://www.xychatai.com/pricing#chatgpt"
  },
  {
   "title": "XYAI ChatGPT 轻量 季卡",
@@ -3485,7 +3628,7 @@
   "risk": "high",
   "seller": "",
   "warranty": "未注明",
-  "duration": "unknown",
+  "duration": "季卡",
   "delivery": "",
   "id": "542cd208ff5b",
   "first_seen": "2026-12-25",
@@ -3501,11 +3644,12 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "xychai 列表在架",
-  "stock_checked_at": "2026-12-25T22:09:34+08:00",
-  "stock_attempt_at": "2026-12-25T22:09:34+08:00",
+  "stock_checked_at": "2026-12-25T23:41:42+08:00",
+  "stock_attempt_at": "2026-12-25T23:41:42+08:00",
   "stock_unverified": false,
   "delist_pending": false,
-  "delist_misses": 0
+  "delist_misses": 0,
+  "browse_url": "https://www.xychatai.com/pricing#chatgpt"
  },
  {
   "title": "XYAI ChatGPT 轻量 年卡",
@@ -3520,7 +3664,7 @@
   "risk": "high",
   "seller": "",
   "warranty": "未注明",
-  "duration": "unknown",
+  "duration": "年卡",
   "delivery": "",
   "id": "f0d7065f43a5",
   "first_seen": "2026-12-25",
@@ -3536,11 +3680,12 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "xychai 列表在架",
-  "stock_checked_at": "2026-12-25T22:09:34+08:00",
-  "stock_attempt_at": "2026-12-25T22:09:34+08:00",
+  "stock_checked_at": "2026-12-25T23:41:42+08:00",
+  "stock_attempt_at": "2026-12-25T23:41:42+08:00",
   "stock_unverified": false,
   "delist_pending": false,
-  "delist_misses": 0
+  "delist_misses": 0,
+  "browse_url": "https://www.xychatai.com/pricing#chatgpt"
  },
  {
   "title": "XYAI ChatGPT Pro 天卡",
@@ -3555,7 +3700,7 @@
   "risk": "high",
   "seller": "",
   "warranty": "未注明",
-  "duration": "unknown",
+  "duration": "天卡",
   "delivery": "",
   "id": "5b828c922b33",
   "first_seen": "2026-12-25",
@@ -3571,11 +3716,12 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "xychai 列表在架",
-  "stock_checked_at": "2026-12-25T22:09:34+08:00",
-  "stock_attempt_at": "2026-12-25T22:09:34+08:00",
+  "stock_checked_at": "2026-12-25T23:41:42+08:00",
+  "stock_attempt_at": "2026-12-25T23:41:42+08:00",
   "stock_unverified": false,
   "delist_pending": false,
-  "delist_misses": 0
+  "delist_misses": 0,
+  "browse_url": "https://www.xychatai.com/pricing#chatgpt"
  },
  {
   "title": "XYAI ChatGPT Pro 周卡",
@@ -3590,7 +3736,7 @@
   "risk": "high",
   "seller": "",
   "warranty": "未注明",
-  "duration": "unknown",
+  "duration": "周卡",
   "delivery": "",
   "id": "201021a34faa",
   "first_seen": "2026-12-25",
@@ -3606,11 +3752,12 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "xychai 列表在架",
-  "stock_checked_at": "2026-12-25T22:09:34+08:00",
-  "stock_attempt_at": "2026-12-25T22:09:34+08:00",
+  "stock_checked_at": "2026-12-25T23:41:42+08:00",
+  "stock_attempt_at": "2026-12-25T23:41:42+08:00",
   "stock_unverified": false,
   "delist_pending": false,
-  "delist_misses": 0
+  "delist_misses": 0,
+  "browse_url": "https://www.xychatai.com/pricing#chatgpt"
  },
  {
   "title": "XYAI ChatGPT Pro 月卡",
@@ -3625,7 +3772,7 @@
   "risk": "high",
   "seller": "",
   "warranty": "未注明",
-  "duration": "unknown",
+  "duration": "月卡",
   "delivery": "",
   "id": "97dad28a8cde",
   "first_seen": "2026-12-25",
@@ -3641,11 +3788,12 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "xychai 列表在架",
-  "stock_checked_at": "2026-12-25T22:09:34+08:00",
-  "stock_attempt_at": "2026-12-25T22:09:34+08:00",
+  "stock_checked_at": "2026-12-25T23:41:42+08:00",
+  "stock_attempt_at": "2026-12-25T23:41:42+08:00",
   "stock_unverified": false,
   "delist_pending": false,
-  "delist_misses": 0
+  "delist_misses": 0,
+  "browse_url": "https://www.xychatai.com/pricing#chatgpt"
  },
  {
   "title": "XYAI Claude 天卡",
@@ -3660,7 +3808,7 @@
   "risk": "high",
   "seller": "",
   "warranty": "未注明",
-  "duration": "unknown",
+  "duration": "天卡",
   "delivery": "",
   "id": "bc2303a89005",
   "first_seen": "2026-12-25",
@@ -3676,11 +3824,12 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "xychai 列表在架",
-  "stock_checked_at": "2026-12-25T22:09:34+08:00",
-  "stock_attempt_at": "2026-12-25T22:09:34+08:00",
+  "stock_checked_at": "2026-12-25T23:41:42+08:00",
+  "stock_attempt_at": "2026-12-25T23:41:42+08:00",
   "stock_unverified": false,
   "delist_pending": false,
-  "delist_misses": 0
+  "delist_misses": 0,
+  "browse_url": "https://www.xychatai.com/pricing#claude"
  },
  {
   "title": "XYAI Claude 周卡",
@@ -3695,7 +3844,7 @@
   "risk": "high",
   "seller": "",
   "warranty": "未注明",
-  "duration": "unknown",
+  "duration": "周卡",
   "delivery": "",
   "id": "5121cfb9ae32",
   "first_seen": "2026-12-25",
@@ -3711,11 +3860,12 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "xychai 列表在架",
-  "stock_checked_at": "2026-12-25T22:09:34+08:00",
-  "stock_attempt_at": "2026-12-25T22:09:34+08:00",
+  "stock_checked_at": "2026-12-25T23:41:42+08:00",
+  "stock_attempt_at": "2026-12-25T23:41:42+08:00",
   "stock_unverified": false,
   "delist_pending": false,
-  "delist_misses": 0
+  "delist_misses": 0,
+  "browse_url": "https://www.xychatai.com/pricing#claude"
  },
  {
   "title": "XYAI Claude 月卡",
@@ -3730,7 +3880,7 @@
   "risk": "high",
   "seller": "",
   "warranty": "未注明",
-  "duration": "unknown",
+  "duration": "月卡",
   "delivery": "",
   "id": "cce098f06d18",
   "first_seen": "2026-12-25",
@@ -3746,11 +3896,12 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "xychai 列表在架",
-  "stock_checked_at": "2026-12-25T22:09:34+08:00",
-  "stock_attempt_at": "2026-12-25T22:09:34+08:00",
+  "stock_checked_at": "2026-12-25T23:41:42+08:00",
+  "stock_attempt_at": "2026-12-25T23:41:42+08:00",
   "stock_unverified": false,
   "delist_pending": false,
-  "delist_misses": 0
+  "delist_misses": 0,
+  "browse_url": "https://www.xychatai.com/pricing#claude"
  },
  {
   "title": "XYAI Claude 季卡",
@@ -3765,7 +3916,7 @@
   "risk": "high",
   "seller": "",
   "warranty": "未注明",
-  "duration": "unknown",
+  "duration": "季卡",
   "delivery": "",
   "id": "b61f5f3d2783",
   "first_seen": "2026-12-25",
@@ -3781,11 +3932,12 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "xychai 列表在架",
-  "stock_checked_at": "2026-12-25T22:09:34+08:00",
-  "stock_attempt_at": "2026-12-25T22:09:34+08:00",
+  "stock_checked_at": "2026-12-25T23:41:42+08:00",
+  "stock_attempt_at": "2026-12-25T23:41:42+08:00",
   "stock_unverified": false,
   "delist_pending": false,
-  "delist_misses": 0
+  "delist_misses": 0,
+  "browse_url": "https://www.xychatai.com/pricing#claude"
  },
  {
   "title": "XYAI Claude 年卡",
@@ -3800,7 +3952,7 @@
   "risk": "high",
   "seller": "",
   "warranty": "未注明",
-  "duration": "unknown",
+  "duration": "年卡",
   "delivery": "",
   "id": "91674e423d8f",
   "first_seen": "2026-12-25",
@@ -3816,11 +3968,12 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "xychai 列表在架",
-  "stock_checked_at": "2026-12-25T22:09:34+08:00",
-  "stock_attempt_at": "2026-12-25T22:09:34+08:00",
+  "stock_checked_at": "2026-12-25T23:41:42+08:00",
+  "stock_attempt_at": "2026-12-25T23:41:42+08:00",
   "stock_unverified": false,
   "delist_pending": false,
-  "delist_misses": 0
+  "delist_misses": 0,
+  "browse_url": "https://www.xychatai.com/pricing#claude"
  },
  {
   "title": "XYAI Grok Super 天卡",
@@ -3835,7 +3988,7 @@
   "risk": "high",
   "seller": "",
   "warranty": "未注明",
-  "duration": "unknown",
+  "duration": "天卡",
   "delivery": "",
   "id": "a9761a924551",
   "first_seen": "2026-12-25",
@@ -3851,11 +4004,12 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "xychai 列表在架",
-  "stock_checked_at": "2026-12-25T22:09:34+08:00",
-  "stock_attempt_at": "2026-12-25T22:09:34+08:00",
+  "stock_checked_at": "2026-12-25T23:41:42+08:00",
+  "stock_attempt_at": "2026-12-25T23:41:42+08:00",
   "stock_unverified": false,
   "delist_pending": false,
-  "delist_misses": 0
+  "delist_misses": 0,
+  "browse_url": "https://www.xychatai.com/pricing#grok"
  },
  {
   "title": "XYAI Grok Super 周卡",
@@ -3870,7 +4024,7 @@
   "risk": "high",
   "seller": "",
   "warranty": "未注明",
-  "duration": "unknown",
+  "duration": "周卡",
   "delivery": "",
   "id": "21af21395f26",
   "first_seen": "2026-12-25",
@@ -3886,11 +4040,12 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "xychai 列表在架",
-  "stock_checked_at": "2026-12-25T22:09:34+08:00",
-  "stock_attempt_at": "2026-12-25T22:09:34+08:00",
+  "stock_checked_at": "2026-12-25T23:41:42+08:00",
+  "stock_attempt_at": "2026-12-25T23:41:42+08:00",
   "stock_unverified": false,
   "delist_pending": false,
-  "delist_misses": 0
+  "delist_misses": 0,
+  "browse_url": "https://www.xychatai.com/pricing#grok"
  },
  {
   "title": "XYAI Grok Super 月卡",
@@ -3905,7 +4060,7 @@
   "risk": "high",
   "seller": "",
   "warranty": "未注明",
-  "duration": "unknown",
+  "duration": "月卡",
   "delivery": "",
   "id": "30314bab762a",
   "first_seen": "2026-12-25",
@@ -3921,11 +4076,12 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "xychai 列表在架",
-  "stock_checked_at": "2026-12-25T22:09:34+08:00",
-  "stock_attempt_at": "2026-12-25T22:09:34+08:00",
+  "stock_checked_at": "2026-12-25T23:41:42+08:00",
+  "stock_attempt_at": "2026-12-25T23:41:42+08:00",
   "stock_unverified": false,
   "delist_pending": false,
-  "delist_misses": 0
+  "delist_misses": 0,
+  "browse_url": "https://www.xychatai.com/pricing#grok"
  },
  {
   "title": "XYAI Gemini 天卡",
@@ -3940,7 +4096,7 @@
   "risk": "high",
   "seller": "",
   "warranty": "未注明",
-  "duration": "unknown",
+  "duration": "天卡",
   "delivery": "",
   "id": "99c5d3481808",
   "first_seen": "2026-12-25",
@@ -3956,11 +4112,12 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "xychai 列表在架",
-  "stock_checked_at": "2026-12-25T22:09:34+08:00",
-  "stock_attempt_at": "2026-12-25T22:09:34+08:00",
+  "stock_checked_at": "2026-12-25T23:41:42+08:00",
+  "stock_attempt_at": "2026-12-25T23:41:42+08:00",
   "stock_unverified": false,
   "delist_pending": false,
-  "delist_misses": 0
+  "delist_misses": 0,
+  "browse_url": "https://www.xychatai.com/pricing#gemini"
  },
  {
   "title": "XYAI Gemini 周卡",
@@ -3975,7 +4132,7 @@
   "risk": "high",
   "seller": "",
   "warranty": "未注明",
-  "duration": "unknown",
+  "duration": "周卡",
   "delivery": "",
   "id": "9b132e223560",
   "first_seen": "2026-12-25",
@@ -3991,11 +4148,12 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "xychai 列表在架",
-  "stock_checked_at": "2026-12-25T22:09:34+08:00",
-  "stock_attempt_at": "2026-12-25T22:09:34+08:00",
+  "stock_checked_at": "2026-12-25T23:41:42+08:00",
+  "stock_attempt_at": "2026-12-25T23:41:42+08:00",
   "stock_unverified": false,
   "delist_pending": false,
-  "delist_misses": 0
+  "delist_misses": 0,
+  "browse_url": "https://www.xychatai.com/pricing#gemini"
  },
  {
   "title": "XYAI Gemini 月卡",
@@ -4010,7 +4168,7 @@
   "risk": "high",
   "seller": "",
   "warranty": "未注明",
-  "duration": "unknown",
+  "duration": "月卡",
   "delivery": "",
   "id": "290b997768f9",
   "first_seen": "2026-12-25",
@@ -4026,11 +4184,12 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "xychai 列表在架",
-  "stock_checked_at": "2026-12-25T22:09:34+08:00",
-  "stock_attempt_at": "2026-12-25T22:09:34+08:00",
+  "stock_checked_at": "2026-12-25T23:41:42+08:00",
+  "stock_attempt_at": "2026-12-25T23:41:42+08:00",
   "stock_unverified": false,
   "delist_pending": false,
-  "delist_misses": 0
+  "delist_misses": 0,
+  "browse_url": "https://www.xychatai.com/pricing#gemini"
  },
  {
   "title": "XYAI 三合一：ChatGPT + Grok + Gemini 天卡",
@@ -4045,7 +4204,7 @@
   "risk": "high",
   "seller": "",
   "warranty": "未注明",
-  "duration": "unknown",
+  "duration": "天卡",
   "delivery": "",
   "id": "d0996aa32fac",
   "first_seen": "2026-12-25",
@@ -4061,11 +4220,12 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "xychai 列表在架",
-  "stock_checked_at": "2026-12-25T22:09:34+08:00",
-  "stock_attempt_at": "2026-12-25T22:09:34+08:00",
+  "stock_checked_at": "2026-12-25T23:41:42+08:00",
+  "stock_attempt_at": "2026-12-25T23:41:42+08:00",
   "stock_unverified": false,
   "delist_pending": false,
-  "delist_misses": 0
+  "delist_misses": 0,
+  "browse_url": "https://www.xychatai.com/pricing#grok"
  },
  {
   "title": "XYAI 三合一：ChatGPT + Grok + Gemini 周卡",
@@ -4080,7 +4240,7 @@
   "risk": "high",
   "seller": "",
   "warranty": "未注明",
-  "duration": "unknown",
+  "duration": "周卡",
   "delivery": "",
   "id": "595097ead79b",
   "first_seen": "2026-12-25",
@@ -4096,11 +4256,12 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "xychai 列表在架",
-  "stock_checked_at": "2026-12-25T22:09:34+08:00",
-  "stock_attempt_at": "2026-12-25T22:09:34+08:00",
+  "stock_checked_at": "2026-12-25T23:41:42+08:00",
+  "stock_attempt_at": "2026-12-25T23:41:42+08:00",
   "stock_unverified": false,
   "delist_pending": false,
-  "delist_misses": 0
+  "delist_misses": 0,
+  "browse_url": "https://www.xychatai.com/pricing#grok"
  },
  {
   "title": "XYAI 三合一：ChatGPT + Grok + Gemini 月卡",
@@ -4115,7 +4276,7 @@
   "risk": "high",
   "seller": "",
   "warranty": "未注明",
-  "duration": "unknown",
+  "duration": "月卡",
   "delivery": "",
   "id": "39ed8650ac32",
   "first_seen": "2026-12-25",
@@ -4131,11 +4292,12 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "xychai 列表在架",
-  "stock_checked_at": "2026-12-25T22:09:34+08:00",
-  "stock_attempt_at": "2026-12-25T22:09:34+08:00",
+  "stock_checked_at": "2026-12-25T23:41:42+08:00",
+  "stock_attempt_at": "2026-12-25T23:41:42+08:00",
   "stock_unverified": false,
   "delist_pending": false,
-  "delist_misses": 0
+  "delist_misses": 0,
+  "browse_url": "https://www.xychatai.com/pricing#grok"
  },
  {
   "title": "XYAI 三合一：ChatGPT + Grok + Gemini 季卡",
@@ -4150,7 +4312,7 @@
   "risk": "high",
   "seller": "",
   "warranty": "未注明",
-  "duration": "unknown",
+  "duration": "季卡",
   "delivery": "",
   "id": "9da9500afb27",
   "first_seen": "2026-12-25",
@@ -4166,11 +4328,12 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "xychai 列表在架",
-  "stock_checked_at": "2026-12-25T22:09:34+08:00",
-  "stock_attempt_at": "2026-12-25T22:09:34+08:00",
+  "stock_checked_at": "2026-12-25T23:41:42+08:00",
+  "stock_attempt_at": "2026-12-25T23:41:42+08:00",
   "stock_unverified": false,
   "delist_pending": false,
-  "delist_misses": 0
+  "delist_misses": 0,
+  "browse_url": "https://www.xychatai.com/pricing#grok"
  },
  {
   "title": "XYAI 三合一：ChatGPT + Grok + Gemini 年卡",
@@ -4185,7 +4348,7 @@
   "risk": "high",
   "seller": "",
   "warranty": "未注明",
-  "duration": "unknown",
+  "duration": "年卡",
   "delivery": "",
   "id": "d3018be1ffe6",
   "first_seen": "2026-12-25",
@@ -4201,11 +4364,12 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "xychai 列表在架",
-  "stock_checked_at": "2026-12-25T22:09:34+08:00",
-  "stock_attempt_at": "2026-12-25T22:09:34+08:00",
+  "stock_checked_at": "2026-12-25T23:41:42+08:00",
+  "stock_attempt_at": "2026-12-25T23:41:42+08:00",
   "stock_unverified": false,
   "delist_pending": false,
-  "delist_misses": 0
+  "delist_misses": 0,
+  "browse_url": "https://www.xychatai.com/pricing#grok"
  },
  {
   "title": "XYAI Codex 体验卡 天卡",
@@ -4220,7 +4384,7 @@
   "risk": "high",
   "seller": "",
   "warranty": "未注明",
-  "duration": "unknown",
+  "duration": "天卡",
   "delivery": "",
   "id": "d69aa4aa7f43",
   "first_seen": "2026-12-25",
@@ -4236,11 +4400,12 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "xychai 列表在架",
-  "stock_checked_at": "2026-12-25T22:09:34+08:00",
-  "stock_attempt_at": "2026-12-25T22:09:34+08:00",
+  "stock_checked_at": "2026-12-25T23:41:42+08:00",
+  "stock_attempt_at": "2026-12-25T23:41:42+08:00",
   "stock_unverified": false,
   "delist_pending": false,
-  "delist_misses": 0
+  "delist_misses": 0,
+  "browse_url": "https://www.xychatai.com/pricing#codex"
  },
  {
   "title": "XYAI Codex 轻量 月卡",
@@ -4255,7 +4420,7 @@
   "risk": "high",
   "seller": "",
   "warranty": "未注明",
-  "duration": "unknown",
+  "duration": "月卡",
   "delivery": "",
   "id": "2d0770d64c26",
   "first_seen": "2026-12-25",
@@ -4271,11 +4436,12 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "xychai 列表在架",
-  "stock_checked_at": "2026-12-25T22:09:34+08:00",
-  "stock_attempt_at": "2026-12-25T22:09:34+08:00",
+  "stock_checked_at": "2026-12-25T23:41:42+08:00",
+  "stock_attempt_at": "2026-12-25T23:41:42+08:00",
   "stock_unverified": false,
   "delist_pending": false,
-  "delist_misses": 0
+  "delist_misses": 0,
+  "browse_url": "https://www.xychatai.com/pricing#codex"
  },
  {
   "title": "XYAI Codex 标准 月卡",
@@ -4290,7 +4456,7 @@
   "risk": "high",
   "seller": "",
   "warranty": "未注明",
-  "duration": "unknown",
+  "duration": "月卡",
   "delivery": "",
   "id": "f1b7315da49e",
   "first_seen": "2026-12-25",
@@ -4306,11 +4472,12 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "xychai 列表在架",
-  "stock_checked_at": "2026-12-25T22:09:34+08:00",
-  "stock_attempt_at": "2026-12-25T22:09:34+08:00",
+  "stock_checked_at": "2026-12-25T23:41:42+08:00",
+  "stock_attempt_at": "2026-12-25T23:41:42+08:00",
   "stock_unverified": false,
   "delist_pending": false,
-  "delist_misses": 0
+  "delist_misses": 0,
+  "browse_url": "https://www.xychatai.com/pricing#codex"
  },
  {
   "title": "XYAI Codex 畅享 月卡",
@@ -4325,7 +4492,7 @@
   "risk": "high",
   "seller": "",
   "warranty": "未注明",
-  "duration": "unknown",
+  "duration": "月卡",
   "delivery": "",
   "id": "5e66169c5097",
   "first_seen": "2026-12-25",
@@ -4341,11 +4508,12 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "xychai 列表在架",
-  "stock_checked_at": "2026-12-25T22:09:34+08:00",
-  "stock_attempt_at": "2026-12-25T22:09:34+08:00",
+  "stock_checked_at": "2026-12-25T23:41:42+08:00",
+  "stock_attempt_at": "2026-12-25T23:41:42+08:00",
   "stock_unverified": false,
   "delist_pending": false,
-  "delist_misses": 0
+  "delist_misses": 0,
+  "browse_url": "https://www.xychatai.com/pricing#codex"
  },
  {
   "title": "XYAI Codex 超重度 月卡",
@@ -4360,7 +4528,7 @@
   "risk": "high",
   "seller": "",
   "warranty": "未注明",
-  "duration": "unknown",
+  "duration": "月卡",
   "delivery": "",
   "id": "ff155825f6c1",
   "first_seen": "2026-12-25",
@@ -4376,10 +4544,11 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "xychai 列表在架",
-  "stock_checked_at": "2026-12-25T22:09:34+08:00",
-  "stock_attempt_at": "2026-12-25T22:09:34+08:00",
+  "stock_checked_at": "2026-12-25T23:41:42+08:00",
+  "stock_attempt_at": "2026-12-25T23:41:42+08:00",
   "stock_unverified": false,
   "delist_pending": false,
-  "delist_misses": 0
+  "delist_misses": 0,
+  "browse_url": "https://www.xychatai.com/pricing#codex"
  }
 ]

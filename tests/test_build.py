@@ -480,7 +480,7 @@ class TestUIRedesign(unittest.TestCase):
         self.assertIn("未注明", h)
         self.assertIn('class="badge seen-badge" hidden', h)
         self.assertIn('<p class="notes muted">注意</p>', h)
-        order = ['class="badges"', 'class="title"', 'class="price', 'class="stock-row', 'class="meta"',
+        order = ['class="badges"', 'class="title"', '<p class="price', 'class="stock-row', 'class="meta"',
                  'class="tags"', 'class="notes muted"', 'class="risk-note"', 'class="card-foot"']
         positions = [h.find(k) for k in order]
         self.assertTrue(all(p >= 0 for p in positions), f"缺少结构片段: {positions}")
@@ -572,6 +572,141 @@ class TestStockRowRendering(unittest.TestCase):
             idx = (out / "index.html").read_text(encoding="utf-8")
             self.assertIn("显示归档/已下架", idx)
             self.assertIn('id="stock-freshness"', idx)
+
+class TestProFeaturesMarkup(unittest.TestCase):
+    def _offer(self, **kw):
+        o = dict(id="p1", title="Pro测试商品", line="chatgpt", deal_type="card_key", risk="medium",
+                 price_cny=10.0, source="s", source_url="https://example.com/p", seller="店",
+                 warranty="未注明", duration="1月", delivery="卡密", price_note="",
+                 tags=[], notes="", last_seen="2026-12-25", status="active")
+        o.update(kw)
+        return o
+
+    def test_card_has_fav_star_and_copy_button_in_expected_slots(self):
+        h = build.card_html(self._offer(), {})
+        self.assertIn('data-fav-btn', h)
+        self.assertIn('class="fav-btn"', h)
+        self.assertIn('aria-pressed="false"', h)
+        self.assertIn('data-copy-btn', h)
+        self.assertIn('aria-label="复制商品标题"', h)
+        self.assertIn('class="top-actions"', h)
+        # fav 按钮在 badges 之后、title 之前；copy 按钮在去源站按钮附近（card-foot 内）
+        self.assertTrue(h.find('class="badges"') < h.find('data-fav-btn') < h.find('class="title"'))
+        self.assertTrue(h.find('data-copy-btn') < h.find('card-foot') + len('card-foot') + 400)
+        i_copy = h.find('data-copy-btn')
+        i_go = h.find('btn-go')
+        self.assertTrue(h.find('class="card-foot"') < i_copy < i_go, "复制按钮应在 card-foot 内且位于去源站按钮之前")
+
+    def test_price_flag_rules_for_diff_drop_rise_and_none(self):
+        # 源站现价与挂牌不一致优先提示现价
+        diff = build.price_flag_html(self._offer(price_cny=10.0, live_price=12.5))
+        self.assertIn('class="price-flag price-diff"', diff)
+        self.assertIn("现价 ¥12.50", diff)
+        self.assertIn("10.00", diff)  # title 中包含挂牌原价供对照
+        # 与挂牌一致，但相比上次源站价下降/上涨
+        drop = build.price_flag_html(self._offer(price_cny=15.0, live_price=15.0, price_prev=20.0))
+        self.assertIn('class="price-flag price-drop"', drop)
+        self.assertIn("降价", drop)
+        rise = build.price_flag_html(self._offer(price_cny=20.0, live_price=20.0, price_prev=15.0))
+        self.assertIn('class="price-flag price-rise"', rise)
+        self.assertIn("涨价", rise)
+        # 价格未变动且无实时差异 -> 不显示多余旗标
+        self.assertEqual(build.price_flag_html(self._offer(price_cny=10.0)), "")
+
+    def test_price_flag_placed_inside_price_line_wrapper(self):
+        h = build.card_html(self._offer(price_cny=10.0, live_price=15.0), {})
+        self.assertIn('class="price-line"', h)
+        i_line = h.find('class="price-line"')
+        i_p = h.find('<p class="price')
+        i_flag = h.find('class="price-flag')
+        i_end = h.find('</div>', i_line)
+        self.assertTrue(i_line < i_p < i_flag < i_end)
+
+    def test_fav_only_share_toast_and_pulse_bar_on_page(self):
+        with tempfile.TemporaryDirectory() as d:
+            seed(d)
+            # 注入一条巡检动态到 meta
+            mp = pathlib.Path(d) / "meta.json"
+            m = json.loads(mp.read_text(encoding="utf-8"))
+            m["stock_watch_recent"] = [
+                {"ts": "2026-12-25T21:45:00+08:00", "kind": "drop", "title": "<script>alert(1)</script>降价品", "text": "源站降价 ¥20.00 → ¥15.00"},
+                {"ts": "2026-12-25T21:30:00+08:00", "kind": "delisted", "title": "下架测试品", "text": "已下架"},
+            ]
+            mp.write_text(json.dumps(m, ensure_ascii=False), encoding="utf-8")
+            out = pathlib.Path(d) / "site"
+            build.build(d, out)
+            idx = (out / "index.html").read_text(encoding="utf-8")
+            self.assertIn('id="fav-only"', idx)
+            self.assertIn("只看收藏", idx)
+            self.assertIn('id="share-view"', idx)
+            self.assertIn('id="toast"', idx)
+            self.assertIn('class="pulse-bar"', idx)
+            self.assertIn("<summary", idx)
+            self.assertIn("降价品", idx)
+            self.assertNotIn("<script>alert(1)</script>", idx)  # 事件标题已转义
+
+    def test_pulse_bar_empty_when_no_events(self):
+        self.assertEqual(build.pulse_bar_html({}), "")
+
+    def test_browse_url_helper_and_card_locate_link(self):
+        # xychai 按标题映射到官方定价页 6 个真实分组锚点
+        u1 = build.browse_url_for(self._offer(source="xychai", title="XYAI Claude Pro 月卡"))
+        self.assertEqual(u1, "https://www.xychatai.com/pricing#claude")
+        u2 = build.browse_url_for(self._offer(source="xychai", title="Codex 体验卡 天卡"))
+        self.assertEqual(u2, "https://www.xychatai.com/pricing#codex")
+        # mygpt_gemini 对应真实 h2 锚点
+        u3 = build.browse_url_for(self._offer(source="mygpt_gemini", title="Gemini Ultra 5x 代充"))
+        self.assertEqual(u3, "https://my-gpt.net/gemini#gm-plan-ultra-5x")
+        # 普通商品无 browse_url 则不渲染定位链接
+        plain = build.card_html(self._offer(), {})
+        self.assertNotIn("src-browse", plain)
+        # 有合法 browse_url 时渲染定位链接
+        with_b = build.card_html(self._offer(browse_url=u1), {})
+        self.assertIn('class="src-browse"', with_b)
+        self.assertIn('href="https://www.xychatai.com/pricing#claude"', with_b)
+        self.assertIn("定位套餐", with_b)
+
+    def test_non_home_nav_category_link_and_updates_stock_events(self):
+        with tempfile.TemporaryDirectory() as d:
+            seed(d)
+            out = pathlib.Path(d) / "site"
+            build.build(d, out)
+            for name in ("sources.html", "about.html", "updates.html"):
+                h = (out / name).read_text(encoding="utf-8")
+                self.assertIn('href="index.html#categories"', h, name)
+                self.assertNotIn('href="#categories"', h, f"{name} 非首页不应出现死锚点 #categories")
+
+        offers = [dict(id="x1", title="正常商品", line="chatgpt", deal_type="card_key", risk="low",
+                       price_cny=5, source_url="https://example.com/1", last_seen="2026-12-25", status="active")]
+        meta_ev = {"last_changes": {},
+                   "stock_watch_recent": [{"ts": "2026-12-25T23:10:00+08:00", "kind": "delisted",
+                                           "title": "刚下架测试商品", "text": "已售罄"}]}
+        u1 = build.updates_body(offers, meta_ev, {})
+        self.assertIn("刚下架测试商品", u1)
+        self.assertIn("已售罄", u1)
+        self.assertNotIn("暂无更新记录", u1)
+        # 找不到对应 offer 的旧 id 不输出裸哈希
+        u2 = build.updates_body(offers, {"last_changes": {"added": ["abcdef123456deadbeef"]}}, {})
+        self.assertNotIn("abcdef123456deadbeef", u2)
+
+    def test_card_footer_dedup_and_aiapiprice_tier_note(self):
+        h = build.card_html(self._offer(price_note=""), {})
+        self.assertNotIn('class="updated muted"', h)
+        h_ai = build.card_html(self._offer(source="aiapiprice", price_note=""), {})
+        self.assertIn('<span class="price-note">最低档价</span>', h_ai)
+        h_other = build.card_html(self._offer(source="xychai", price_note=""), {})
+        self.assertNotIn("最低档价", h_other)
+
+    def test_app_js_pro_tokens(self):
+        appjs = (pathlib.Path(build.ASSETS_DIR) / "app.js").read_text(encoding="utf-8")
+        for tok in ("aym_fav_v1", "applyFavFilter", "data-fav-btn", "data-copy-btn", "navigator.clipboard",
+                    "showToast", "URLSearchParams", "replaceState", "popstate", "share-view", "fav-only",
+                    "priceFlagHtml", "stock-freshness", "src-browse", "browse_url"):
+            self.assertIn(tok, appjs, f"app.js 缺少 Pro token: {tok}")
+        css = (pathlib.Path(build.ASSETS_DIR) / "style.css").read_text(encoding="utf-8")
+        for tok in (".fav-btn", ".fav-btn.is-fav", ".top-actions", ".btn-copy", ".price-line",
+                    ".price-flag", ".price-diff", ".price-drop", ".toast", ".pulse-bar"):
+            self.assertIn(tok, css, f"style.css 缺少 Pro token: {tok}")
 
 class TestCleanNotesDisplay(unittest.TestCase):
     def test_clean_notes_strips_raw_urls_and_garbled_warranty_prices(self):

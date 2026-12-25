@@ -3,7 +3,7 @@ on:
   schedule: [{ cron: "0 4 * * *" }]
   workflow_dispatch:
 permissions: { contents: write }
-concurrency: { group: daily-fallback, cancel-in-progress: false }
+concurrency: { group: ai-yangmao-data-push, cancel-in-progress: false }
 jobs:
   fallback:
     runs-on: ubuntu-latest

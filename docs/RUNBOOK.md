@@ -164,3 +164,10 @@ gh api repos/waitaoxiao985/ai-yangmao/pages --jq .html_url
   - `store.upsert_offers` 已保护 `unlisted=True` 不被聚合页缓存拉回 `active`，也不冲掉 `stock_*` 字段。**不要手工清除 `unlisted`**——复活只能由 `stock_watch.py` 在源站确认补货后自动完成。
   - `meta.json` 中 `last_stock_watch_iso` 与 `stock_watch_summary` 是库存巡检专用字段，与 `last_collect_iso`（每日价格采集时间）互不覆盖。
   - 手动立即触发一次巡检：云端强制触发 `gh workflow run stock-watch.yml`（云端手动默认强制跑，受海外 IP 连通率限制）。
+
+
+### 库存巡检字段与并发合并补充（2026-12-25 Pro 批次）
+- `stock_watch.py` 默认**直连优先（绕过 HTTP_PROXY）+ 代理兜底**，并内置 `wzyp` 连续 4 次网络异常熔断与 10 分钟硬预算。
+- 新增字段：`live_price`（源站接口实时售价）、`price_prev`（上次源站价，变动时更新）、`live_price_at`、`browse_url`（共享入口页的「定位套餐」锚点，不改 `source_url`/`id`）；存量 `duration` 为 unknown 时自动按标题/备注推断天卡/周卡/月卡等。
+- 货不对板保护：实链商品名含「源码/工具链/协议机」而卡片标题不含，或档位倍率（如 10x vs 20x）明显冲突时，判 `mismatch` 移入归档（`unlisted=True`、`stock_text="链接商品不符"`、`delist_reason` 写明实售商品名）；下轮确认正常在架后自动复活。
+- **并发合并保护**：`stock_watch.py` 在跨进程文件锁 `_data_file_lock` 内重读磁盘最新 `offers.json/meta.json` 按 id 合并库存字段，绝不整表覆盖并发采集的新价格/新增商品。`store.upsert_offers` 的 stale 年龄取 `max(last_seen, stock_checked_at日期)`，刚核验到库存的商品不会被误标「疑似下架」。

@@ -89,42 +89,46 @@
    ]
   }
  },
- "last_stock_watch_iso": "2026-12-25T22:09:34+08:00",
+ "last_stock_watch_iso": "2026-12-25T23:41:42+08:00",
  "stock_watch_summary": {
-  "checked_at": "2026-12-25T22:09:34+08:00",
+  "checked_at": "2026-12-25T23:41:42+08:00",
   "total_offers": 120,
   "targets": 120,
-  "answered": 89,
-  "unknown": 31,
+  "answered": 116,
+  "unknown": 4,
   "active_by_stock_kind": {
-   "level": 21,
-   "exact": 11,
-   "listed": 81,
+   "level": 22,
+   "exact": 12,
+   "listed": 76,
    "unverified": 1
   },
   "events": {
-   "ok": 86,
-   "still_out": 2,
+   "ok": 107,
+   "still_out": 8,
    "delisted": 1,
-   "unknown": 31
+   "unknown": 4
   },
   "per_source_route": {
    "16688 商品接口": {
     "level": 1,
-    "exact": 8
-   },
-   "商家库存接口（库存等级）": {
-    "level": 20,
-    "out": 2
-   },
-   "wzyp 商品接口": {
-    "unknown": 30
-   },
-   "16688 店铺商品接口": {
+    "exact": 9,
     "out": 1
    },
+   "商家库存接口（库存等级）": {
+    "level": 21,
+    "out": 1
+   },
+   "wzyp 商品接口 货不对板检测": {
+    "mismatch": 4
+   },
+   "wzyp 商品接口 status=1": {
+    "listed": 23
+   },
+   "wzyp 商品接口": {
+    "out": 3
+   },
    "16688 店铺接口（待核）": {
-    "listed": 4
+    "unknown": 3
    },
    "源站库存数字": {
     "exact": 3
@@ -146,8 +150,52 @@
     "unknown": 1
    }
   },
-  "duration_seconds": 268.5,
+  "duration_seconds": 62.4,
   "budget_cutoff": false,
   "dry_run": false
- }
+ },
+ "stock_watch_recent": [
+  {
+   "ts": "2026-12-25T23:41:42+08:00",
+   "kind": "delisted",
+   "title": "ChatGPT Plus ｜ 代充 / 卡密",
+   "text": "已售罄"
+  },
+  {
+   "ts": "2026-12-25T23:40:19+08:00",
+   "kind": "delisted",
+   "title": "ChatGPT Go ｜ 官方轻量订阅",
+   "text": "链接商品不符"
+  },
+  {
+   "ts": "2026-12-25T23:40:19+08:00",
+   "kind": "delisted",
+   "title": "ChatGPT Plus ｜ 拼车车位",
+   "text": "链接商品不符"
+  },
+  {
+   "ts": "2026-12-25T23:40:19+08:00",
+   "kind": "delisted",
+   "title": "ChatGPT Pro 10X ｜ 官方代充（200刀档）",
+   "text": "链接商品不符"
+  },
+  {
+   "ts": "2026-12-25T23:40:19+08:00",
+   "kind": "delisted",
+   "title": "ChatGPT Pro 25X ｜ 官方代充（500刀档）",
+   "text": "链接商品不符"
+  },
+  {
+   "ts": "2026-12-25T23:30:29+08:00",
+   "kind": "restocked",
+   "title": "grok 一个月 plus 成品账号（质保7天）",
+   "text": "补货上架 · 即将售罄"
+  },
+  {
+   "ts": "2026-12-25T23:30:29+08:00",
+   "kind": "restocked",
+   "title": "ChatGPT Plus ｜ 代充 / 卡密",
+   "text": "补货上架 · 库存 2 件"
+  }
+ ]
 }

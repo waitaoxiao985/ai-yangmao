@@ -11,12 +11,14 @@
 import argparse
 import collections
 import json
+import math
 import os
 import pathlib
 import re
 import sys
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from datetime import datetime
 from difflib import SequenceMatcher
@@ -33,8 +35,8 @@ MELODY_OUT_TEXT = ("已售罄", "缺货", "售罄")
 
 LIST_SOURCE_KEYS = ("xychai", "mygpt_plans", "mygpt_gemini", "gpthubs_mirror", "gpthubs_recharge")
 
-M_16688_GOODS = re.compile(r"^/goods/([A-Za-z0-9]+)")
-M_16688_SHOP = re.compile(r"^/shop/([A-Za-z0-9]+)")
+M_16688_GOODS = re.compile(r"^/goods/([A-Za-z0-9_-]+)")
+M_16688_SHOP = re.compile(r"^/shop/([A-Za-z0-9_-]+)")
 M_MELODY = re.compile(r"^/item/(\d+)")
 M_WZYP_ITEM = re.compile(r"^/item/([A-Za-z0-9_-]+)")
 OUT_MSG_RE = re.compile(r"不存在|未上架|已下架|下架|删除|售罄|缺货|停售|已售完|库存不足")
@@ -44,9 +46,64 @@ def now_iso_cn():
     return datetime.now(CN_TZ).isoformat(timespec="seconds")
 
 
-def _obs(kind, text="", qty=None, reason="", source="", extra=None):
+def _pos_price(v):
+    try:
+        f = float(v)
+    except (TypeError, ValueError):
+        return None
+    return round(f, 2) if (math.isfinite(f) and f > 0) else None
+
+
+def _obs(kind, text="", qty=None, reason="", source="", extra=None, live_price=None):
     return {"kind": kind, "text": text, "qty": qty, "reason": reason,
-            "source": source, "extra": extra or {}}
+            "source": source, "extra": extra or {}, "live_price": live_price}
+
+
+# 国内商家/发卡接口直连优先（绕过易波动的全局 HTTP_PROXY），直连网络异常时再回退系统默认（含代理）
+_DIRECT_OPENER = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+
+
+def _raw_direct_post(url, payload=None, referer=None, timeout=6):
+    p = urllib.parse.urlsplit(url)
+    origin = f"{p.scheme}://{p.netloc}"
+    req = urllib.request.Request(
+        url, data=json.dumps(payload or {}).encode("utf-8"), method="POST",
+        headers={"User-Agent": UA, "Content-Type": "application/json",
+                 "Accept": "application/json", "Origin": origin,
+                 "Referer": referer or url})
+    try:
+        with _DIRECT_OPENER.open(req, timeout=timeout) as r:
+            return json.loads(r.read().decode("utf-8", "replace"))
+    except urllib.error.HTTPError as e:
+        if e.code == 404:
+            return {"code": 0, "status_code": 404, "msg": "http 404"}
+        raise
+
+
+def _raw_direct_get(url, referer=None, timeout=6):
+    req = urllib.request.Request(
+        url, headers={"User-Agent": UA, "Accept": "application/json",
+                      "Referer": referer or url})
+    with _DIRECT_OPENER.open(req, timeout=timeout) as r:
+        return json.loads(r.read().decode("utf-8", "replace"))
+
+
+def direct_first_post_json(url, payload=None, referer=None, timeout=8, _direct=None, _fallback=None):
+    d_fn = _direct or _raw_direct_post
+    f_fn = _fallback or stockcheck.default_post_json
+    try:
+        return d_fn(url, payload=payload, referer=referer, timeout=min(timeout, 6))
+    except Exception:
+        return f_fn(url, payload=payload, referer=referer, timeout=timeout)
+
+
+def direct_first_get_json(url, referer=None, timeout=8, _direct=None, _fallback=None):
+    d_fn = _direct or _raw_direct_get
+    f_fn = _fallback or stockcheck.default_get_json
+    try:
+        return d_fn(url, referer=referer, timeout=min(timeout, 6))
+    except Exception:
+        return f_fn(url, referer=referer, timeout=timeout)
 
 
 def melody_stock_label(stock_raw):
@@ -61,12 +118,13 @@ def obs_melody_item(it):
     source = "商家库存接口（库存等级）"
     if it is None:
         return _obs("out", "已下架", reason="商家目录中已不存在该商品", source=source)
+    lp = _pos_price(it.get("user_price") or it.get("price"))
     stock = str(it.get("stock") or "").strip()
     if it.get("stock_state") == 0 or stock in MELODY_OUT_TEXT:
         return _obs("out", "已售罄", reason="商家接口标记库存售罄", source=source)
     if it.get("status") == 0 or it.get("hide") == 1:
         return _obs("out", "已下架", reason="商家接口标记下架或隐藏", source=source)
-    return _obs("level", melody_stock_label(stock), reason="ok", source=source)
+    return _obs("level", melody_stock_label(stock), reason="ok", source=source, live_price=lp)
 
 
 def obs_16688_data(d, source_label="16688 商品接口"):
@@ -76,32 +134,62 @@ def obs_16688_data(d, source_label="16688 商品接口"):
     st = str(d.get("stock_available_status") or "")
     qty = d.get("stock_available_quantity")
     qty_is_num = isinstance(qty, (int, float)) and not isinstance(qty, bool)
+    lp = _pos_price(d.get("price"))
     if st == "out" or (qty_is_num and qty == 0):
         return _obs("out", "已售罄", reason="商家接口确认库存售罄", source=source_label)
     if qty_is_num and qty > 0:
-        return _obs("exact", f"库存 {int(qty)} 件", qty=int(qty), reason="ok", source=source_label)
+        return _obs("exact", f"库存 {int(qty)} 件", qty=int(qty), reason="ok", source=source_label, live_price=lp)
     if d.get("delivery_method") in (2, 3):
-        return _obs("level", "现货可下单（人工发货）", reason="ok", source=source_label)
-    return _obs("level", "商家现货可下单", reason="ok", source=source_label)
+        return _obs("level", "现货可下单（人工发货）", reason="ok", source=source_label, live_price=lp)
+    return _obs("level", "商家现货可下单", reason="ok", source=source_label, live_price=lp)
 
 
 def obs_16688_response(j, source_label="16688 商品接口"):
     if j is None or not isinstance(j, dict):
         return _obs("unknown", reason="非 JSON 响应", source=source_label)
     d = j.get("data")
-    if j.get("code") != 1 or not isinstance(d, dict) or not d:
-        return _obs("out", "已下架", reason="商家接口返回商品不存在/已删除", source=source_label)
-    return obs_16688_data(d, source_label)
+    if j.get("code") == 1 and isinstance(d, dict) and d:
+        return obs_16688_data(d, source_label)
+    # 仅 HTTP 404 或 msg 明确命中「不存在/未上架/已下架/售罄/缺货」才判确认下架；
+    # 500 服务器繁忙、403 操作频繁等接口风控/异常一律 unknown，绝不误杀。
+    msg = str(j.get("msg") or "")
+    if j.get("status_code") == 404 or OUT_MSG_RE.search(msg):
+        return _obs("out", "已下架", reason=f"商家接口：{msg or 'HTTP 404 商品不存在'}", source=source_label)
+    return _obs("unknown", reason=f"商家接口异常未核实 code={j.get('code')} msg={msg[:30]}", source=source_label)
 
 
-def obs_wzyp_response(j):
+WZ_MISMATCH_WORDS = ("源码", "工具链", "协议机")
+
+
+def _wzyp_mismatch_reason(offer_title, goods_name):
+    title = offer_title or ""
+    name = goods_name or ""
+    if not name:
+        return ""
+    hit = [w for w in WZ_MISMATCH_WORDS if w in name]
+    if hit and not any(w in title for w in WZ_MISMATCH_WORDS):
+        return f"链接实售「{name[:26]}」与标题不符（疑似{hit[0]}类非订阅商品）"
+    mt = set(re.findall(r"(\d+)\s*[xX](?![0-9])", title))
+    mg = set(re.findall(r"(\d+)\s*[xX](?![0-9])", name))
+    if mt and mg and not (mt & mg):
+        return f"链接实售「{name[:26]}」档位倍率与标题不符"
+    return ""
+
+
+def obs_wzyp_response(j, offer=None):
     source = "wzyp 商品接口"
     if j is None or not isinstance(j, dict):
         return _obs("unknown", reason="非 JSON 或请求失败", source=source)
     if j.get("code") == 1 and isinstance(j.get("data"), dict) and j["data"]:
-        st = j["data"].get("status")
+        d = j["data"]
+        st = d.get("status")
+        lp = _pos_price(d.get("real_price")) or _pos_price(d.get("price"))
         if st == 1:
-            return _obs("listed", "源站在售·未标库存数", reason="ok", source=source + " status=1")
+            if offer is not None:
+                m_reason = _wzyp_mismatch_reason(offer.get("title"), d.get("name"))
+                if m_reason:
+                    return _obs("mismatch", "链接商品不符", reason=m_reason, source=source + " 货不对板检测", live_price=lp)
+            return _obs("listed", "源站在售·未标库存数", reason="ok", source=source + " status=1", live_price=lp)
         return _obs("out", "已下架", reason="源站商品接口 status 非在售", source=source)
     if j.get("code") == 0:
         msg = str(j.get("msg") or "")
@@ -187,6 +275,19 @@ def match_shop_goods(offer, goods_list):
 
 def apply_observation(offer, obs, now_iso, today):
     o = dict(offer)
+    bu = store.browse_url_for(o)
+    if bu:
+        o["browse_url"] = bu
+    else:
+        o.pop("browse_url", None)
+    if not o.get("duration") or o.get("duration") == "unknown":
+        dur = store.infer_duration(o.get("title"), o.get("notes"))
+        if dur:
+            o["duration"] = dur
+    raw_title = o.get("title") or ""
+    if any(w in raw_title for w in ("拼车", "车位", "家庭组")) and o.get("deal_type") in ("recharge", "finished_account"):
+        o["deal_type"] = "shared_account"
+        o["risk"] = store.RISK_BY_TYPE["shared_account"]
     kind = obs.get("kind")
     was_archived = o.get("status") == "archived"
 
@@ -207,6 +308,13 @@ def apply_observation(offer, obs, now_iso, today):
         o["stock_unverified"] = False
         o["delist_pending"] = False
         o["delist_misses"] = 0
+        lp = _pos_price(obs.get("live_price"))
+        if lp is not None:
+            old_lp = _pos_price(o.get("live_price"))
+            if old_lp is not None and old_lp != lp:
+                o["price_prev"] = old_lp  # 记住最近一次变动前的源站实时价（未变动时保留）
+            o["live_price"] = lp
+            o["live_price_at"] = now_iso
         extra = obs.get("extra") or {}
         for k, v in extra.items():
             o[k] = v
@@ -214,7 +322,7 @@ def apply_observation(offer, obs, now_iso, today):
         o["id"] = offer["id"]
         return o, ("revived" if revive else "ok")
 
-    if kind == "out" or kind == "miss":
+    if kind in ("out", "mismatch") or kind == "miss":
         if kind == "miss":
             misses = int(o.get("delist_misses") or 0) + 1
             o["delist_misses"] = misses
@@ -239,6 +347,7 @@ def apply_observation(offer, obs, now_iso, today):
         return o, ("still_out" if was_archived else "delisted")
 
     # unknown：保留原有 status、stock_kind/qty/text/checked_at，仅记录本次尝试时间
+    # （不伪造 stock_kind，未核实项由前端展示「库存暂未核实」）
     o["stock_attempt_at"] = now_iso
     o["stock_unverified"] = True
     return o, "unknown"
@@ -280,15 +389,54 @@ def _fetch_shop_all_pages(origin, shop_no, post_json, sleeper, referer_url, req_
     return items
 
 
+import contextlib
+import hashlib
+import tempfile
+
+
+@contextlib.contextmanager
+def _data_file_lock(data_dir):
+    """跨进程互斥锁（Windows msvcrt / POSIX fcntl），保护读-改-写合并区段。"""
+    digest = hashlib.sha1(str(pathlib.Path(data_dir).resolve()).encode("utf-8")).hexdigest()[:12]
+    lock_path = os.path.join(tempfile.gettempdir(), f"ai_yangmao_sw_{digest}.lock")
+    f = open(lock_path, "a+b")
+    try:
+        if os.name == "nt":
+            import msvcrt
+            f.seek(0)
+            f.write(b"\0")
+            f.flush()
+            f.seek(0)
+            msvcrt.locking(f.fileno(), msvcrt.LK_LOCK, 1)
+        else:
+            import fcntl
+            fcntl.flock(f.fileno(), fcntl.LOCK_EX)
+        try:
+            yield
+        finally:
+            if os.name == "nt":
+                f.seek(0)
+                msvcrt.locking(f.fileno(), msvcrt.LK_UNLCK, 1)
+            else:
+                import fcntl
+                fcntl.flock(f.fileno(), fcntl.LOCK_UN)
+    finally:
+        f.close()
+
+
 def _default_list_runner(src, sleeper):
     res = collect.run_source(src, fetcher=collect.fetch, sleeper=sleeper)
     return {"error": res.get("error"), "offers": res.get("offers") or []}
 
 
-def run_stock_watch(data_dir="data", post_json=stockcheck.default_post_json,
-                    get_json=stockcheck.default_get_json, list_runner=None, web_get=None,
+def run_stock_watch(data_dir="data", post_json=None,
+                    get_json=None, list_runner=None, web_get=None,
                     sleeper=time.sleep, now_iso=None, if_stale_minutes=None, dry_run=False,
                     clock=time.monotonic, budget_seconds=600.0, req_timeout=8, retries=1):
+    if post_json is None:
+        post_json = direct_first_post_json
+    if get_json is None:
+        get_json = direct_first_get_json
     data_dir = pathlib.Path(data_dir)
     now_iso = now_iso or now_iso_cn()
     today = now_iso[:10]
@@ -410,18 +558,31 @@ def run_stock_watch(data_dir="data", post_json=stockcheck.default_post_json,
             else:
                 assign(o, obs_melody_item(cat.get(iid)))
 
-    # 4) wzyp 商品接口核验
+    # 4) wzyp 商品接口核验（含域名级连续网络失败熔断保护 + 货不对板检测）
+    wzyp_net_errs = 0
+    wzyp_fused = False
     for o, key, ref in b_wzyp:
+        if wzyp_fused:
+            assign(o, _obs("unknown", reason="wzyp 域名连续超时触发熔断保护，本轮跳过剩余查询", source="wzyp 熔断保护"))
+            continue
         if not budget_ok():
             assign(o, over_budget_obs())
             continue
         api = "https://wzyp.cn/shopApi/Shop/goodsInfo"
+        net_failed = False
         try:
             j = stockcheck._call_with_retry(post_json, api, sleeper, retries=retries, payload={"goods_key": key},
                                             referer=ref, timeout=req_timeout)
-            obs = obs_wzyp_response(j)
-        except Exception as e:
-            obs = _obs("unknown", reason=f"请求异常 {type(e).__name__}", source="wzyp 商品接口")
+        except Exception:
+            j = None
+            net_failed = True
+        obs = obs_wzyp_response(j, offer=o)
+        if net_failed:
+            wzyp_net_errs += 1
+            if wzyp_net_errs >= 4:
+                wzyp_fused = True
+        else:
+            wzyp_net_errs = 0
         assign(o, obs)
 
     # 5) 16688 店铺列表匹配（升级直达商品链接 + 精确件数）
@@ -441,9 +602,9 @@ def run_stock_watch(data_dir="data", post_json=stockcheck.default_post_json,
                 continue
             matched = match_shop_goods(o, shop_items)
             if matched is None:
-                # 跨店聚合链接的店铺内匹配属「未能定位同款」弱信号：只如实标注待核，绝不因此下架商品
-                assign(o, _obs("listed", "源站收录在榜·库存待核",
-                               reason=f"店铺（{shop_no}）内未能唯一匹配同价同品牌商品，保留展示待核",
+                # 弱信号「未能唯一匹配」走 unknown 分支：绝不复活已下架商品，也不覆盖旧库存结果
+                assign(o, _obs("unknown",
+                               reason=f"店铺（{shop_no}）内未能唯一匹配同价同品牌商品，未确认当前库存",
                                source="16688 店铺接口（待核）"))
             else:
                 base_obs = obs_16688_data(matched, source_label="16688 店铺商品接口")
@@ -514,39 +675,80 @@ def run_stock_watch(data_dir="data", post_json=stockcheck.default_post_json,
     if answered == 0:
         raise RuntimeError(f"stock watch aborted: 0 answered observations out of {len(targets)} targets; data untouched")
 
-    # 8) 应用到 offers（按 id 定位，原位置替换；非 targets 原样保留）
-    updated = []
-    events = collections.Counter()
-    by_id_orig = {o["id"]: o for o in targets}
-    for orig in offers:
-        oid = orig["id"]
-        if oid in by_id_orig and oid in observations:
-            new_o, ev = apply_observation(by_id_orig[oid], observations[oid], now_iso, today)
-            events[ev] += 1
-            updated.append(new_o)
-        else:
-            updated.append(orig)
+    def apply_to_base(base_offers):
+        """把 observations 按 id 合并到给定的最新 offers 列表（保留并发写入的新价格/新增商品）。"""
+        upd, ev_c, r_ev = [], collections.Counter(), []
+        by_id_t = {o["id"]: o for o in targets}
 
-    by_kind = collections.Counter(o.get("stock_kind") or "unverified" for o in updated if o.get("status") != "archived")
-    summary = {
-        "checked_at": now_iso,
-        "total_offers": len(updated),
-        "targets": len(targets),
-        "answered": answered,
-        "unknown": unknown,
-        "active_by_stock_kind": dict(by_kind),
-        "events": dict(events),
-        "per_source_route": {k: dict(v) for k, v in per_route.items()},
-        "duration_seconds": round(clock() - t0, 1),
-        "budget_cutoff": bool(budget_state["cutoff"]),
-        "dry_run": bool(dry_run),
-    }
+        def push_ev(kind, title, text):
+            r_ev.append({"ts": now_iso, "kind": kind, "title": title, "text": text})
 
-    if not dry_run:
-        meta["last_stock_watch_iso"] = now_iso
-        meta["stock_watch_summary"] = summary
+        for orig in base_offers:
+            oid = orig.get("id")
+            if oid in by_id_t and oid in observations:
+                prev_o = orig  # 基于磁盘最新记录合并，而非开跑前的旧快照
+                new_o, ev = apply_observation(prev_o, observations[oid], now_iso, today)
+                ev_c[ev] += 1
+                upd.append(new_o)
+                if ev == "delisted":
+                    push_ev("delisted", new_o["title"], new_o.get("stock_text") or "已下架")
+                elif ev == "revived":
+                    push_ev("restocked", new_o["title"], f"补货上架 · {new_o.get('stock_text') or '在售'}")
+                else:
+                    prev_lp = _pos_price(prev_o.get("live_price"))
+                    new_lp = _pos_price(new_o.get("live_price"))
+                    if prev_lp is not None and new_lp is not None and prev_lp != new_lp:
+                        if new_lp < prev_lp:
+                            push_ev("drop", new_o["title"], f"源站降价 ¥{prev_lp:.2f} → ¥{new_lp:.2f}")
+                        else:
+                            push_ev("rise", new_o["title"], f"源站涨价 ¥{prev_lp:.2f} → ¥{new_lp:.2f}")
+                    qty = new_o.get("stock_qty")
+                    prev_qty = prev_o.get("stock_qty")
+                    already_low = (prev_o.get("stock_kind") == "exact" and isinstance(prev_qty, (int, float)) and prev_qty <= 5)
+                    if (new_o.get("stock_kind") == "exact" and isinstance(qty, (int, float))
+                            and 0 < qty <= 5 and not already_low):
+                        push_ev("low_stock", new_o["title"], f"库存告急 · {new_o.get('stock_text')}")
+            else:
+                upd.append(orig)
+        bk = collections.Counter(o.get("stock_kind") or "unverified" for o in upd if o.get("status") != "archived")
+        return upd, ev_c, r_ev, bk
+
+    if dry_run:
+        upd_d, ev_d, _r_d, bk_d = apply_to_base(offers)
+        return {
+            "checked_at": now_iso, "total_offers": len(upd_d), "targets": len(targets),
+            "answered": answered, "unknown": unknown, "active_by_stock_kind": dict(bk_d),
+            "events": dict(ev_d), "per_source_route": {k: dict(v) for k, v in per_route.items()},
+            "duration_seconds": round(clock() - t0, 1), "budget_cutoff": bool(budget_state["cutoff"]),
+            "dry_run": True,
+        }
+
+    # 8) 跨进程文件锁内：重读磁盘最新 offers/meta，只合并本次库存/下架观测字段后原子写回
+    with _data_file_lock(data_dir):
+        fresh_offers = store.load_json(data_dir / "offers.json", []) or []
+        fresh_meta = store.load_json(data_dir / "meta.json", {}) or {}
+        updated, events, round_events, by_kind = apply_to_base(fresh_offers)
+        summary = {
+            "checked_at": now_iso,
+            "total_offers": len(updated),
+            "targets": len(targets),
+            "answered": answered,
+            "unknown": unknown,
+            "active_by_stock_kind": dict(by_kind),
+            "events": dict(events),
+            "per_source_route": {k: dict(v) for k, v in per_route.items()},
+            "duration_seconds": round(clock() - t0, 1),
+            "budget_cutoff": bool(budget_state["cutoff"]),
+            "dry_run": False,
+        }
+        prev_recent = fresh_meta.get("stock_watch_recent")
+        if not isinstance(prev_recent, list):
+            prev_recent = []
+        fresh_meta["last_stock_watch_iso"] = now_iso
+        fresh_meta["stock_watch_summary"] = summary
+        fresh_meta["stock_watch_recent"] = (round_events + prev_recent)[:30]
         store.save_json(str(data_dir / "offers.json"), updated)
-        store.save_json(str(data_dir / "meta.json"), meta)
+        store.save_json(str(data_dir / "meta.json"), fresh_meta)
     return summary
 
 

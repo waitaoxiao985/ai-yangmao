@@ -190,6 +190,60 @@ def run_inputs(tmp, offers, sources):
     store.save_json(os.path.join(tmp, "meta.json"), {"last_collect_iso": NOW, "last_collect_date_cn": TODAY})
 
 
+class TestLivePriceAndDirectTransport(unittest.TestCase):
+    def setUp(self):
+        import stock_watch
+        self.sw = stock_watch
+
+    def test_live_price_extracted_from_observations(self):
+        e = self.sw.obs_16688_response({"code": 1, "data": {"price": "9.90", "stock_available_quantity": 5}})
+        self.assertEqual(e.get("live_price"), 9.9)
+        e_none = self.sw.obs_16688_response({"code": 1, "data": {"stock_available_quantity": 5}})
+        self.assertIsNone(e_none.get("live_price"))
+
+        w = self.sw.obs_wzyp_response({"code": 1, "data": {"status": 1, "price": 15, "real_price": 12.5}})
+        self.assertEqual(w.get("live_price"), 12.5)  # 有折后 real_price 优先取实付价
+        w0 = self.sw.obs_wzyp_response({"code": 1, "data": {"status": 1, "price": 0, "real_price": 0}})
+        self.assertIsNone(w0.get("live_price"))
+
+        m = self.sw.obs_melody_item({"stock": "充足", "user_price": "38.50"})
+        self.assertEqual(m.get("live_price"), 38.5)
+
+    def test_direct_first_post_falls_back_only_on_network_exception(self):
+        calls = []
+        def ok_direct(u, payload=None, referer=None, timeout=8):
+            calls.append("direct")
+            return {"code": 1}
+        def fb(u, payload=None, referer=None, timeout=15):
+            calls.append("fallback")
+            return {"code": 1, "via": "proxy"}
+        r1 = self.sw.direct_first_post_json("https://x/api", payload={"a": 1}, _direct=ok_direct, _fallback=fb)
+        self.assertEqual(r1["code"], 1)
+        self.assertEqual(calls, ["direct"])  # 直连成功绝不走代理
+
+        calls.clear()
+        def timeout_direct(u, payload=None, referer=None, timeout=8):
+            calls.append("direct")
+            raise TimeoutError("proxy/direct timeout")
+        r2 = self.sw.direct_first_post_json("https://x/api", payload={"a": 1}, _direct=timeout_direct, _fallback=fb)
+        self.assertEqual(r2["via"], "proxy")
+        self.assertEqual(calls, ["direct", "fallback"])  # 直连异常才回退代理
+
+    def test_price_prev_tracks_live_price_changes(self):
+        o = base_offer("lp1", live_price=20.0)
+        obs1 = {"kind": "listed", "text": "源站在售·未标库存数", "source": "t", "live_price": 18.0}
+        n1, _ = self.sw.apply_observation(o, obs1, NOW, TODAY)
+        self.assertEqual(n1["live_price"], 18.0)
+        self.assertEqual(n1["price_prev"], 20.0)  # 记录变动前的源站价
+        # 下轮价格没变：price_prev 保持 20 不被刷成 18
+        n2, _ = self.sw.apply_observation(n1, obs1, NOW, TODAY)
+        self.assertEqual(n2["price_prev"], 20.0)
+        # 无价格数据的观察不会清空已有 live_price / price_prev
+        n3, _ = self.sw.apply_observation(n2, {"kind": "listed", "text": "源站在售", "source": "t"}, NOW, TODAY)
+        self.assertEqual(n3["live_price"], 18.0)
+        self.assertEqual(n3["price_prev"], 20.0)
+
+
 class TestRunStockWatch(unittest.TestCase):
     def setUp(self):
         import stock_watch
@@ -282,20 +336,25 @@ class TestRunStockWatch(unittest.TestCase):
             self.assertTrue(any("ai-melody.shop" in u for u in calls["get"]))
 
     def test_shop_match_miss_never_delists_across_rounds(self):
-        offers = [base_offer("sh9", source="aiapiprice", source_url="https://www.16688.com.cn/shop/S888", price_cny=77)]
+        offers = [
+            base_offer("sh9", source="aiapiprice", source_url="https://www.16688.com.cn/shop/S888", price_cny=77),
+            base_offer("ok9", source="jiayl", source_url="https://www.16688.com.cn/goods/G777"),
+        ]
         with tempfile.TemporaryDirectory() as d:
-            run_inputs(d, offers, self.sources)
+            run_inputs(d, offers, [{"key": "aiapiprice", "url": "https://aiapiprice.com/channels", "adapter": "aiapiprice"},
+                                   {"key": "jiayl", "url": "https://jiayl.cc/", "adapter": "jiayl"}])
             def post_shop_empty(url, payload=None, referer=None, timeout=15):
-                return {"code": 1, "data": {"list": [{"goods_no": "OTHER", "name": "别的商品", "price": 5, "stock_available_quantity": 9}]}}
+                if url.endswith("goods/list"):
+                    return {"code": 1, "data": {"list": [{"goods_no": "OTHER", "name": "别的商品", "price": 5, "stock_available_quantity": 9}]}}
+                return {"code": 1, "data": {"stock_available_quantity": 10, "stock_available_status": "high", "price": 5}}
             for r in range(3):
                 self.sw.run_stock_watch(
                     data_dir=d, post_json=post_shop_empty,
                     sleeper=lambda s: None, now_iso=f"2026-12-25T2{r}:00:00+08:00")
-            saved = json.loads((pathlib.Path(d) / "offers.json").read_text(encoding="utf-8"))[0]
-            self.assertEqual(saved["status"], "active")
-            self.assertFalse(saved.get("unlisted", False))
-            self.assertEqual(saved["stock_kind"], "listed")
-            self.assertIn("待核", saved["stock_text"])
+            saved = {o["id"]: o for o in json.loads((pathlib.Path(d) / "offers.json").read_text(encoding="utf-8"))}
+            self.assertEqual(saved["sh9"]["status"], "active")
+            self.assertFalse(saved["sh9"].get("unlisted", False))
+            self.assertTrue(saved["sh9"]["stock_unverified"])
 
     def test_zero_answered_safety_gate_leaves_files_untouched(self):
         offers = [base_offer("a1", source="aiapiprice", source_url="https://wzyp.cn/item/k1")]
@@ -333,6 +392,54 @@ class TestRunStockWatch(unittest.TestCase):
                 self.assertNotIn("stock_kind", o)  # 预算截断的条目不被编造状态
                 self.assertTrue(o.get("stock_unverified"))
 
+    def test_recent_events_logged_for_delist_restock_drop_and_new_low_stock(self):
+        with tempfile.TemporaryDirectory() as d:
+            offers = [
+                base_offer("s_old", source="jiayl", source_url="https://www.16688.com.cn/goods/G001",
+                           stock_kind="exact", stock_qty=3, title="老紧张"),
+                base_offer("s_new", source="jiayl", source_url="https://www.16688.com.cn/goods/G002",
+                           stock_kind="exact", stock_qty=20, title="新紧张"),
+                base_offer("s_drop", source="jiayl", source_url="https://www.16688.com.cn/goods/G003",
+                           live_price=20.0, title="降价品"),
+                base_offer("s_gone", source="jiayl", source_url="https://www.16688.com.cn/goods/G004",
+                           title="下架品"),
+            ]
+            run_inputs(d, offers, self.sources)
+            meta_in = store.load_json(pathlib.Path(d) / "meta.json", {})
+            meta_in["stock_watch_recent"] = [{"ts": "2026-12-25T18:00:00+08:00", "kind": "restocked", "title": "旧动态", "text": "历史"}]
+            store.save_json(str(pathlib.Path(d) / "meta.json"), meta_in)
+
+            seen_payloads = []
+            def mock_post(url, payload=None, referer=None, timeout=15):
+                seen_payloads.append(dict(payload or {}))
+                gno = (payload or {}).get("goods_no")
+                if gno == "G004":
+                    return {"code": 0, "msg": "商品不存在", "data": None}
+                if gno == "G001":
+                    return {"code": 1, "data": {"price": 10, "stock_available_quantity": 3}}
+                if gno == "G002":
+                    return {"code": 1, "data": {"price": 10, "stock_available_quantity": 4}}
+                if gno == "G003":
+                    return {"code": 1, "data": {"price": 15, "stock_available_quantity": 50}}
+                return {"code": 0, "msg": "unknown goods_no in mock: " + str(gno)}
+
+            self.sw.run_stock_watch(data_dir=d, post_json=mock_post, get_json=lambda *a, **k: {"code": 200, "data": []},
+                                    sleeper=lambda s: None, now_iso=NOW)
+            meta_out = json.loads((pathlib.Path(d) / "meta.json").read_text(encoding="utf-8"))
+            recent = meta_out.get("stock_watch_recent", [])
+            round_recs = [r for r in recent if r["ts"] == NOW]
+            self.assertEqual(len(round_recs), 3, f"老紧张不重复发低库存事件，只应有3条新事件: {seen_payloads} recent={recent}")
+            kinds = [r["kind"] for r in round_recs]
+            self.assertIn("delisted", kinds)
+            self.assertIn("drop", kinds)
+            self.assertIn("low_stock", kinds)
+            low_titles = [r["title"] for r in round_recs if r["kind"] == "low_stock"]
+            self.assertIn("新紧张", low_titles)
+            self.assertNotIn("老紧张", low_titles)
+            for r in recent:
+                self.assertTrue({"ts", "kind", "title", "text"} <= set(r.keys()))
+            self.assertEqual(recent[-1]["title"], "旧动态")
+
     def test_dry_run_does_not_write_and_if_stale_minutes_skips(self):
         offers = [base_offer("j1", source="jiayl", source_url="https://www.16688.com.cn/goods/G1")]
         with tempfile.TemporaryDirectory() as d:
@@ -350,6 +457,163 @@ class TestRunStockWatch(unittest.TestCase):
                                           sleeper=lambda s: None, now_iso="2026-12-25T21:30:00+08:00", if_stale_minutes=60)
             self.assertTrue(res.get("skipped"))
             self.assertEqual((pathlib.Path(d) / "offers.json").read_bytes(), before2)
+
+
+class TestAuditFixes(unittest.TestCase):
+    def setUp(self):
+        import stock_watch
+        self.sw = stock_watch
+
+    def test_16688_only_explicit_gone_signals_delist(self):
+        sw = self.sw
+        self.assertEqual(sw.obs_16688_response({"code": 500, "msg": "服务器繁忙", "data": None})["kind"], "unknown")
+        self.assertEqual(sw.obs_16688_response({"code": 403, "msg": "操作过于频繁", "data": None})["kind"], "unknown")
+        self.assertEqual(sw.obs_16688_response({"code": 0, "msg": "操作失败"})["kind"], "unknown")
+        self.assertEqual(sw.obs_16688_response({"code": 0, "status_code": 404, "msg": "http 404"})["kind"], "out")
+        self.assertEqual(sw.obs_16688_response({"code": 0, "msg": "商品不存在"})["kind"], "out")
+        self.assertEqual(sw.obs_16688_response({"code": 0, "msg": "商品未上架，如有疑问请联系商家"})["kind"], "out")
+
+    def test_shop_unmatched_in_real_run_never_revives_unlisted(self):
+        offers = [
+            base_offer("u_sh", source="aiapiprice", source_url="https://www.16688.com.cn/shop/S777",
+                       status="archived", unlisted=True, stock_kind="out", stock_text="已下架",
+                       delist_reason="商家接口确认商品不存在"),
+            base_offer("g_live", source="jiayl", source_url="https://www.16688.com.cn/goods/G778"),
+        ]
+        with tempfile.TemporaryDirectory() as d:
+            run_inputs(d, offers, [{"key": "aiapiprice", "url": "https://aiapiprice.com/channels", "adapter": "aiapiprice"}])
+            def post_shop(url, payload=None, referer=None, timeout=15):
+                if url.endswith("goods/list"):
+                    return {"code": 1, "data": {"list": [{"goods_no": "OTHER1", "name": "Claude Pro", "price": 99, "stock_available_quantity": 5}]}}
+                return {"code": 1, "data": {"stock_available_quantity": 6, "stock_available_status": "high", "price": 5}}
+            self.sw.run_stock_watch(data_dir=d, post_json=post_shop, sleeper=lambda s: None, now_iso=NOW)
+            saved = {o["id"]: o for o in json.loads((pathlib.Path(d) / "offers.json").read_text(encoding="utf-8"))}
+            self.assertEqual(saved["u_sh"]["status"], "archived")
+            self.assertTrue(saved["u_sh"]["unlisted"])
+            self.assertEqual(saved["u_sh"]["stock_kind"], "out")
+
+    def test_wzyp_circuit_breaker_after_4_network_failures(self):
+        offers = [base_offer(f"w{i}", source="aiapiprice", source_url=f"https://wzyp.cn/item/k{i}") for i in range(10)]
+        offers.append(base_offer("g_ok", source="jiayl", source_url="https://www.16688.com.cn/goods/G900"))
+        with tempfile.TemporaryDirectory() as d:
+            run_inputs(d, offers, self.sources_full())
+            attempted_keys = set()
+            def flaky_post(url, payload=None, referer=None, timeout=15):
+                if "wzyp.cn" in url:
+                    attempted_keys.add(payload["goods_key"])
+                    raise TimeoutError("wzyp unreachable")
+                return {"code": 1, "data": {"stock_available_quantity": 5, "stock_available_status": "high"}}
+            res = self.sw.run_stock_watch(data_dir=d, post_json=flaky_post, sleeper=lambda s: None,
+                                          now_iso=NOW, req_timeout=1, retries=1)
+            self.assertEqual(len(attempted_keys), 4, "连续 4 个商品网络超时后应熔断剩余 wzyp 查询")
+            saved = {o["id"]: o for o in json.loads((pathlib.Path(d) / "offers.json").read_text(encoding="utf-8"))}
+            for i in range(10):
+                self.assertEqual(saved[f"w{i}"]["status"], "active")
+                self.assertTrue(saved[f"w{i}"]["stock_unverified"])
+            self.assertEqual(saved["g_ok"]["stock_kind"], "exact")
+            self.assertEqual(res["answered"], 1)
+
+    def sources_full(self):
+        return [{"key": "aiapiprice", "url": "https://aiapiprice.com/channels", "adapter": "aiapiprice"},
+                {"key": "jiayl", "url": "https://jiayl.cc/", "adapter": "jiayl"}]
+
+    def test_wzyp_mismatch_detection_and_apply_lifecycle(self):
+        sw = self.sw
+        # 实链卖源码/协议机而卡片是订阅价 -> mismatch
+        m1 = sw.obs_wzyp_response({"code": 1, "data": {"status": 1, "price": 11.5, "name": "Go支付协议机-打野-注册-登录", "description": "只有 zip 文件"}},
+                                  offer=base_offer("m1", title="ChatGPT Go ｜ 官方轻量订阅"))
+        self.assertEqual(m1["kind"], "mismatch")
+        m2 = sw.obs_wzyp_response({"code": 1, "data": {"status": 1, "price": 19.9, "name": "自动化开通 GP替付费订阅工具链的源码 + 说明文档"}},
+                                  offer=base_offer("m2", title="ChatGPT Plus ｜ 拼车车位"))
+        self.assertEqual(m2["kind"], "mismatch")
+        # 倍率冲突：卡片 10X vs 实链 20x
+        m3 = sw.obs_wzyp_response({"code": 1, "data": {"status": 1, "price": 480, "name": "Gpro20x拼车四人车"}},
+                                  offer=base_offer("m3", title="ChatGPT Pro 10X 官方代充（200刀档）"))
+        self.assertEqual(m3["kind"], "mismatch")
+        # 正常商品不误判
+        ok = sw.obs_wzyp_response({"code": 1, "data": {"status": 1, "price": 10, "name": "ChatGPT 普通账号卡密"}},
+                                  offer=base_offer("ok", title="ChatGPT 基础普通号"))
+        self.assertEqual(ok["kind"], "listed")
+
+        # mismatch 移出主列表并写明真实商品名；下轮恢复正常则自动复活
+        o = base_offer("mm1", title="ChatGPT Go ｜ 官方轻量订阅")
+        n1, ev1 = sw.apply_observation(o, m1, NOW, TODAY)
+        self.assertEqual(ev1, "delisted")
+        self.assertEqual(n1["status"], "archived")
+        self.assertTrue(n1["unlisted"])
+        self.assertIn("协议机", n1["delist_reason"])
+        # 店铺弱信号未匹配绝不能复活它
+        n_hold, ev_hold = sw.apply_observation(n1, {"kind": "unknown", "reason": "店铺未匹配"}, NOW, TODAY)
+        self.assertEqual(n_hold["status"], "archived")
+        self.assertTrue(n_hold["unlisted"])
+        # 后续商品接口确认正常在架（非源码/非冲突）→ 复活
+        n2, ev2 = sw.apply_observation(n1, ok, NOW, TODAY)
+        self.assertEqual(ev2, "revived")
+        self.assertEqual(n2["status"], "active")
+        self.assertFalse(n2["unlisted"])
+
+    def test_merge_on_save_preserves_concurrent_price_and_new_offers(self):
+        with tempfile.TemporaryDirectory() as d:
+            a = base_offer(store.offer_id("jiayl", "https://www.16688.com.cn/goods/G801", "商品A"),
+                           title="商品A", source="jiayl", source_url="https://www.16688.com.cn/goods/G801", price_cny=10.0)
+            run_inputs(d, [a], [{"key": "jiayl", "url": "https://jiayl.cc/", "adapter": "jiayl"}])
+            injected = {"done": False}
+            def concurrent_post(url, payload=None, referer=None, timeout=15):
+                if not injected["done"]:
+                    injected["done"] = True
+                    # 模拟巡检途中每日采集完成：改了 A 的价格、新增了 C，并更新了 last_collect_iso
+                    disk = json.loads((pathlib.Path(d) / "offers.json").read_text(encoding="utf-8"))
+                    disk[0]["price_cny"] = 12.5
+                    c_new = base_offer("c_new", title="并发新增商品")
+                    disk.append(c_new)
+                    store.save_json(str(pathlib.Path(d) / "offers.json"), disk)
+                    m = json.loads((pathlib.Path(d) / "meta.json").read_text(encoding="utf-8"))
+                    m["last_collect_iso"] = "2026-12-25T23:59:00+08:00"
+                    store.save_json(str(pathlib.Path(d) / "meta.json"), m)
+                return {"code": 1, "data": {"price": 10, "stock_available_quantity": 42}}
+            self.sw.run_stock_watch(data_dir=d, post_json=concurrent_post, sleeper=lambda s: None, now_iso=NOW)
+            disk_after = json.loads((pathlib.Path(d) / "offers.json").read_text(encoding="utf-8"))
+            by_title = {o["title"]: o for o in disk_after}
+            self.assertIn("并发新增商品", by_title)               # 新增商品不被旧快照覆盖掉
+            self.assertEqual(by_title["商品A"]["price_cny"], 12.5)  # 并发新价格不被回滚
+            self.assertEqual(by_title["商品A"]["stock_kind"], "exact")  # 巡检库存结果正常合并
+            self.assertEqual(by_title["商品A"]["stock_qty"], 42)
+            m_after = json.loads((pathlib.Path(d) / "meta.json").read_text(encoding="utf-8"))
+            self.assertEqual(m_after["last_collect_iso"], "2026-12-25T23:59:00+08:00")
+
+    def test_store_stale_uses_stock_checked_and_defensive_keep(self):
+        o = base_offer(store.offer_id("s", "https://example.com/x", "T"), id=store.offer_id("s", "https://example.com/x", "T"),
+                       title="T", source="s", source_url="https://example.com/x", last_seen="2026-12-20",
+                       status="active", stock_kind="exact", stock_qty=50, stock_checked_at="2026-12-25T20:00:00+08:00")
+        merged, _ = store.upsert_offers([o], [], TODAY)
+        self.assertEqual(merged[0]["status"], "active")  # 今天刚核验到库存，不能因 last_seen 旧就判 stale
+        # 缺 first_seen 键的老数据不抛 KeyError
+        o2 = dict(o); o2.pop("first_seen", None)
+        inc = {k: v for k, v in o2.items() if k != "id"}
+        merged2, _ = store.upsert_offers([o2], [inc], TODAY)  # 不应抛异常
+
+    def test_guess_type_car_pool_and_google_ai_line_and_infer_duration(self):
+        sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "scripts"))
+        import adapters
+        self.assertEqual(adapters.guess_type("ChatGPT Plus 拼车车位 代充"), "shared_account")
+        self.assertEqual(adapters.guess_type("Gemini Ultra 20x 家庭组拼车"), "shared_account")
+        self.assertEqual(store.RISK_BY_TYPE["shared_account"], "high")
+        self.assertEqual(adapters.guess_line("Google AI Ultra 5x 代充"), "gemini")
+        self.assertEqual(store.infer_duration("XYAI ChatGPT Pro 天卡"), "天卡")
+        self.assertEqual(store.infer_duration("普通号", "质保最低 ... · 月卡 · 详情"), "月卡")
+        self.assertEqual(store.infer_duration("季度订阅 季卡"), "季卡")
+        self.assertEqual(store.infer_duration("无时间词商品", ""), "")
+
+        # stock_watch 回填 unknown 时长
+        o = base_offer("dur1", title="Claude Pro 月卡 成品", duration="unknown")
+        n, _ = self.sw.apply_observation(o, {"kind": "listed", "text": "源站在售·未标库存数", "source": "t"}, NOW, TODAY)
+        self.assertEqual(n["duration"], "月卡")
+
+        # 存量拼车/车位商品类型纠偏为合租高风险
+        o_car = base_offer("car1", title="ChatGPT Plus ｜ 拼车车位", deal_type="recharge", risk="medium")
+        nc, _ = self.sw.apply_observation(o_car, {"kind": "listed", "text": "源站在售·未标库存数", "source": "t"}, NOW, TODAY)
+        self.assertEqual(nc["deal_type"], "shared_account")
+        self.assertEqual(nc["risk"], "high")
 
 
 if __name__ == "__main__":

@@ -35,7 +35,7 @@ def guess_line(title):
     t = title.lower()
     # Round 5 授权扩展（超出逐字 brief）：中文别名 反重力→antigravity、别名 gpt→chatgpt。
     # Task 9 brief 批准扩展（沿用 Round 5 antigravity/gpt 先例）：codex→chatgpt（Codex 属 OpenAI）。
-    for key, kw in (("gemini", "gemini"), ("chatgpt", "chatgpt"), ("chatgpt", "gpt"), ("chatgpt", "codex"),
+    for key, kw in (("gemini", "gemini"), ("gemini", "google ai"), ("chatgpt", "chatgpt"), ("chatgpt", "gpt"), ("chatgpt", "codex"),
                     ("claude", "claude"), ("antigravity", "antigravity"), ("antigravity", "反重力"),
                     ("cursor", "cursor"), ("grok", "grok"), ("midjourney", "midjourney"), ("api_relay", "api")):
         if kw in t: return key
@@ -45,7 +45,7 @@ def guess_type(text):
     t = (text or "").lower()
     # Round 5 授权扩展：finished_account 增「母号」（团队版/企业版母号归成品账号）。
     for key, kws in (("finished_account", ("成品号", "成品", "独享号", "母号")),
-                     ("shared_account", ("合租", "共享")),
+                     ("shared_account", ("合租", "共享", "拼车", "车位", "家庭组")),
                      ("mirror_relay", ("镜像", "relay", "中转")),
                      ("recharge", ("直充", "代充", "充值")),
                      ("card_key", ("卡密", "卡券", "兑换码")),

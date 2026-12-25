@@ -50,6 +50,67 @@ def save_json(path, obj):
         json.dump(obj, f, ensure_ascii=False, indent=1)
     os.replace(tmp, path)
 
+def browse_url_for(o):
+    """为共享入口链接计算可选的「价格/套餐定位」辅助链接（不改动 source_url 与 id）。"""
+    src = o.get("source") or ""
+    raw_t = o.get("title") or ""
+    t = raw_t.lower()
+    if src == "xychai":
+        if "codex" in t:
+            sec = "codex"
+        elif "claude" in t:
+            sec = "claude"
+        elif "grok" in t:
+            sec = "grok"
+        elif "gemini" in t:
+            sec = "gemini"
+        elif "三合一" in raw_t or "bundle" in t:
+            sec = "bundle"
+        else:
+            sec = "chatgpt"
+        return f"https://www.xychatai.com/pricing#{sec}"
+    if src == "mygpt_gemini":
+        if "20x" in t:
+            aid = "gm-plan-ultra-20x"
+        elif "5x" in t:
+            aid = "gm-plan-ultra-5x"
+        elif "pro" in t:
+            aid = "gm-plan-pro"
+        else:
+            return ""
+        return f"https://my-gpt.net/gemini#{aid}"
+    if src == "mygpt_plans":
+        if "codex" in t:
+            return ""
+        return "https://my-gpt.net/plans#plan-options"
+    return ""
+
+
+def infer_duration(title, notes=""):
+    """从标题或原始备注推断商品时长标签（天卡/周卡/月卡/季卡/年卡），推断不出返回空串。"""
+    t_all = (title or "") + " " + (notes or "")
+    for word, lab in (("年卡", "年卡"), ("季卡", "季卡"), ("月卡", "月卡"), ("周卡", "周卡"),
+                      ("天卡", "天卡"), ("日卡", "天卡")):
+        if word in t_all:
+            return lab
+    tt = title or ""
+    m_day = re.search(r"(?<!保)(\d{1,3})\s*天", tt)
+    if m_day:
+        n = int(m_day.group(1))
+        if n >= 300: return "年卡"
+        if n >= 80: return "季卡"
+        if n >= 25: return "月卡"
+        if 4 <= n <= 10: return "周卡"
+        if 1 <= n <= 3: return "天卡"
+    m_mon = re.search(r"(?<!保)(\d{1,2})\s*个?月", tt)
+    if m_mon:
+        n = int(m_mon.group(1))
+        if n == 12: return "年卡"
+        if n == 3: return "季卡"
+        if n == 1: return "月卡"
+    return ""
+
+
 def upsert_offers(existing, incoming, today):
     by_id = {o["id"]: o for o in existing}
     changes = {"added": [], "price_changed": [], "revived": []}
@@ -63,22 +124,24 @@ def upsert_offers(existing, incoming, today):
             by_id[oid] = o
             changes["added"].append(oid)
         else:
-            if o["price_cny"] != raw["price_cny"]:
-                hist = o["price_history"]
-                if hist and hist[-1]["date"] == today:
+            if o.get("price_cny") != raw["price_cny"]:
+                hist = list(o.get("price_history") or [])
+                if hist and hist[-1].get("date") == today:
                     hist[-1]["price"] = raw["price_cny"]
                 else:
                     hist.append({"date": today, "price": raw["price_cny"]})
                 o["price_history"] = hist[-HISTORY_CAP:]
                 changes["price_changed"].append(oid)
-            keep = {k: o[k] for k in ("id", "first_seen", "price_history")}
+            keep = {k: o[k] for k in ("id", "first_seen", "price_history") if k in o}
             o.update(raw); o.update(keep)
+            if not o.get("first_seen"):
+                o["first_seen"] = today
+            if not o.get("price_history"):
+                o["price_history"] = [{"date": today, "price": raw["price_cny"]}]
             if o.get("unlisted"):
-                # 商家接口实锤下架（stock_watch 标记）的商品：聚合页缓存命中不得拉回主列表，
-                # 也不误记 revived；只能由 stock_watch 复查确认补货后清除 unlisted 复活
                 o["status"] = "archived"
             else:
-                if o["status"] != "active":
+                if o.get("status") != "active":
                     changes["revived"].append(oid)
                 o["status"] = "active"
             o["last_seen"] = today
@@ -87,7 +150,14 @@ def upsert_offers(existing, incoming, today):
         if o.get("unlisted"):
             o["status"] = "archived"
             continue
-        age = (t - date.fromisoformat(o["last_seen"])).days
+        last_s = str(o.get("last_seen") or today)[:10]
+        sc = str(o.get("stock_checked_at") or "")[:10]
+        if len(sc) == 10 and sc[4] == "-" and sc[7] == "-":
+            last_s = max(last_s, sc)
+        try:
+            age = (t - date.fromisoformat(last_s)).days
+        except ValueError:
+            age = 0
         o["status"] = "archived" if age >= ARCHIVE_DAYS else "stale" if age >= STALE_DAYS else "active"
     for k in changes:
         changes[k] = list(dict.fromkeys(changes[k]))

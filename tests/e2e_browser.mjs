@@ -584,6 +584,179 @@ async function main() {
   assert(anchorOk, "点击分类索引锚点后标题落在吸顶栏下方可见区域");
   console.log("[PASS] J. 分类索引锚点跳转不被吸顶导航遮挡");
 
+  // ================= K. Pro 新功能：收藏、复制 Toast、URL 分享、快捷键、现价旗标 =================
+  try {
+    await cdp.send("Browser.grantPermissions", { origin: new URL(baseUrl).origin, permissions: ["clipboardReadWrite", "clipboardSanitizedWrite"] });
+  } catch { /* 不支持时走 execCommand 后备复制 */ }
+
+  await ev(`(() => { localStorage.removeItem('aym_fav_v1'); localStorage.setItem('aym_theme', 'light'); localStorage.setItem('aym_view', 'grid'); })()`);
+  await goto("");
+
+  // K1. 巡检动态折叠条（有数据时真实点击展开/收起）
+  const hasPulse = await ev(`Boolean(document.querySelector('.pulse-bar'))`);
+  if (hasPulse) {
+    await realClick(".pulse-bar summary");
+    const openInfo = await ev(`({ open: document.querySelector('.pulse-bar').open, items: document.querySelectorAll('.pulse-list li').length })`);
+    assert(openInfo.open && openInfo.items >= 1, "点击动态条 summary 后展开并显示事件列表: " + JSON.stringify(openInfo));
+  }
+
+  // K2. 收藏星真实鼠标点击 → 星标变实心、不误触发已看 → 只看收藏过滤 → 刷新记忆
+  const favId = await ev(`(() => {
+    const cs = Array.from(document.querySelectorAll('#list .card'));
+    const diffCard = cs.find(c => c.querySelector('.price-diff')) || cs[0];
+    return diffCard.dataset.id;
+  })()`);
+  await realClick(`#list .card[data-id="${favId}"] [data-fav-btn]`);
+  await sleep(120);
+  const favState = await ev(`(() => {
+    const card = document.querySelector('#list .card[data-id="${favId}"]');
+    const btn = card.querySelector('.fav-btn');
+    return {
+      isFav: btn.classList.contains('is-fav'),
+      pressed: btn.getAttribute('aria-pressed'),
+      notMarkedSeen: !card.classList.contains('is-seen'),
+      ls: localStorage.getItem('aym_fav_v1') || '',
+    };
+  })()`);
+  assert(favState.isFav && favState.pressed === "true" && favState.ls.includes(favId), "点击星标后收藏状态与本地存储更新: " + JSON.stringify(favState));
+  assert(favState.notMarkedSeen, "点收藏星不应把卡片误标成已看过");
+
+  await ev(`document.getElementById('fav-only').click()`);
+  await sleep(80);
+  const favOnlyRes = await ev(`({ n: document.querySelectorAll('#list .card').length, ids: Array.from(document.querySelectorAll('#list .card')).map(c => c.dataset.id) })`);
+  assert(favOnlyRes.n === 1 && favOnlyRes.ids[0] === favId, "勾选只看收藏只显示收藏的 1 张卡片: " + JSON.stringify(favOnlyRes));
+
+  await goto(""); // 重新加载验证持久化（favOnly 默认不持久化，进站默认看全部）
+  const afterFavReload = await ev(`(() => {
+    const card = document.querySelector('#list .card[data-id="${favId}"]');
+    return { favOnlyChecked: document.getElementById('fav-only').checked, stillFav: card ? card.querySelector('.fav-btn').classList.contains('is-fav') : false };
+  })()`);
+  assert(!afterFavReload.favOnlyChecked && afterFavReload.stillFav, "刷新后收藏仍在且默认不勾只看收藏: " + JSON.stringify(afterFavReload));
+
+  // K3. 复制商品标题 → Toast 弹出 + 剪贴板真实内容正确
+  const expectedTitle = await ev(`document.querySelector('#list .card[data-id="${favId}"] .title').textContent.trim()`);
+  await realClick(`#list .card[data-id="${favId}"] [data-copy-btn]`);
+  await sleep(200);
+  const copyState = await ev(`(async () => {
+    const t = document.getElementById('toast');
+    let clip = '';
+    try { clip = await navigator.clipboard.readText(); } catch {}
+    return { toastVisible: !t.hidden && getComputedStyle(t).opacity !== '0', toastText: t.textContent, clip, btnCopied: Boolean(document.querySelector('.btn-copy.copied')) };
+  })()`);
+  assert(copyState.toastVisible && copyState.toastText.includes("已复制"), "点击复制后 Toast 立即弹出反馈: " + JSON.stringify(copyState));
+  if (copyState.clip) assert(copyState.clip === expectedTitle, `剪贴板内容精确等于商品标题（${copyState.clip}）`);
+
+  // K4. 源站现价不一致旗标真实展示（找一条有 price_diff 的报价验证）
+  const diffOffer = rawOffers.find(o => o.live_price !== null && o.live_price !== undefined && Math.abs(o.live_price - o.price_cny) >= 0.01);
+  if (diffOffer) {
+    const diffCardRes = await ev(`(() => {
+      const q = document.getElementById('q');
+      q.value = ${JSON.stringify(diffOffer.title)};
+      q.dispatchEvent(new Event('input', { bubbles: true }));
+      const c = document.querySelector('#list .card[data-id="${diffOffer.id}"]');
+      const flag = c ? c.querySelector('.price-flag.price-diff') : null;
+      const r = c ? { found: true, flagText: flag ? flag.textContent.trim() : '', visible: flag ? flag.getBoundingClientRect().width > 20 : false } : { found: false };
+      q.value = ''; q.dispatchEvent(new Event('input', { bubbles: true }));
+      return r;
+    })()`);
+    assert(diffCardRes.found && diffCardRes.visible && diffCardRes.flagText.includes("现价"), "源站现价与挂牌不符时卡片亮出现价警示旗标: " + JSON.stringify(diffCardRes));
+  }
+
+  // K5. URL 参数同步与分享按钮 + 直接访问带筛选链接还原状态
+  await ev(`document.querySelector('[data-sort="price_asc"]').click()`);
+  const urlSort = await ev(`new URLSearchParams(location.search).get('sort')`);
+  assert(urlSort === "price_asc", "排序变更同步写入 URL query 参数");
+
+  await realClick("#share-view");
+  await sleep(150);
+  const shareToast = await ev(`({ text: document.getElementById('toast').textContent, vis: !document.getElementById('toast').hidden })`);
+  assert(shareToast.vis && shareToast.text.includes("筛选链接"), "点击分享筛选按钮复制链接并弹出提示");
+
+  await goto("?sort=price_desc&band=le50");
+  const urlLoad = await ev(`(() => {
+    const cards = Array.from(document.querySelectorAll('#list .card'));
+    const nums = cards.map(c => { const t = c.querySelector('.price').childNodes[0].textContent.trim(); return t === '免费' ? 0 : parseFloat(t.replace('¥', '')); });
+    return { sortVal: document.getElementById('sort').value, bandVal: document.getElementById('band').value, nums,
+      pressed: document.querySelector('[data-sort="price_desc"]').getAttribute('aria-pressed') };
+  })()`);
+  assert(urlLoad.sortVal === "price_desc" && urlLoad.bandVal === "le50" && urlLoad.pressed === "true", "直接打开带筛选参数的 URL 还原排序和筛选控件: " + JSON.stringify(urlLoad));
+  assert(urlLoad.nums.every(n => n <= 50) && urlLoad.nums.every((v, i, a) => i === 0 || a[i - 1] >= v), "URL 筛选的价格区间和降序结果真实正确");
+
+  // K6. 键盘 '/' 聚焦搜索框，'Escape' 清空搜索
+  await ev(`document.activeElement && document.activeElement.blur()`);
+  await cdp.send("Input.dispatchKeyEvent", { type: "keyDown", key: "/", code: "Slash", windowsVirtualKeyCode: 191 });
+  await cdp.send("Input.dispatchKeyEvent", { type: "keyUp", key: "/", code: "Slash", windowsVirtualKeyCode: 191 });
+  await sleep(100);
+  assert(await ev(`document.activeElement && document.activeElement.id`) === "q", "按 '/' 键聚焦搜索框");
+
+  await ev(`(() => { const q = document.getElementById('q'); q.focus(); q.value = 'plus'; q.dispatchEvent(new Event('input', { bubbles: true })); })()`);
+  await cdp.send("Input.dispatchKeyEvent", { type: "keyDown", key: "Escape", code: "Escape", windowsVirtualKeyCode: 27 });
+  await cdp.send("Input.dispatchKeyEvent", { type: "keyUp", key: "Escape", code: "Escape", windowsVirtualKeyCode: 27 });
+  await sleep(100);
+  assert(await ev(`document.getElementById('q').value`) === "", "搜索框内按 Escape 清空关键词");
+
+  // 组合展示截图：展开动态条 + 星标收藏 + 现价旗标 + Toast 同框
+  await goto("");
+  await ev(`(() => {
+    const pb = document.querySelector('.pulse-bar');
+    if (pb) pb.open = true;
+    const cs = Array.from(document.querySelectorAll('#list .card'));
+    const dc = cs.find(c => c.querySelector('.price-diff'));
+    if (dc) dc.scrollIntoView({ block: 'center', behavior: 'instant' });
+    else window.scrollTo(0, document.getElementById('list').getBoundingClientRect().top + window.scrollY - 90);
+  })()`);
+  await sleep(150);
+  await ev(`document.querySelector('#list .card[data-id="${favId}"] [data-copy-btn]').click()`);
+  await sleep(120);
+  await shot("09-pro-features.png");
+  await ev(`localStorage.removeItem('aym_fav_v1')`);
+  console.log("[PASS] K. 收藏星与只看收藏/持久化、复制标题 Toast 与剪贴板、URL 筛选同步与还原、快捷键、现价旗标、动态条全部通过");
+
+  // ================= L. 审计修复回归：死锚点、脏 URL 参数、popstate、断网+隐藏已看 =================
+  await setViewport(1440, 980, false);
+  await ev(`localStorage.removeItem('aym_seen_v1'); localStorage.setItem('aym_hide_seen', '0')`);
+  await goto("about.html");
+  const aboutCatHref = await ev(`(() => {
+    const a = Array.from(document.querySelectorAll('.site-nav a')).find(x => x.textContent.trim() === '分类索引');
+    return a ? a.getAttribute('href') : null;
+  })()`);
+  assert(aboutCatHref === "index.html#categories", "about 页分类索引链接指向首页分类区而非死锚点: " + aboutCatHref);
+  await goto("sources.html");
+  assert(await ev(`document.querySelector('.site-nav a[href="index.html#categories"]') !== null`), "sources 页分类索引链接正确");
+
+  await goto("?line=foobar");
+  await sleep(200);
+  const dirtyParam = await ev(`({ lineVal: document.getElementById('line').value, n: document.querySelectorAll('#list .card').length })`);
+  assert(dirtyParam.lineVal === "" && dirtyParam.n > 0, "非法 URL 参数 line=foobar 被白名单忽略，下拉框不空白且不筛空: " + JSON.stringify(dirtyParam));
+
+  // popstate 回退不被 replaceState 篡改 URL
+  await ev(`(() => { history.pushState({}, '', '?band=le10'); window.dispatchEvent(new PopStateEvent('popstate')); })()`);
+  await sleep(120);
+  const popRes = await ev(`({ search: location.search, bandVal: document.getElementById('band').value })`);
+  assert(popRes.search === "?band=le10" && popRes.bandVal === "le10", "popstate 回退后 URL 不被旧筛选参数覆盖: " + JSON.stringify(popRes));
+
+  // 断网 + 开启隐藏已看：静态首屏完整保留，重置筛选也不会清空
+  await ev(`(() => {
+    localStorage.setItem('aym_hide_seen', '1');
+    const c = document.querySelector('#list .card');
+    if (c) localStorage.setItem('aym_seen_v1', JSON.stringify({ [c.dataset.id]: Date.now() }));
+  })()`);
+  await cdp.send("Network.setBlockedURLs", { urls: ["*data/offers.json*"] });
+  await goto("");
+  await sleep(200);
+  const offlineState = await ev(`({
+    cards: document.querySelectorAll('#list .card').length,
+    countText: document.getElementById('count').textContent,
+  })`);
+  assert(offlineState.cards === 30 && offlineState.countText.includes("静态首屏 30"), "数据接口被拦截失败时静态首屏 30 条完整保留（不被隐藏已看清空）: " + JSON.stringify(offlineState));
+  await ev(`document.getElementById('reset-filters').click()`);
+  await sleep(80);
+  assert(await ev(`document.querySelectorAll('#list .card').length`) === 30, "断网失败态点击重置筛选也不会清空静态首屏");
+  await cdp.send("Network.setBlockedURLs", { urls: [] });
+  await ev(`(() => { localStorage.setItem('aym_hide_seen', '0'); localStorage.removeItem('aym_seen_v1'); })()`);
+  await goto("");
+  console.log("[PASS] L. 非首页死锚点修复、脏 URL 白名单、popstate URL 不改写、断网+隐藏已看保护首屏全部通过");
+
   // 深色移动端补一张验证暗色卡片可读性（桌面视口恢复）
   await setViewport(1440, 980, false);
   await ev(`localStorage.clear()`);

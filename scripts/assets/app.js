@@ -1,7 +1,7 @@
 // AI 羊毛站前端：纯 vanilla JS（ES module），无框架、无 CDN。
 // 页面由 build.py 生成首屏 PAGE_SIZE 条服务端卡片；本模块负责主题、视图、筛选/排序、
 // 「查看更多」增量追加（不重绘已有卡片）、已看标记（localStorage）与分类页锁定维度。
-import { applyFilters, sortOffers, PAGE_SIZE, applySeenFilter } from "./filter.js";
+import { applyFilters, sortOffers, PAGE_SIZE, applySeenFilter, applyFavFilter } from "./filter.js";
 
 // 徽章标签与 scripts/store.py 逐字一致
 const LINE_LABELS = { gemini: "Gemini", chatgpt: "ChatGPT", claude: "Claude",
@@ -20,9 +20,14 @@ const K_THEME = "aym_theme";
 const K_VIEW = "aym_view";
 const K_SEEN = "aym_seen_v1";
 const K_HIDE_SEEN = "aym_hide_seen";
+const K_FAV = "aym_fav_v1";
 const SORT_KEYS = ["updated", "price_asc", "price_desc", "free_first"];
+const RISK_VALUES = ["low", "medium", "high"];
+const BAND_VALUES = ["free", "le10", "le50", "le100", "gt100"];
 
 const EXT_SVG = '<svg class="ico" viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 13L13 7M8 7h5v5"/></svg>';
+const STAR_SVG = '<svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M10 2.8l2.2 4.5 4.9.7-3.5 3.5.8 4.9L10 14.1l-4.4 2.3.8-4.9-3.5-3.5 4.9-.7L10 2.8z"/></svg>';
+const COPY_SVG = '<svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="6.5" width="10" height="10" rx="2"/><path d="M13.5 6.5V4.8a2 2 0 0 0-2-2H4.8a2 2 0 0 0-2 2v6.7a2 2 0 0 0 2 2h1.7"/></svg>';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g,
@@ -110,6 +115,31 @@ function stockRowHtml(o) {
   return `<div class="stock-row ${cls}" title="${esc(titleRaw)}"><span class="stock-main">${esc(main)}</span><span class="stock-sub">${esc(sub)}</span></div>`;
 }
 
+function posNum(p) {
+  if (p === null || p === undefined || p === "" || typeof p === "boolean") return null;
+  const f = Number(p);
+  if (!Number.isFinite(f) || f <= 0) return null;
+  return Math.round(f * 100) / 100;
+}
+const money2 = p => "¥" + Number(p).toFixed(2);
+
+function priceFlagHtml(o) {
+  const orig = posNum(o.price_cny);
+  const lp = posNum(o.live_price);
+  const pp = posNum(o.price_prev);
+  if (lp !== null && orig !== null && Math.round(Math.abs(lp - orig) * 100) / 100 >= 0.01) {
+    const title = `源站当前售价 ${money2(lp)}，列表挂牌 ${money2(orig)}`;
+    return `<span class="price-flag price-diff" title="${esc(title)}">现价 ${money2(lp)}</span>`;
+  }
+  if (lp !== null && pp !== null && lp !== pp) {
+    let cls, label, title;
+    if (lp < pp) { cls = "price-drop"; label = "源站降价"; title = `源站价 ${money2(pp)} 降至 ${money2(lp)}`; }
+    else { cls = "price-rise"; label = "源站涨价"; title = `源站价 ${money2(pp)} 涨至 ${money2(lp)}`; }
+    return `<span class="price-flag ${cls}" title="${esc(title)}">${esc(label)}</span>`;
+  }
+  return "";
+}
+
 function card(o, sourceNames = {}) {
   let cls = "card";
   if (o.status === "stale") cls += " stale";
@@ -123,7 +153,7 @@ function card(o, sourceNames = {}) {
   if (o.status === "stale") badges.push('<span class="badge stale">疑似下架</span>');
   if (o.status === "archived") badges.push('<span class="badge archived">已归档</span>');
 
-  const pn = o.price_note || "";
+  const pn = (o.price_note || "") || (o.source === "aiapiprice" ? "最低档价" : "");
   const pnHtml = pn ? ` <span class="price-note">${esc(pn)}</span>` : "";
   const pr = o.price_cny ?? 0;
   const pcls = pr === 0 ? "price free" : "price";
@@ -157,16 +187,24 @@ function card(o, sourceNames = {}) {
   const cta = url
     ? `<a class="btn-go" href="${esc(url)}" target="_blank" rel="noopener noreferrer">去源站${EXT_SVG}</a>`
     : '<span class="btn-go disabled">暂无链接</span>';
+  const bu = safeUrl(o.browse_url);
+  const browseHtml = bu ? `<a class="src-browse" href="${esc(bu)}" target="_blank" rel="noopener noreferrer">定位套餐</a>` : "";
+
+  const flagHtml = priceFlagHtml(o);
+  const copyBtn = `<button type="button" class="btn-copy" data-copy-btn aria-label="复制商品标题" title="复制商品标题，去源站后粘贴搜索">${COPY_SVG}</button>`;
 
   return `<article class="${cls}" data-id="${esc(o.id ?? "")}">` +
-    `<div class="card-top"><div class="badges">${badges.join("")}</div><span class="badge seen-badge" hidden>已看过</span></div>` +
+    `<div class="card-top"><div class="badges">${badges.join("")}</div>` +
+    `<div class="top-actions"><span class="badge seen-badge" hidden>已看过</span>` +
+    `<button type="button" class="fav-btn" data-fav-btn aria-pressed="false" aria-label="收藏此报价" title="收藏此报价">${STAR_SVG}</button>` +
+    `</div></div>` +
     `<h3 class="title">${titleHtml}</h3>` +
-    `<p class="${pcls}">${esc(priceText(pr))}${pnHtml}</p>` +
+    `<div class="price-line"><p class="${pcls}">${esc(priceText(pr))}${pnHtml}</p>${flagHtml}</div>` +
     `${stockRowHtml(o)}${delistHtml}` +
     `<ul class="meta">${metaHtml}</ul>` +
     `${tagsHtml}${notesHtml}${riskHtml}` +
-    `<div class="card-foot"><span class="src">来源：${srcHtml}</span>` +
-    `<div class="foot-right"><span class="updated muted">${esc(o.last_seen || "")} 更新</span>${cta}</div></div></article>`;
+    `<div class="card-foot"><span class="src"><span class="src-name">来源：${srcHtml}</span>${browseHtml}</span>` +
+    `<div class="foot-right">${copyBtn}${cta}</div></div></article>`;
 }
 
 /* ================= 已看存储 ================= */
@@ -180,6 +218,63 @@ function loadSeen() {
 }
 
 let seenMap = loadSeen();
+
+function loadFavs() {
+  try {
+    const raw = lsGet(K_FAV);
+    if (!raw) return {};
+    const obj = JSON.parse(raw);
+    return (obj && typeof obj === "object" && !Array.isArray(obj)) ? obj : {};
+  } catch { return {}; }
+}
+
+let favMap = loadFavs();
+function saveFavs() { lsSet(K_FAV, JSON.stringify(favMap)); }
+
+/* ---------- Toast 与剪贴板 ---------- */
+let toastTimer = null;
+let toastHideTimer = null;
+function showToast(msg) {
+  const t = $("toast");
+  if (!t) return;
+  if (toastTimer) clearTimeout(toastTimer);
+  if (toastHideTimer) clearTimeout(toastHideTimer);
+  t.textContent = msg;
+  t.hidden = false;
+  t.classList.add("show");
+  toastTimer = setTimeout(() => {
+    t.classList.remove("show");
+    toastHideTimer = setTimeout(() => { t.hidden = true; }, 200);
+  }, 2300);
+}
+
+async function copyText(text) {
+  if (!text) return false;
+  try {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+  } catch { /* 权限拒绝时走后备方案 */ }
+  try {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    const ok = document.execCommand("copy");
+    document.body.removeChild(ta);
+    return Boolean(ok);
+  } catch { return false; }
+}
+
+function flashCopied(btn) {
+  if (!btn) return;
+  btn.classList.add("copied");
+  setTimeout(() => { btn.classList.remove("copied"); }, 1600);
+}
 
 function saveSeen() {
   // 防止无限膨胀：超过 8000 条时按时间戳保留最近 6000 条
@@ -221,6 +316,7 @@ function initList() {
   const qEl = $("q"), lineEl = $("line"), typeEl = $("type"), riskEl = $("risk"),
     bandEl = $("band"), sortEl = $("sort"), archivedEl = $("archived");
   const hideSeenEl = $("hide-seen"), clearSeenBtn = $("clear-seen"), resetBtn = $("reset-filters");
+  const favOnlyEl = $("fav-only"), shareBtn = $("share-view");
   const loadBar = $("load-more-bar"), loadBtn = $("load-more"), loadStatus = $("load-status");
 
   const lockedLine = document.body.dataset.line || "";
@@ -243,12 +339,17 @@ function initList() {
     verified: false,
     showArchived: archivedEl ? archivedEl.checked : false,
     hideSeen: lsGet(K_HIDE_SEEN) === "1",
+    favOnly: false,
   };
   let sortKey = "updated";
   let limit = PAGE_SIZE;
   let offers = [];
   let loaded = false;
   let fetchFailed = false;
+  let loading = false;
+  let lastLoadAt = Date.now();
+  let pendingUrlApply = false;
+  let pendingHideSeen = state.hideSeen;
 
   function applyViewMode() {
     listEl.classList.toggle("view-list", viewMode === "list");
@@ -286,6 +387,35 @@ function initList() {
     el.textContent = `库存最近巡检 ${rel}`;
   }
 
+  function syncCardFav(el) {
+    const btn = el.querySelector(".fav-btn");
+    if (!btn) return;
+    const on = Object.prototype.hasOwnProperty.call(favMap, el.dataset.id);
+    btn.classList.toggle("is-fav", on);
+    btn.setAttribute("aria-pressed", String(on));
+    btn.title = on ? "取消收藏" : "收藏此报价";
+  }
+
+  function applyFavToDom(root = listEl) {
+    root.querySelectorAll(".card[data-id]").forEach(syncCardFav);
+  }
+
+  function toggleFav(id) {
+    if (!id) return;
+    const next = Object.assign({}, favMap);
+    if (Object.prototype.hasOwnProperty.call(next, id)) delete next[id];
+    else next[id] = Date.now();
+    favMap = next;
+    saveFavs();
+    if (state.favOnly) {
+      renderSlice();
+      return;
+    }
+    listEl.querySelectorAll(".card[data-id]").forEach(el => {
+      if (el.dataset.id === id) syncCardFav(el);
+    });
+  }
+
   function updateClearSeenUI() {
     if (!clearSeenBtn) return;
     const n = Object.keys(seenMap).length;
@@ -305,22 +435,67 @@ function initList() {
     };
     const filtered = applyFilters(offers, f);
     const sorted = sortOffers(filtered, sortKey);
-    return applySeenFilter(sorted, seenMap, state.hideSeen);
+    return applyFavFilter(applySeenFilter(sorted, seenMap, state.hideSeen), favMap, state.favOnly);
   }
 
   function isFilterActive() {
     return Boolean(
       state.q || (!lockedLine && state.line) || (!lockedType && state.type) ||
       state.risk || state.band || state.verified || state.showArchived ||
-      state.hideSeen || sortKey !== "updated"
+      state.hideSeen || state.favOnly || sortKey !== "updated"
     );
+  }
+
+  function syncUrl() {
+    try {
+      const sp = new URLSearchParams();
+      if (state.q.trim()) sp.set("q", state.q.trim());
+      if (!lockedLine && state.line) sp.set("line", state.line);
+      if (!lockedType && state.type) sp.set("type", state.type);
+      if (state.risk) sp.set("risk", state.risk);
+      if (state.band) sp.set("band", state.band);
+      if (state.verified) sp.set("verified", "1");
+      if (sortKey !== "updated") sp.set("sort", sortKey);
+      const qs = sp.toString();
+      const next = window.location.pathname + (qs ? "?" + qs : "") + window.location.hash;
+      window.history.replaceState(null, "", next);
+    } catch { /* 某些隐私模式下 replaceState 受限则忽略 */ }
+  }
+
+  function readUrlState() {
+    const sp = new URLSearchParams(window.location.search);
+    const optVals = sel => new Set(sel && sel.options ? Array.from(sel.options).map(o => o.value).filter(Boolean) : []);
+    const lineVals = optVals(lineEl), typeVals = optVals(typeEl);
+    const qParam = sp.get("q");
+    const lineParam = sp.get("line");
+    const typeParam = sp.get("type");
+    const riskParam = sp.get("risk");
+    const bandParam = sp.get("band");
+    const sortParam = sp.get("sort");
+    // 覆盖式读取：缺省或非法参数重置为默认值，防止脏参数把下拉框变成空白
+    state.q = qParam || "";
+    state.line = lockedLine || (lineParam && lineVals.has(lineParam) ? lineParam : "");
+    state.type = lockedType || (typeParam && typeVals.has(typeParam) ? typeParam : "");
+    state.risk = RISK_VALUES.includes(riskParam) ? riskParam : "";
+    state.band = BAND_VALUES.includes(bandParam) ? bandParam : "";
+    state.verified = sp.get("verified") === "1";
+    sortKey = SORT_KEYS.includes(sortParam) ? sortParam : "updated";
+    if (qEl) qEl.value = state.q;
+    if (lineEl && !lockedLine) lineEl.value = state.line;
+    if (typeEl && !lockedType) typeEl.value = state.type;
+    if (riskEl) riskEl.value = state.risk;
+    if (bandEl) bandEl.value = state.band;
+    if (sortEl) sortEl.value = sortKey;
+    return Boolean(state.q || (!lockedLine && state.line) || (!lockedType && state.type) ||
+                   state.risk || state.band || state.verified || sortKey !== "updated");
   }
 
   function updateChrome(totalFiltered) {
     const shown = Math.min(limit, totalFiltered);
     if (countEl) {
       if (fetchFailed) {
-        countEl.textContent = "数据加载失败，当前显示静态首屏（在线筛选暂不可用）";
+        const staticCount = listEl.querySelectorAll(".card").length;
+        countEl.textContent = `数据加载失败，当前保留静态首屏 ${staticCount} 条（在线筛选暂不可用）`;
       } else if (totalFiltered === 0) {
         countEl.textContent = "共 0 条符合条件的报价";
       } else {
@@ -377,10 +552,11 @@ function initList() {
   }
 
   // 筛选/排序变化：整段替换为前 limit 条（默认 30 条）
-  function renderFull() {
+  function renderFull(updateUrl = true) {
     if (fetchFailed) return;
     limit = PAGE_SIZE;
     renderSlice();
+    if (updateUrl) syncUrl();
   }
 
   // 保持当前 limit 渲染（用于隐藏已看、清除已看、跨标签页同步）
@@ -390,6 +566,7 @@ function initList() {
     const slice = filtered.slice(0, limit);
     listEl.innerHTML = slice.length ? slice.map(o => card(o, sourceNames)).join("") : emptyHtml();
     applySeenToDom();
+    applyFavToDom();
     updateClearSeenUI();
     updateChrome(filtered.length);
   }
@@ -435,9 +612,16 @@ function initList() {
     state.showArchived = false; if (archivedEl) archivedEl.checked = false;
     state.hideSeen = false;
     if (hideSeenEl) hideSeenEl.checked = false;
+    state.favOnly = false;
+    if (favOnlyEl) favOnlyEl.checked = false;
     lsSet(K_HIDE_SEEN, "0");
     sortKey = "updated";
     if (sortEl) sortEl.value = "updated";
+    if (fetchFailed) {
+      updateChrome(0);
+      if (resetBtn) resetBtn.hidden = true;
+      return;
+    }
     renderFull();
   }
 
@@ -460,6 +644,36 @@ function initList() {
       renderFull();
     });
   }
+  if (favOnlyEl) {
+    favOnlyEl.checked = false;
+    favOnlyEl.addEventListener("change", () => {
+      state.favOnly = favOnlyEl.checked;
+      renderFull();
+    });
+  }
+  if (shareBtn) {
+    shareBtn.addEventListener("click", async () => {
+      syncUrl();
+      const ok = await copyText(window.location.href);
+      flashCopied(shareBtn);
+      showToast(ok ? "已复制筛选链接，朋友打开即可看到相同的筛选结果" : "复制失败，请直接复制浏览器地址栏链接");
+    });
+  }
+  document.addEventListener("keydown", ev => {
+    const t = ev.target;
+    const tag = t && t.tagName ? String(t.tagName).toUpperCase() : "";
+    const typing = tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || Boolean(t && t.isContentEditable);
+    if (ev.key === "/" && !typing && !ev.ctrlKey && !ev.metaKey && !ev.altKey && qEl) {
+      ev.preventDefault();
+      qEl.focus();
+      if (typeof qEl.select === "function") qEl.select();
+    } else if (ev.key === "Escape" && qEl && ev.target === qEl && qEl.value) {
+      qEl.value = "";
+      state.q = "";
+      renderFull();
+    }
+  });
+
   if (clearSeenBtn) {
     clearSeenBtn.addEventListener("click", () => {
       seenMap = {};
@@ -473,10 +687,29 @@ function initList() {
   if (loadBtn) loadBtn.addEventListener("click", loadMore);
   if (resetBtn) resetBtn.addEventListener("click", resetFilters);
 
-  // 点过的卡片：事件委托拦截卡内任何链接点击，立即在本地标记
+  // 卡片内按钮优先处理（收藏星 / 复制标题），其余源站链接点击标记为已看
   listEl.addEventListener("click", ev => {
     const target = ev.target instanceof Element ? ev.target : null;
     if (!target) return;
+    const favBtn = target.closest("[data-fav-btn]");
+    if (favBtn && listEl.contains(favBtn)) {
+      ev.preventDefault();
+      const cardEl = favBtn.closest(".card[data-id]");
+      if (cardEl) toggleFav(cardEl.dataset.id);
+      return;
+    }
+    const copyBtn = target.closest("[data-copy-btn]");
+    if (copyBtn && listEl.contains(copyBtn)) {
+      ev.preventDefault();
+      const cardEl = copyBtn.closest(".card[data-id]");
+      const titleEl = cardEl ? cardEl.querySelector(".title") : null;
+      const text = titleEl ? titleEl.textContent.trim() : "";
+      copyText(text).then(ok => {
+        if (ok) flashCopied(copyBtn);
+        showToast(ok ? `已复制「${text.length > 22 ? text.slice(0, 22) + "…" : text}」，去源站粘贴搜索即可` : "复制失败，请手动选中标题复制");
+      });
+      return;
+    }
     const a = target.closest("a");
     if (!a) return;
     const cardEl = a.closest(".card[data-id]");
@@ -537,8 +770,14 @@ function initList() {
       seenMap = loadSeen();
       if (state.hideSeen) renderSlice();
       else { applySeenToDom(); updateClearSeenUI(); }
-    } else if (ev.key === K_THEME) {
-      applyTheme(getThemeMode(), false);
+    } else if (ev.key === K_FAV) {
+      favMap = loadFavs();
+      if (state.favOnly) renderSlice();
+      else applyFavToDom();
+    } else if (ev.key === K_HIDE_SEEN) {
+      state.hideSeen = lsGet(K_HIDE_SEEN) === "1";
+      if (hideSeenEl) hideSeenEl.checked = state.hideSeen;
+      if (loaded && !fetchFailed) renderFull(false);
     } else if (ev.key === K_VIEW) {
       viewMode = lsGet(K_VIEW) === "list" ? "list" : "grid";
       applyViewMode();
@@ -547,22 +786,35 @@ function initList() {
   window.addEventListener("pageshow", ev => {
     if (ev.persisted) {
       seenMap = loadSeen();
-      if (state.hideSeen && loaded) renderSlice();
-      else { applySeenToDom(); updateClearSeenUI(); }
+      favMap = loadFavs();
+      updateStockFreshness();
+      const stalePage = Date.now() - lastLoadAt > 30 * 60 * 1000;
+      if (stalePage && loaded && !fetchFailed) {
+        load();
+      } else if (state.hideSeen && loaded) {
+        renderSlice();
+      } else {
+        applySeenToDom(); applyFavToDom(); updateClearSeenUI();
+      }
     }
   });
+  window.addEventListener("popstate", () => {
+    readUrlState();
+    if (loaded && !fetchFailed) renderFull(false);  // 回退历史时不改写 URL
+  });
 
-  /* ---------- 初始同步：不重绘服务端首屏 ---------- */
+  /* ---------- 初始同步：不重绘服务端首屏（除非 URL 自带筛选参数） ---------- */
   applyViewMode();
   applySeenToDom();
+  applyFavToDom();
   updateClearSeenUI();
+  pendingUrlApply = readUrlState();
 
-  // 若之前开启了「隐藏已看」，先把静态卡片中的已看项去掉
-  if (state.hideSeen) {
-    listEl.querySelectorAll(".card.is-seen").forEach(el => el.remove());
-  }
+  // 不在 fetch 前删除静态卡片：若网络失败则完整保留静态首屏；加载成功后再按 hideSeen 过滤渲染
 
   async function load() {
+    if (loading) return;
+    loading = true;
     // 分类页使用 data-prefix="../"，避免请求 /c/data/offers.json 产生 404
     const url = pagePrefix + "data/offers.json";
     try {
@@ -572,15 +824,25 @@ function initList() {
       if (!Array.isArray(data)) throw new Error("bad payload");
       offers = data;
       loaded = true;
+      lastLoadAt = Date.now();
       updateStockFreshness();
+      if (pendingUrlApply || pendingHideSeen) {
+        pendingUrlApply = false;
+        pendingHideSeen = false;
+        renderFull(false);
+        return;
+      }
       const filtered = getFilteredSorted();
       const slice = filtered.slice(0, limit);
-      const domIds = Array.from(listEl.querySelectorAll(".card")).map(el => el.dataset.id);
+      const domCards = Array.from(listEl.querySelectorAll(".card"));
+      const domIds = domCards.map(el => el.dataset.id);
+      // 不仅 id 顺序一致，卡片内容（库存/现价/收藏星/角标）也完全一致时才跳过重绘，避免数据更新不刷新
       const sameAsServer = !state.hideSeen && domIds.length === slice.length &&
-        slice.every((o, i) => String(o.id) === domIds[i]);
+        slice.every((o, i) => String(o.id) === domIds[i] && card(o, sourceNames) === domCards[i].outerHTML);
       if (sameAsServer) {
-        // 服务端首屏与当前状态完全一致：只补已看标记和计数，不重写 DOM（零闪屏）
+        // 服务端首屏与当前状态完全一致：只补已看/收藏标记和计数，不重写 DOM（零闪屏）
         applySeenToDom();
+        applyFavToDom();
         updateClearSeenUI();
         updateChrome(filtered.length);
       } else {
@@ -589,6 +851,8 @@ function initList() {
     } catch {
       fetchFailed = true;
       updateChrome(0);
+    } finally {
+      loading = false;
     }
   }
 
@@ -597,6 +861,13 @@ function initList() {
 
 function init() {
   applyTheme(getThemeMode(), false);
+  // 全局（含非列表页）同步主题跨标签页与后退 bfcache 恢复
+  window.addEventListener("storage", ev => {
+    if (ev.key === K_THEME) applyTheme(getThemeMode(), false);
+  });
+  window.addEventListener("pageshow", ev => {
+    if (ev.persisted) applyTheme(getThemeMode(), false);
+  });
   // 非列表页主题按钮（列表页已在 document 委托中处理，这里不重复绑定）
   if (!$("list")) {
     document.addEventListener("click", ev => {

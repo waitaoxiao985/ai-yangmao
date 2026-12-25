@@ -49,6 +49,16 @@ SEARCH_SVG = (
     'stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">'
     '<circle cx="9" cy="9" r="5.5"/><path d="M13.2 13.2L17 17"/></svg>'
 )
+STAR_SVG = (
+    '<svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" '
+    'stroke-width="1.7" stroke-linejoin="round" aria-hidden="true">'
+    '<path d="M10 2.8l2.2 4.5 4.9.7-3.5 3.5.8 4.9L10 14.1l-4.4 2.3.8-4.9-3.5-3.5 4.9-.7L10 2.8z"/></svg>'
+)
+COPY_SVG = (
+    '<svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" '
+    'stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+    '<rect x="6.5" y="6.5" width="10" height="10" rx="2"/><path d="M13.5 6.5V4.8a2 2 0 0 0-2-2H4.8a2 2 0 0 0-2 2v6.7a2 2 0 0 0 2 2h1.7"/></svg>'
+)
 CHEV_SVG = (
     '<svg class="chev" viewBox="0 0 20 20" width="16" height="16" fill="none" '
     'stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" '
@@ -159,6 +169,81 @@ def stock_row_html(o):
             f'<span class="stock-main">{esc(main)}</span><span class="stock-sub">{esc(sub)}</span></div>')
 
 
+def _pos_num(p):
+    try:
+        f = float(p)
+    except (TypeError, ValueError):
+        return None
+    if f != f or f in (float("inf"), float("-inf")) or f <= 0:
+        return None
+    return round(f, 2)
+
+
+def _money2(p):
+    return f"¥{float(p):.2f}"
+
+
+def price_flag_html(o):
+    """纯字段推导价格旗标：源站实时价与挂牌不一致优先提示现价，其次提示源站近期涨/降价。"""
+    orig = _pos_num(o.get("price_cny"))
+    lp = _pos_num(o.get("live_price"))
+    pp = _pos_num(o.get("price_prev"))
+    if lp is not None and orig is not None and round(abs(lp - orig), 2) >= 0.01:
+        title = f"源站当前售价 {_money2(lp)}，列表挂牌 {_money2(orig)}"
+        return f'<span class="price-flag price-diff" title="{esc(title)}">现价 {_money2(lp)}</span>'
+    if lp is not None and pp is not None and lp != pp:
+        if lp < pp:
+            cls, label, title = "price-drop", "源站降价", f"源站价 {_money2(pp)} 降至 {_money2(lp)}"
+        else:
+            cls, label, title = "price-rise", "源站涨价", f"源站价 {_money2(pp)} 涨至 {_money2(lp)}"
+        return f'<span class="price-flag {cls}" title="{esc(title)}">{esc(label)}</span>'
+    return ""
+
+
+PULSE_KIND_LABELS = {"drop": "降价", "rise": "涨价", "delisted": "下架",
+                     "restocked": "补货", "low_stock": "库存紧张"}
+
+
+def pulse_bar_html(meta):
+    """首页巡检动态情报条（原生 <details>，无 JS 也可展开；无事件时不渲染）。"""
+    recent = (meta or {}).get("stock_watch_recent") if isinstance(meta, dict) else None
+    if not isinstance(recent, list) or not recent:
+        return ""
+    items = [r for r in recent if isinstance(r, dict) and (r.get("title") or r.get("text"))][:6]
+    if not items:
+        return ""
+    first = items[0]
+    first_title = str(first.get("title") or "").strip()
+    first_text = str(first.get("text") or "").strip()
+    summary_txt = f"{first_title} {first_text}".strip() if first_title else first_text
+    summary = (
+        '<summary><span class="pulse-dot"></span>'
+        f'<span class="pulse-title">巡检动态：{esc(summary_txt)}</span>'
+        f'<span class="pulse-meta">最近 {len(recent)} 条动态 · 点击展开</span></summary>'
+    )
+    lis = []
+    for r in items:
+        k = str(r.get("kind") or "")
+        k_cls = k if k in PULSE_KIND_LABELS else "other"
+        k_lab = PULSE_KIND_LABELS.get(k, "动态")
+        ts = str(r.get("ts") or "")
+        t_short = f"{ts[5:10]} {ts[11:16]}" if len(ts) >= 16 else ts
+        lis.append(
+            '<li>'
+            f'<span class="pulse-time">{esc(t_short)}</span>'
+            f'<span class="pulse-tag {esc(k_cls)}">{esc(k_lab)}</span>'
+            f'<span class="pulse-item-title">{esc(r.get("title") or "")}</span>'
+            f'<span class="pulse-item-text">{esc(r.get("text") or "")}</span>'
+            '</li>'
+        )
+    return f'<div class="shell pulse-wrap"><details class="pulse-bar">{summary}<ul class="pulse-list">{"".join(lis)}</ul></details></div>'
+
+
+def browse_url_for(o):
+    """代理 store.browse_url_for，供构建期与测试统一调用。"""
+    return store.browse_url_for(o)
+
+
 def card_html(o, source_names=None):
     """服务端卡片：与 app.js card(o) 逐字符同构（无换行、同字段顺序、同转义口径）。"""
     source_names = source_names or {}
@@ -177,7 +262,7 @@ def card_html(o, source_names=None):
         badges.append('<span class="badge stale">疑似下架</span>')
     if o.get("status") == "archived":
         badges.append('<span class="badge archived">已归档</span>')
-    pn = o.get("price_note") or ""
+    pn = (o.get("price_note") or "") or ("最低档价" if o.get("source") == "aiapiprice" else "")
     pn_html = f' <span class="price-note">{esc(pn)}</span>' if pn else ""
     pcls = "price free" if o.get("price_cny", 0) == 0 else "price"
     dur = o.get("duration") or ""
@@ -194,6 +279,8 @@ def card_html(o, source_names=None):
     )
     delist_reason = o.get("delist_reason") or ""
     delist_html = f'<p class="delist-reason">下架原因：{esc(delist_reason)}</p>' if delist_reason else ""
+    bu = safe_url(o.get("browse_url"))
+    browse_html = f'<a class="src-browse" href="{esc(bu)}" target="_blank" rel="noopener noreferrer">定位套餐</a>' if bu else ""
     tags = "".join(f'<span class="tag">{esc(t)}</span>' for t in (o.get("tags") or []))
     tags_html = f'<p class="tags">{tags}</p>' if tags else ""
     notes = clean_notes(o.get("notes"))
@@ -204,18 +291,25 @@ def card_html(o, source_names=None):
     src_name = source_names.get(src, src)
     cta = (f'<a class="btn-go" href="{esc(url)}" target="_blank" rel="noopener noreferrer">去源站{EXT_SVG}</a>'
            if url else '<span class="btn-go disabled">暂无链接</span>')
+    flag_html = price_flag_html(o)
+    copy_btn = (
+        f'<button type="button" class="btn-copy" data-copy-btn aria-label="复制商品标题" '
+        f'title="复制商品标题，去源站后粘贴搜索">{COPY_SVG}</button>'
+    )
     return (
         f'<article class="{cls}" data-id="{esc(o.get("id", ""))}">'
         f'<div class="card-top"><div class="badges">{"".join(badges)}</div>'
-        '<span class="badge seen-badge" hidden>已看过</span></div>'
+        f'<div class="top-actions"><span class="badge seen-badge" hidden>已看过</span>'
+        f'<button type="button" class="fav-btn" data-fav-btn aria-pressed="false" aria-label="收藏此报价" title="收藏此报价">{STAR_SVG}</button>'
+        '</div></div>'
         f'<h3 class="title">{link(o.get("source_url"), o.get("title", ""))}</h3>'
-        f'<p class="{pcls}">{esc(price_text(o.get("price_cny", 0)))}{pn_html}</p>'
+        f'<div class="price-line"><p class="{pcls}">{esc(price_text(o.get("price_cny", 0)))}{pn_html}</p>{flag_html}</div>'
         f'{stock_row_html(o)}{delist_html}'
         f'<ul class="meta">{meta_html}</ul>'
         f'{tags_html}{notes_html}{note}'
         '<div class="card-foot">'
-        f'<span class="src">来源：{link(o.get("source_url"), src_name)}</span>'
-        f'<div class="foot-right"><span class="updated muted">{esc(o.get("last_seen", ""))} 更新</span>{cta}</div>'
+        f'<span class="src"><span class="src-name">来源：{link(o.get("source_url"), src_name)}</span>{browse_html}</span>'
+        f'<div class="foot-right">{copy_btn}{cta}</div>'
         '</div></article>'
     )
 
@@ -349,7 +443,7 @@ def filters_html(line="", deal_type="", pool=None, prefix=""):
     )
 
 
-def list_body(offers, source_names, line="", deal_type="", all_offers=None, prefix="", is_home=False, stock_watch_iso=""):
+def list_body(offers, source_names, line="", deal_type="", all_offers=None, prefix="", is_home=False, stock_watch_iso="", meta=None):
     pool = all_offers if all_offers is not None else offers
     visible = sort_updated([o for o in offers if o.get("status") != "archived"])
     first_page = visible[:PAGE_SIZE]
@@ -394,12 +488,15 @@ def list_body(offers, source_names, line="", deal_type="", all_offers=None, pref
         + '<div class="shell list-shell">'
         + (bento_tiles_html(visible) if is_home else '')
         + filters_html(line, deal_type, pool=pool, prefix=prefix)
+        + (pulse_bar_html(meta) if is_home else '')
         + '<div class="results-bar">'
         + '<div class="count-box">'
         + f'<p id="count" class="count" aria-live="polite">共 {total} 条，显示 {shown} 条</p>'
         + f'<span id="stock-freshness" class="stock-freshness">{esc("库存最近巡检 " + stock_watch_iso[5:16].replace("T", " ") if len(stock_watch_iso) >= 16 else "库存状态每 2 小时巡检")}</span>'
         + '</div>'
         + '<div class="results-tools">'
+        + '<button type="button" id="share-view" class="btn-ghost" title="复制当前筛选条件的链接，朋友打开看到相同结果">分享筛选</button>'
+        + '<label class="chk chk-fav"><input type="checkbox" id="fav-only"><span>只看收藏</span></label>'
         + '<label class="chk chk-seen"><input type="checkbox" id="hide-seen"><span>隐藏已看</span></label>'
         + '<button type="button" id="clear-seen" class="btn-ghost" disabled>清除已看</button>'
         + '<button type="button" id="reset-filters" class="btn-ghost" hidden>重置筛选</button>'
@@ -450,24 +547,16 @@ def updates_body(offers, meta, source_names=None):
     changes = meta.get("last_changes", {}) if isinstance(meta, dict) else {}
     sections = [("added", "新增"), ("price_changed", "价格变化"), ("revived", "复活")]
     parts = ['<main class="shell page-main prose">', '<div class="page-title"><h1>最近更新</h1>',
-             '<p class="muted">最近一次采集的新增、价格变动、复活与疑似下架记录</p></div>']
+             '<p class="muted">每日采集的新增/价格变动与每 2 小时库存巡检记录的下架、补货与价格库存异动</p></div>']
     any_row = False
     for key, label in sections:
         ids = changes.get(key, []) or []
-        if not ids:
-            continue
-        any_row = True
-        parts.append(f'<section class="info-card"><h2>{esc(label)}</h2>')
-        parts.append('<div class="table-wrap"><table class="tbl"><thead><tr>'
-                     '<th>标题</th><th>产品线</th><th>价格</th><th>最近复核</th>'
-                     '</tr></thead><tbody>')
+        rows_html = []
         for oid in ids:
             o = by_id.get(oid)
             if o is None:
-                parts.append(f'<tr><td>{esc(oid)}</td>'
-                             '<td colspan="3" class="muted">（未找到对应 offer）</td></tr>')
-                continue
-            parts.append(
+                continue  # 已被后续清理移除的旧 id 直接跳过，不输出裸哈希
+            rows_html.append(
                 '<tr>'
                 f'<td>{link(o.get("source_url"), o.get("title", ""))}</td>'
                 f'<td>{esc(store.LINE_LABELS.get(o.get("line"), o.get("line", "")))}</td>'
@@ -475,7 +564,43 @@ def updates_body(offers, meta, source_names=None):
                 f'<td class="num">{esc(o.get("last_seen", ""))}</td>'
                 '</tr>'
             )
-        parts.append('</tbody></table></div></section>')
+        if rows_html:
+            any_row = True
+            parts.append(f'<section class="info-card"><h2>{esc(label)}</h2>')
+            parts.append('<div class="table-wrap"><table class="tbl"><thead><tr>'
+                         '<th>标题</th><th>产品线</th><th>价格</th><th>最近复核</th>'
+                         '</tr></thead><tbody>')
+            parts.extend(rows_html)
+            parts.append('</tbody></table></div></section>')
+
+    # 每 2 小时库存巡检记录的事件（下架/补货/价格异动/库存告急）
+    recent = meta.get("stock_watch_recent") if isinstance(meta, dict) else None
+    if isinstance(recent, list) and recent:
+        rrows = []
+        for r in recent[:30]:
+            if not isinstance(r, dict):
+                continue
+            k = str(r.get("kind") or "")
+            k_lab = PULSE_KIND_LABELS.get(k, "动态")
+            ts = str(r.get("ts") or "")
+            t_short = f"{ts[5:10]} {ts[11:16]}" if len(ts) >= 16 else ts
+            rrows.append(
+                '<tr>'
+                f'<td class="num">{esc(t_short)}</td>'
+                f'<td>{esc(k_lab)}</td>'
+                f'<td>{esc(r.get("title") or "")}</td>'
+                f'<td>{esc(r.get("text") or "")}</td>'
+                '</tr>'
+            )
+        if rrows:
+            any_row = True
+            parts.append('<section class="info-card"><h2>库存巡检动态（每 2 小时）</h2>')
+            parts.append('<div class="table-wrap"><table class="tbl"><thead><tr>'
+                         '<th>时间</th><th>类型</th><th>商品</th><th>说明</th>'
+                         '</tr></thead><tbody>')
+            parts.extend(rrows)
+            parts.append('</tbody></table></div></section>')
+
     stale = sort_updated([o for o in offers if o.get("status") == "stale"])
     if stale:
         any_row = True
@@ -494,7 +619,7 @@ def updates_body(offers, meta, source_names=None):
             )
         parts.append('</tbody></table></div></section>')
     if not any_row:
-        parts.append('<div class="info-card"><p class="empty">暂无更新记录，今日各项报价无新增或变动。</p></div>')
+        parts.append('<div class="info-card"><p class="empty">暂无更新记录：近期采集与库存巡检均未发现新增、价格或上下架变动。</p></div>')
     parts.append('</main>')
     return "".join(parts)
 
@@ -556,7 +681,9 @@ def about_body():
         '<ul class="tips-list">'
         '<li>点过的卡片会自动在本浏览器标记「已看过」并变淡，方便接着挑没看过的；可勾选「隐藏已看」或点「清除已看」。</li>'
         '<li>已看记录只保存在你自己的浏览器本地，不上传服务器；换设备或清理浏览器缓存后会重置。</li>'
-        '<li>支持按「价格从低到高 / 从高到低 / 免费优先」一键排序，也可以用「查看更多」每次追加 30 条。</li>'
+        '<li>支持按「价格从低到高 / 从高到低 / 免费优先」一键排序，也可以用「查看更多」每次追加 30 条。按键盘 / 可快速聚焦搜索框，搜索支持「卡密、直充、成品号、合租」等类型词。</li>'
+        '<li>卡片右上星标可收藏心仪报价（本地保存），勾选「只看收藏」集中对比；「分享筛选」可复制带当前筛选条件的链接；卡片复制按钮一键复制商品标题，去共享入口页后粘贴搜索直达套餐。</li>'
+        '<li>巡检会核对源站实时售价与上次价格：与挂牌价不一致时价格旁亮「现价 ¥xx」，源站近期降价/涨价时亮对应标签。</li>'
         '<li>库存与在架每 2 小时自动巡检：公开件数的写「库存 N 件」（绿色，≤10 件琥珀色提醒）；源站给库存等级的写「库存充足 / 即将售罄」等（蓝色/琥珀色）；源站不公开件数的写「源站在售·未标库存数」（灰色）。</li>'
         '<li>源站明确下架/缺货的商品会立即移入「归档/已下架」并注明原因与核验时间，补货后自动恢复；网络波动未能核实的保留上次结果并标「上次核验」。</li>'
         '<li>右上角可切换浅色、深色或跟随系统主题；卡片右上角可切换网格与紧凑列表布局。</li>'
@@ -573,7 +700,7 @@ def about_body():
 
 
 def page(title, body, prefix="", body_attrs="", meta=None, active=""):
-    cat_href = "#categories" if not prefix else f"{prefix}index.html#categories"
+    cat_href = "#categories" if active == "home" else f"{prefix}index.html#categories"
     collect_ts = (meta or {}).get("last_collect_iso") or "尚未采集"
     attrs = (" " + body_attrs.strip()) if body_attrs and body_attrs.strip() else ""
     links = [
@@ -615,6 +742,7 @@ def page(title, body, prefix="", body_attrs="", meta=None, active=""):
         '库存与在架每 2 小时巡检一次；「已看过」标记仅存储在你的浏览器本地。</p>\n'
         f'<p class="foot-ts">数据更新于 {esc(collect_ts)}</p>\n'
         '</div></footer>\n'
+        '<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>\n'
         '<button type="button" id="back-top" class="back-top" aria-label="回到顶部" title="回到顶部" hidden>'
         '<svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5-5 5 5"/></svg></button>\n'
         f'<script type="module" src="{prefix}assets/app.js"></script>\n'
@@ -632,7 +760,15 @@ def build(data_dir="data", out_dir="site"):
     (out_dir / "c").mkdir(parents=True, exist_ok=True)
     (out_dir / "assets").mkdir(parents=True, exist_ok=True)
 
-    offers = store.load_json(data_dir / "offers.json", []) or []
+    raw_offers = store.load_json(data_dir / "offers.json", []) or []
+    offers = []
+    for o in raw_offers:
+        c = dict(o)
+        if not c.get("browse_url"):
+            bu = store.browse_url_for(c)
+            if bu:
+                c["browse_url"] = bu
+        offers.append(c)
     sources_raw = store.load_json(data_dir / "sources.json", {"sources": []}) or {}
     sources = sources_raw.get("sources", []) if isinstance(sources_raw, dict) else []
     meta = store.load_json(data_dir / "meta.json", {}) or {}
@@ -644,7 +780,7 @@ def build(data_dir="data", out_dir="site"):
 
     stock_watch_iso = meta.get("last_stock_watch_iso") or ""
     written = []
-    idx_body = list_body(offers, source_names, all_offers=offers, prefix="", is_home=True, stock_watch_iso=stock_watch_iso) + categories_section(offers)
+    idx_body = list_body(offers, source_names, all_offers=offers, prefix="", is_home=True, stock_watch_iso=stock_watch_iso, meta=meta) + categories_section(offers)
     (out_dir / "index.html").write_text(
         page("AI 羊毛站 · 公开报价聚合", idx_body, prefix="", meta=meta, active="home"),
         encoding="utf-8")

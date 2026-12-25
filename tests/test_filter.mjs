@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { applyFilters, sortOffers, bandOf, PAGE_SIZE, paginate, applySeenFilter } from "../scripts/assets/filter.js";
+import { applyFilters, sortOffers, bandOf, PAGE_SIZE, paginate, applySeenFilter, applyFavFilter } from "../scripts/assets/filter.js";
 
 const O = (id, over = {}) => ({ id, title: "T" + id, line: "gemini", deal_type: "card_key",
   risk: "medium", price_cny: 10, status: "active", last_seen: "2026-12-25",
@@ -123,4 +123,27 @@ test("applySeenFilter keeps original order when not hiding and filters seen only
   assert.deepEqual(applySeenFilter(list, ["b"], true).map(o => o.id), ["a", "c", "d"]);
   assert.deepEqual(applySeenFilter(list, { b: 123 }, true).map(o => o.id), ["a", "c", "d"]);
   assert.deepEqual(applySeenFilter(list, null, true).map(o => o.id), ["a", "b", "c", "d"]);
+});
+test("applyFavFilter keeps original order and only filters when favOnly is true", () => {
+  const list = [O("a"), O("b"), O("c"), O("d")];
+  assert.deepEqual(applyFavFilter(list, { b: 1, d: 1 }, false).map(o => o.id), ["a", "b", "c", "d"]);
+  assert.deepEqual(applyFavFilter(list, { b: 1, d: 1 }, true).map(o => o.id), ["b", "d"]);
+  assert.deepEqual(applyFavFilter(list, new Set(["c"]), true).map(o => o.id), ["c"]);
+  assert.deepEqual(applyFavFilter(list, ["a", "d"], true).map(o => o.id), ["a", "d"]);
+  assert.deepEqual(applyFavFilter(list, {}, true), []);
+  assert.deepEqual(applyFavFilter(list, null, true), []);
+});
+test("q search also matches Chinese deal_type words and product line labels without matching notes", () => {
+  const list = [
+    O("a", { deal_type: "card_key", title: "ABC", line: "chatgpt", notes: "隐藏备注词xyz" }),
+    O("b", { deal_type: "recharge", title: "DEF", line: "gemini", tags: [] }),
+    O("c", { deal_type: "shared_account", title: "GHI", line: "claude" }),
+    O("d", { deal_type: "mirror_relay", title: "JKL", line: "cursor" }),
+  ];
+  assert.deepEqual(applyFilters(list, { q: "卡密" }).map(o => o.id), ["a"]);
+  assert.deepEqual(applyFilters(list, { q: "直充" }).map(o => o.id), ["b"]);
+  assert.deepEqual(applyFilters(list, { q: "合租" }).map(o => o.id), ["c"]);
+  assert.deepEqual(applyFilters(list, { q: "镜像" }).map(o => o.id), ["d"]);
+  assert.deepEqual(applyFilters(list, { q: "gemini" }).map(o => o.id), ["b"]);  // 产品线标签可搜
+  assert.equal(applyFilters(list, { q: "隐藏备注词xyz" }).length, 0);  // 仍不匹配 notes（契约不变）
 });
