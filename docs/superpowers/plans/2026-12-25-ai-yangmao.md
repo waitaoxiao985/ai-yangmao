@@ -82,10 +82,10 @@ site/
 ]}
 ```
 
-- [ ] **Step 4: 建远程仓库并推送**
+- [ ] **Step 4: 建远程仓库（不推送）**
 
 Run:
-`gh repo create ai-yangmao --public --source . --remote origin --push`
+`gh repo create ai-yangmao --public --source . --remote origin`
 Expected: 输出仓库 URL https://github.com/waitaoxiao985/ai-yangmao
 
 - [ ] **Step 5: 验证**
@@ -96,6 +96,11 @@ Expected: visibility=PUBLIC；origin 指向该仓库。
 - [ ] **Step 6: Commit**
 
 `git add -A; git commit -m "chore: scaffold repo, data seeds, readme"`
+
+- [ ] **Step 7: 推送并验证同步**
+
+Run: `git push -u origin main; git status -sb`
+Expected: 推送成功；本地 main 与 origin/main 同步。
 
 ---
 
