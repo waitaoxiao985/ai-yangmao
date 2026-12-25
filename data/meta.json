@@ -1,5 +1,5 @@
 {
- "last_collect_iso": "2026-12-25T15:24:33+08:00",
+ "last_collect_iso": "2026-12-25T15:30:58+08:00",
  "last_collect_date_cn": "2026-12-25",
  "sources": {
   "jiayl": {
@@ -11,7 +11,7 @@
    "error": "robots"
   },
   "ai_melody": {
-   "count": 26,
+   "count": 23,
    "error": null
   },
   "suzhe": {
@@ -213,7 +213,6 @@
    "32b86eb56a83",
    "1ab70ba0d301",
    "aef49c4b12ca",
-   "bfebb15fdea3",
    "c94d86b7fad2",
    "05923229123f",
    "c6ae33611536",
@@ -223,7 +222,6 @@
    "291f14a8aa11",
    "a9f16aabbcf1",
    "574b63dee8af",
-   "c4fafab2abd0",
    "481dc452d3fc",
    "5eef970a26d4",
    "7723fcaa6118",
@@ -234,8 +232,7 @@
    "310d760bd858",
    "1ebb22d8e477",
    "386426db228a",
-   "20e08d7ec58a",
-   "7c9261546677"
+   "20e08d7ec58a"
   ],
   "price_changed": [
    "8f79cf15447e",

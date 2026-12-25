@@ -4966,32 +4966,6 @@
   ]
  },
  {
-  "title": "YouTube premium会员- 月费cdk",
-  "line": "other",
-  "deal_type": "card_key",
-  "price_cny": 40.0,
-  "source_url": "https://ai-melody.shop/#commodity-378",
-  "tags": [],
-  "notes": "库存:一般",
-  "source": "ai_melody",
-  "risk": "medium",
-  "seller": "",
-  "warranty": "未注明",
-  "duration": "unknown",
-  "delivery": "",
-  "price_note": "",
-  "id": "bfebb15fdea3",
-  "first_seen": "2026-12-25",
-  "last_seen": "2026-12-25",
-  "status": "active",
-  "price_history": [
-   {
-    "date": "2026-12-25",
-    "price": 40.0
-   }
-  ]
- },
- {
   "title": "muse成品账号｜10/300亿额度｜仅质保发货后1小时内",
   "line": "other",
   "deal_type": "finished_account",
@@ -5000,7 +4974,7 @@
   "tags": [
    "成品账号"
   ],
-  "notes": "库存:已售罄",
+  "notes": "库存:即将售罄",
   "source": "ai_melody",
   "risk": "high",
   "seller": "",
@@ -5239,34 +5213,6 @@
    {
     "date": "2026-12-25",
     "price": 778.0
-   }
-  ]
- },
- {
-  "title": "CANVA PRO SLOT年费会员代开通（质保1年）",
-  "line": "other",
-  "deal_type": "recharge",
-  "price_cny": 50.0,
-  "source_url": "https://ai-melody.shop/#commodity-172",
-  "tags": [
-   "代开通"
-  ],
-  "notes": "库存:非常多",
-  "source": "ai_melody",
-  "risk": "medium",
-  "seller": "",
-  "warranty": "未注明",
-  "duration": "unknown",
-  "delivery": "",
-  "price_note": "",
-  "id": "c4fafab2abd0",
-  "first_seen": "2026-12-25",
-  "last_seen": "2026-12-25",
-  "status": "active",
-  "price_history": [
-   {
-    "date": "2026-12-25",
-    "price": 50.0
    }
   ]
  },
@@ -5575,34 +5521,6 @@
    {
     "date": "2026-12-25",
     "price": 90.0
-   }
-  ]
- },
- {
-  "title": "Microsoft Office 365 plus 成品账号-12 个月",
-  "line": "other",
-  "deal_type": "finished_account",
-  "price_cny": 5.0,
-  "source_url": "https://ai-melody.shop/#commodity-489",
-  "tags": [
-   "成品账号"
-  ],
-  "notes": "库存:即将售罄",
-  "source": "ai_melody",
-  "risk": "high",
-  "seller": "",
-  "warranty": "未注明",
-  "duration": "unknown",
-  "delivery": "",
-  "price_note": "",
-  "id": "7c9261546677",
-  "first_seen": "2026-12-25",
-  "last_seen": "2026-12-25",
-  "status": "active",
-  "price_history": [
-   {
-    "date": "2026-12-25",
-    "price": 5.0
    }
   ]
  }

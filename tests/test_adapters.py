@@ -1,4 +1,4 @@
-import os, sys, unittest, pathlib
+import os, sys, unittest, pathlib, json
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "scripts"))
 import adapters, store
 FIX = pathlib.Path(__file__).parent / "fixtures"
@@ -32,3 +32,16 @@ class TestAdapters(unittest.TestCase):
         import collect
         for a in ("jiayl", "parity", "ai_melody", "suzhe", "hh8_public"):
             self.assertIn(a, collect.ADAPTERS)
+
+    def test_ai_scope_skips_non_ai_keeps_ai(self):
+        # Round 3 收录口径=AI 相关商品：非 AI（YouTube 卡密）跳过，AI（Kling/可灵）保留。
+        payload = {"code": 200, "data": [
+            {"id": 9001, "name": "YouTube premium会员- 月费cdk", "price": "40.00",
+             "category": {"name": "youtube-油管"}, "tags": ""},
+            {"id": 9002, "name": "Kling可灵 AI Standard 账号｜赠送灵感值", "price": "260.00",
+             "category": {"name": "可灵"}, "tags": "成品账号"},
+        ]}
+        offers = adapters.ai_melody(json.dumps(payload), "https://ai-melody.shop/")
+        titles = [o["title"] for o in offers]
+        self.assertFalse(any("YouTube" in t for t in titles), "YouTube 非 AI 应被跳过")
+        self.assertTrue(any("Kling" in t for t in titles), "Kling 属 AI 应保留")

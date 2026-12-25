@@ -53,6 +53,27 @@ AI_MELODY_LIST_KEY = "data"
 # 命中 title 或 tags 即跳过；仅保留 AI 订阅/卡密/直充/账号类商品。
 AI_MELODY_SKIP = re.compile(r"接码|扫码|kyc|KYC|验证码|代注册|邮箱|周边|实物")
 
+# 收录口径=AI 相关商品（控制器 round-3 范围裁定）：非 AI 商品（YouTube 卡密、Office、Canva、网盘会员等）
+# 即便 line=other 也超出范围。保留条件：猜测 line 属下列 AI 产品线，或 title 命中 AI_TITLE_KEYWORDS（忽略大小写）。
+AI_LINES = {"gemini", "chatgpt", "claude", "antigravity", "cursor", "grok", "midjourney", "api_relay"}
+AI_TITLE_KEYWORDS = ("AI", "人工智能", "大模型", "GPT", "Gemini", "Claude", "Copilot", "Midjourney",
+                     "Sora", "Runway", "Pika", "Kling", "可灵", "CapCut", "剪映", "muse", "Suno",
+                     "Udio", "ElevenLabs", "Stable Diffusion", "Comfy", "LoRA", "绘画", "视频生成",
+                     "语音合成", "Antigravity", "Cursor", "Grok")
+
+def _ai_related(title, line):
+    if line in AI_LINES:
+        return True
+    t = (title or "").lower()
+    for kw in AI_TITLE_KEYWORDS:
+        k = kw.lower()
+        if k == "ai":
+            if re.search(r"\bai\b", t):  # “AI”按整词匹配，避免 Gmail/email 等误命中
+                return True
+        elif k in t:
+            return True
+    return False
+
 # 产品/类目 → line（store.LINES）。名称中的明确产品词优先，其次类目。
 def _line_from_name(name, cat=""):
     n = (name or "").lower()
@@ -111,6 +132,9 @@ def jiayl(text, base):
                 line = _line_from_name(parts[1])
             if len(parts) >= 3:
                 deal = _JIAYL_TYPE_DEAL.get(parts[2], "finished_account")
+        # 收录口径：仅保留 AI 相关商品（本页全部为 Gemini 成品号，此为防御性过滤）。
+        if not _ai_related(title, line):
+            continue
         dur_m = re.search(JIAYL_DURATION, c)
         duration = clean(dur_m.group(1)) if dur_m else "unknown"
         if duration in ("未写时长", ""):
@@ -157,6 +181,9 @@ def ai_melody(text, base):
         if AI_MELODY_SKIP.search(title) or AI_MELODY_SKIP.search(tags):
             continue
         line = _line_from_name(it.get("name", ""), cat)
+        # 收录口径：跳过非 AI 商品（YouTube/Office/Canva 等，见 AI_TITLE_KEYWORDS）。
+        if not _ai_related(title, line):
+            continue
         deal = _deal_from_text(it.get("name", ""), tags)
         tag_list = it.get("tags_list") or ([t.strip() for t in tags.split(",") if t.strip()] if tags else [])
         o = dict(title=title, line=line, deal_type=deal, price_cny=price,
