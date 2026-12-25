@@ -1,0 +1,7 @@
+{"sources": [
+ {"key": "jiayl", "name": "价引力", "url": "https://jiayl.cc/subscriptions/gemini-pro-any-account", "kind": "comparison", "adapter": "jiayl", "tier": "fixed", "last_success": null, "note": "比价站，聚合多卡网报价"},
+ {"key": "parity", "name": "Parity 目录", "url": "https://parity.sirhao.top/catalog/brands/Antigravity/", "kind": "comparison", "adapter": "parity", "tier": "fixed", "last_success": null, "note": "品牌比价目录"},
+ {"key": "ai_melody", "name": "April-Melody-AI", "url": "https://ai-melody.shop/", "kind": "shop", "adapter": "ai_melody", "tier": "fixed", "last_success": null, "note": "卡密自助站"},
+ {"key": "suzhe", "name": "苏哲AI", "url": "https://suzhe.ai/store", "kind": "shop", "adapter": "suzhe", "tier": "fixed", "last_success": null, "note": "自营商店"},
+ {"key": "hh8", "name": "hh8", "url": "https://hh8.ai/", "kind": "login_walled", "adapter": "hh8_public", "tier": "fixed", "last_success": null, "note": "登录墙，仅公开部分"}
+]}
