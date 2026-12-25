@@ -20,14 +20,17 @@ test("search matches title/seller/tags case-insensitive", () => {
   const list = [O("a", { title: "Gemini Pro", seller: "XiaoBei", tags: ["不限地区"] })];
   assert.equal(applyFilters(list, { q: "xiaobei" }).length, 1);
   assert.equal(applyFilters(list, { q: "不限地区" }).length, 1);
-  assert.equal(applyFilters(list, { q: "zzz" }).length, 0);
+  assert.equal(applyFilters(list, { q: "nope" }).length, 0);
 });
-test("sort price_asc puts free first then asc; updated desc", () => {
-  const list = [O("a", { price_cny: 50 }), O("b", { price_cny: 0 }), O("c", { price_cny: 10, last_seen: "2026-12-26" })];
+test("sort keys", () => {
+  const list = [O("a", { price_cny: 30, last_seen: "2026-12-24" }),
+                O("b", { price_cny: 10, last_seen: "2026-12-25" }),
+                O("c", { price_cny: 20, last_seen: "2026-12-25" })];
   assert.deepEqual(sortOffers(list, "price_asc").map(o => o.id), ["b", "c", "a"]);
-  assert.deepEqual(sortOffers(list, "updated").map(o => o.id), ["c", "a", "b"]);
+  assert.deepEqual(sortOffers(list, "price_desc").map(o => o.id), ["a", "c", "b"]);
+  assert.deepEqual(sortOffers(list, "updated").map(o => o.id), ["b", "c", "a"]);
 });
 test("bandOf boundaries", () => {
   assert.equal(bandOf(0), "free"); assert.equal(bandOf(10), "le10");
-  assert.equal(bandOf(50), "le50"); assert.equal(bandOf(51), "gt50");
+  assert.equal(bandOf(50), "le50"); assert.equal(bandOf(100), "le100"); assert.equal(bandOf(101), "gt100");
 });

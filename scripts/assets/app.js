@@ -21,8 +21,15 @@ const state = { q: "", line: "", type: "", risk: "", band: "", showArchived: fal
 let sortKey = "updated";
 let offers = [];
 let countEl = null;
+let fetchFailed = false;
 
 const priceText = p => p === 0 ? "免费" : "¥" + Number(p).toFixed(2);
+
+// 仅允许 http/https 源站链接，拒绝 javascript: 等危险 scheme
+const safeUrl = u => {
+  const s = String(u ?? "").trim();
+  return /^https?:\/\//i.test(s) ? s : "";
+};
 
 function card(o) {
   const badges = [
@@ -35,19 +42,27 @@ function card(o) {
   const meta = [["时长", o.duration], ["交付", o.delivery], ["卖家", o.seller], ["质保", o.warranty]]
     .filter(([, v]) => v).map(([k, v]) => `<li>${k}：${esc(v)}</li>`).join("");
   const tags = (o.tags || []).map(t => `<span class="tag">${esc(t)}</span>`).join("");
-  const url = esc(o.source_url || "");
+  const url = esc(safeUrl(o.source_url));
+  const titleHtml = url
+    ? `<a href="${url}" target="_blank" rel="noopener noreferrer">${esc(o.title)}</a>`
+    : esc(o.title);
+  const sourceHtml = url
+    ? `<a href="${url}" target="_blank" rel="noopener noreferrer">源站：${esc(o.source)} ↗</a>`
+    : `<span class="source-plain">源站：${esc(o.source)}</span>`;
   return `<article class="card ${esc(o.status)}">
   <div class="badges">${badges.join("")}</div>
-  <h3 class="card-title"><a href="${url}" target="_blank" rel="noopener noreferrer">${esc(o.title)}</a></h3>
+  <h3 class="card-title">${titleHtml}</h3>
   <p class="price${o.price_cny === 0 ? " free" : ""}">${priceText(o.price_cny)}${o.price_note ? ` <span class="price-note">${esc(o.price_note)}</span>` : ""}</p>
   ${meta ? `<ul class="meta">${meta}</ul>` : ""}
   ${tags ? `<p class="tags">${tags}</p>` : ""}
   ${o.risk === "high" ? `<p class="risk-note">${esc(HIGH_RISK_NOTE)}</p>` : ""}
-  <p class="card-foot"><a href="${url}" target="_blank" rel="noopener noreferrer">源站：${esc(o.source)} ↗</a><span class="updated">更新：${esc(o.last_seen || "")}</span></p>
+  <p class="card-foot">${sourceHtml}<span class="updated">更新：${esc(o.last_seen || "")}</span></p>
 </article>`;
 }
 
 function render() {
+  // 数据加载失败时不重绘：保留服务端静态卡片，仅提示计数
+  if (fetchFailed) return;
   const listEl = $("list");
   if (!listEl) return;
   const shown = sortOffers(applyFilters(offers, state), sortKey);
@@ -70,7 +85,8 @@ async function load() {
     } catch { /* 尝试下一候选 */ }
   }
   // 加载失败时保留服务端渲染的静态卡片
-  if (countEl) countEl.textContent = "数据加载失败，当前显示静态内容";
+  fetchFailed = true;
+  if (countEl) countEl.textContent = "数据加载失败，当前显示静态内容（筛选暂不可用）";
 }
 
 function init() {
