@@ -7,7 +7,7 @@
    "kind": "comparison",
    "adapter": "jiayl",
    "tier": "fixed",
-   "last_success": "2026-12-25T18:47:24+08:00",
+   "last_success": "2026-12-26T14:08:33+08:00",
    "note": "比价站；仅收录「参与排名」报价，剔除缺货/超过有效期未核验/费用未知/同店更贵 SKU 与赞助位，并逐条跳转核验商家端商品存在且库存非售罄后上架（卡片带「现货已核」）；掉榜或缺货即时下架",
    "verify_stock": true
   },
@@ -28,7 +28,7 @@
    "kind": "shop",
    "adapter": "ai_melody",
    "tier": "fixed",
-   "last_success": "2026-12-25T18:47:24+08:00",
+   "last_success": "2026-12-26T14:08:33+08:00",
    "note": "卡密/账号自助站（异次元发卡）；公开目录 API(categoryId=0) 提供价格与库存，链接直达真实商品页 /item/<id>；剔除已售罄/停售/隐藏与接码/邮箱等周边；每轮经目录接口复核库存，售罄即时下架（卡片带「现货已核」）",
    "verify_stock": true
   },
@@ -59,7 +59,7 @@
    "kind": "comparison",
    "adapter": "aiapiprice",
    "tier": "discovered",
-   "last_success": "2026-12-25T18:47:24+08:00",
+   "last_success": "2026-12-26T14:08:33+08:00",
    "note": "AI 订阅/API 比价站；每品类取最低实付价一条，url 跳外部店铺；专用周边黑名单 AI_APIPRICE_SKIP 剔接码/邮箱/Apple ID/社交/虚拟卡/KYC/指纹/IP/Telegram/学生资料/扫码/代注册等非 AI 行（保留 Kiro/Notion/CapCut/短时号/中转站），并剔缺货与最低价无数字行；质保最低价为另一条报价仅入 notes 不冒充本条质保；库存以源站「有货」标记为准（源站口径）",
    "verify_links": true
   },
@@ -70,7 +70,7 @@
    "kind": "shop",
    "adapter": "gpthubs",
    "tier": "discovered",
-   "last_success": "2026-12-25T18:47:24+08:00",
+   "last_success": "2026-12-26T14:08:33+08:00",
    "note": "GPT 镜像日/周/月卡；库存 N 张为源站口径，库存 0 跳过；镜像类高风险（封号/售后/ToS），交易在源站",
    "verify_links": true
   },
@@ -81,7 +81,7 @@
    "kind": "shop",
    "adapter": "gpthubs",
    "tier": "discovered",
-   "last_success": "2026-12-25T18:47:24+08:00",
+   "last_success": "2026-12-26T14:08:33+08:00",
    "note": "GPT Plus/Pro 代充比较表；凭卡密自助或人工升级；源站未标库存不编造；价格以源站实时为准",
    "verify_links": true
   },
@@ -92,7 +92,7 @@
    "kind": "shop",
    "adapter": "mygpt",
    "tier": "discovered",
-   "last_success": "2026-12-25T18:47:24+08:00",
+   "last_success": "2026-12-26T14:08:33+08:00",
    "note": "ChatGPT Go/Plus/Pro 代充与 Codex 额度；站方明示充值失败全额退款；直充本人账号·不动密码·无自动续费；Codex 为 ¥98 起多档见源站 /codex-credits",
    "verify_links": true
   },
@@ -103,7 +103,7 @@
    "kind": "shop",
    "adapter": "mygpt",
    "tier": "discovered",
-   "last_success": "2026-12-25T18:47:24+08:00",
+   "last_success": "2026-12-26T14:08:33+08:00",
    "note": "Gemini Pro/Ultra 代充；站方明示没开通成功全额退款；直充本人账号·不动密码·无自动续费",
    "verify_links": true
   },
@@ -114,7 +114,7 @@
    "kind": "shop",
    "adapter": "xychai",
    "tier": "discovered",
-   "last_success": "2026-12-25T19:05:35+08:00",
+   "last_success": "2026-12-26T14:08:33+08:00",
    "note": "XYAI 镜像档位×卡型；url 跳入口站 /pastel/# 哈希路由（旧 /subscribe 路径 404 已规范）；无库存数据不编造；额度/规则以入口站为准，售后按问题时长补偿不保整号；镜像类高风险",
    "verify_links": true
   }
