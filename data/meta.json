@@ -146,13 +146,13 @@
    "unverified": []
   }
  },
- "last_stock_watch_iso": "2026-12-26T16:22:34+08:00",
+ "last_stock_watch_iso": "2026-12-26T18:22:11+08:00",
  "stock_watch_summary": {
-  "checked_at": "2026-12-26T16:22:34+08:00",
+  "checked_at": "2026-12-26T18:22:11+08:00",
   "total_offers": 135,
   "targets": 135,
-  "answered": 79,
-  "unknown": 56,
+  "answered": 86,
+  "unknown": 49,
   "active_by_stock_kind": {
    "level": 20,
    "exact": 16,
@@ -160,15 +160,14 @@
    "unverified": 13
   },
   "events": {
-   "ok": 77,
-   "unknown": 56,
-   "revived": 1,
+   "ok": 85,
+   "unknown": 49,
    "still_out": 1
   },
   "per_source_route": {
    "16688 商品接口": {
-    "unknown": 10,
-    "exact": 3,
+    "exact": 10,
+    "unknown": 3,
     "out": 1
    },
    "商家库存接口（库存等级）": {
@@ -202,11 +201,17 @@
     "listed": 6
    }
   },
-  "duration_seconds": 229.0,
+  "duration_seconds": 135.1,
   "budget_cutoff": false,
   "dry_run": false
  },
  "stock_watch_recent": [
+  {
+   "ts": "2026-12-26T18:22:11+08:00",
+   "kind": "low_stock",
+   "title": "Gemini Pro 1个月会员成品号---6年以上老号---质保订阅及封号---无反重力",
+   "text": "库存告急 · 库存 5 件"
+  },
   {
    "ts": "2026-12-26T16:22:34+08:00",
    "kind": "restocked",
