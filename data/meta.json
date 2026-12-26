@@ -146,43 +146,47 @@
    "unverified": []
   }
  },
- "last_stock_watch_iso": "2026-12-26T12:22:09+08:00",
+ "last_stock_watch_iso": "2026-12-26T14:22:17+08:00",
  "stock_watch_summary": {
-  "checked_at": "2026-12-26T12:22:09+08:00",
-  "total_offers": 120,
-  "targets": 120,
-  "answered": 86,
-  "unknown": 34,
+  "checked_at": "2026-12-26T14:22:17+08:00",
+  "total_offers": 135,
+  "targets": 135,
+  "answered": 87,
+  "unknown": 48,
   "active_by_stock_kind": {
-   "level": 21,
-   "exact": 11,
-   "listed": 76,
-   "unverified": 1
+   "level": 20,
+   "exact": 15,
+   "listed": 77,
+   "unverified": 14
   },
   "events": {
-   "ok": 82,
-   "still_out": 3,
-   "unknown": 34,
-   "delisted": 1
+   "ok": 85,
+   "unknown": 48,
+   "still_out": 2
   },
   "per_source_route": {
    "16688 商品接口": {
-    "level": 1,
     "exact": 8,
-    "out": 2
+    "out": 2,
+    "unknown": 1
    },
    "商家库存接口（库存等级）": {
-    "level": 20,
-    "out": 2
+    "level": 20
    },
    "wzyp 商品接口": {
     "unknown": 4
    },
    "wzyp 熔断保护": {
-    "unknown": 26
+    "unknown": 36
+   },
+   "16688 店铺接口": {
+    "unknown": 1
    },
    "16688 店铺接口（待核）": {
-    "unknown": 3
+    "unknown": 5
+   },
+   "16688 店铺商品接口": {
+    "exact": 3
    },
    "源站库存数字": {
     "exact": 3
@@ -200,15 +204,27 @@
     "listed": 34
    },
    "外链可达性": {
-    "listed": 4,
+    "listed": 5,
     "unknown": 1
    }
   },
-  "duration_seconds": 120.9,
+  "duration_seconds": 163.6,
   "budget_cutoff": false,
   "dry_run": false
  },
  "stock_watch_recent": [
+  {
+   "ts": "2026-12-26T14:22:17+08:00",
+   "kind": "low_stock",
+   "title": "ChatGPT Plus ｜ 官方直充",
+   "text": "库存告急 · 库存 5 件"
+  },
+  {
+   "ts": "2026-12-26T14:22:17+08:00",
+   "kind": "low_stock",
+   "title": "Notion ｜ 商业版 / Plus 激活",
+   "text": "库存告急 · 库存 2 件"
+  },
   {
    "ts": "2026-12-26T12:22:09+08:00",
    "kind": "delisted",
