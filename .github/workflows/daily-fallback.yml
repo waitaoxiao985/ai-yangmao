@@ -1,12 +1,14 @@
 name: daily-fallback
 on:
-  schedule: [{ cron: "0 4 * * *" }]
+  # 北京 12:17（UTC 04:17），避开整点调度拥堵；当天已采集会由 --if-stale 秒退
+  schedule: [{ cron: "17 4 * * *" }]
   workflow_dispatch:
 permissions: { contents: write }
 concurrency: { group: ai-yangmao-data-push, cancel-in-progress: false }
 jobs:
   fallback:
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -21,6 +23,6 @@ jobs:
           git add data
           if git diff --cached --quiet; then echo "no change"; else
             git commit -m "chore: daily fallback collection"
-            git pull --rebase origin main
+            git -c core.editor=true pull --rebase origin main
             git push
           fi

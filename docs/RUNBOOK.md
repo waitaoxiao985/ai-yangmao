@@ -1,21 +1,39 @@
 # RUNBOOK — ai-yangmao 每日采集操作手册
 
-供每日 08:00（Asia/Shanghai）DSH 定时任务（target=new 的新会话 agent）使用。
-工作目录：`E:\Auto_business`（git 分支 main，远端 github.com/waitaoxiao985/ai-yangmao）。
+供每日 **08:00（Asia/Shanghai）** 全量采集使用。
+**主执行者：Muse 原生定时任务（自 2026-12-26 起彻底移交 Muse，约定任务名 `ai-yangmao-daily-collect`）。**
+原 DSH 本机每日 08:00 定时任务已于 2026-12-26 删除；本机 DSH 仅在用户明确要求时手动补跑。
+仓库远端：`github.com/waitaoxiao985/ai-yangmao`（git 分支 `main`）。
 站点：https://waitaoxiao985.github.io/ai-yangmao/
 
 **预算：15–30 分钟。** 超时即停止扩大范围，收尾已完成步骤并按 ⑦ 汇报；未完成的记入 blocker/明日建议。
 
-## 命令别名（每个新会话先定义）
+## 执行环境与命令别名（先确认你在哪种环境）
+
+### A. Muse 云端 Linux 沙箱（默认主跑）
+
+- Muse 不在 Windows 本机：**不要使用** `C:\Users\...` 路径，也**不要设置** `127.0.0.1:7897` 代理（云端没有该代理端口）。
+- **优先复用你现有的 `ai-yangmao` 工作区与已带推送凭据的 git remote**（你跑 2h 库存巡检用的那份克隆）。若需新克隆，使用你环境中已配置好推送凭据的 remote 地址；准备好后同步：
+  ```bash
+  cd <你的 ai-yangmao 仓库根目录>
+  git checkout main
+  git -c core.editor=true pull --rebase origin main
+  python3 -c "import lxml" 2>/dev/null || pip install lxml
+  ```
+- 命令映射：下文 PowerShell 里的 `& $py ...` 对应 Muse 在仓库根目录执行 `python3 ...`；`& $node ...` 对应 `node ...`（若环境无 `node`，跳过该项测试并在 ⑦ 汇报注明，不因此阻断数据推送）。
+- **海外 IP 与网络限制**：Muse 云端出口 IP 若在海外，部分国内源（如 `wzyp.cn`）可能超时/403/拒连。单源失败由 `collect.py` 自动隔离并保留旧数据；**绝不手工清空 `data/offers.json`、绝不因失败源删旧报价、绝不手工清除 `unlisted`**。若 ⓪ 网络自检失败，或海外 IP 导致固定源大面积失败、无法产出可信更新，**如实报告 blocker 并停止，不得编造数据**（留给本机手动补跑或后续重试）。
+- **串行与 git 纪律**：Muse 同时负责 2h 库存巡检，**同一工作区内不要并发跑 `collect.py` 与 `stock_watch.py`**（避免同时写 `data/`）。提交身份沿用 Muse 现有配置（`6Ssmallcoat26 <waitaoxiao985@gmail.com>`），提交信息用 `chore: daily collection YYYY-MM-DD (Muse)`。只 `git add data`（及本次明确改过的文档/脚本），**禁止 `git add -A`**；严禁 `git push --force`。
+
+### B. 本机 Windows DSH 手动补跑（备用）
+
+仅当用户在本机 DSH 会话明确要求补跑时使用。工作目录 `E:\Auto_business`，以下命令均在此目录执行：
 
 ```powershell
 $py   = "C:\Users\小外套\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\python.exe"
 $node = "C:\Users\小外套\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\node\bin\node.exe"
 ```
 
-以下命令均在 `E:\Auto_business` 下执行。
-
-可选代理环境变量（仅当 ⓪ 自检中直连失败、代理可用时设置；collect.py 用 urllib，自动读取）：
+可选代理环境变量（仅本机直连失败、代理可用时设置；collect.py 用 urllib，自动读取）：
 
 ```powershell
 $env:HTTP_PROXY  = "http://127.0.0.1:7897"
@@ -25,16 +43,21 @@ $env:HTTPS_PROXY = "http://127.0.0.1:7897"
 
 ## ⓪ 网络自检（必须的第一步）
 
-直连或经代理 `127.0.0.1:7897` 至少一条路径返回 **HTTP 200** 才能继续；两条都失败 → **报告 blocker 并停止，不得编造数据**。
+本机：直连或经代理 `127.0.0.1:7897` 至少一条路径可用；Muse 云端：直连可用（无本地代理）。
 判据：**collect.fetch 不抛异常（源站真实可达）**。用采集器自己的 fetch（同 UA + 2s 限速）探测固定源站，不要探测 google.com——google 直连被 GFW 阻断、代理节点可能已死而源站实际可达，bot-UA 探测 google/jiayl 会误阻断。
+自检失败（Muse 直连失败 / 本机直连+代理均失败）→ **报告 blocker 并停止，不得编造数据**。
 
 ```powershell
-# 直连（期望输出 OK；抛异常即失败）
+# 本机直连（期望输出 OK；抛异常即失败；失败再设代理 env 后重跑同一条命令）
 & $py -c "import sys; sys.path.insert(0,'scripts'); import collect; collect.fetch('https://jiayl.cc/'); print('OK')"
-# 直连失败再设代理 env 后重跑同一条命令（期望 OK）
 ```
 
-仅代理可用时，先设置上面的代理环境变量再采集。
+```bash
+# Muse 云端 Linux 直连（期望输出 OK）
+python3 -c "import sys; sys.path.insert(0,'scripts'); import collect; collect.fetch('https://jiayl.cc/'); print('OK')"
+```
+
+本机仅代理可用时，先设置上面的代理环境变量再采集。
 
 ## ① 固定源采集
 
@@ -52,7 +75,7 @@ git pull --rebase origin main    # 避免基于过期数据采集、减少 ⑥ r
 - **ai_melody（April-Melody-AI，异次元发卡）口径（2026-12-25 起）**：链接直达真实商品页 `https://ai-melody.shop/item/<id>`（旧版猜测的 `#commodity-<id>` 只是哈希锚点、点了会落在首页，已彻底废弃）；适配器剔除已售罄（`stock_state=0` / `stock='已售罄'`）、停售（`status=0`）、隐藏（`hide=1`）与无 id 商品，`即将售罄`（`stock_state=1`）商家页面仍有现货（`is_stock=true`）故保留；同时开启 `verify_stock` 按目录 API 复核库存并在核验成功时立即清退下架项（卡片带 `现货已核`）；`deal_type`/`delivery` 按标题+tags 分类，不再向用户展示「类型待人工核对」。
   - 如需只复核 jiayl 而不重采其他源：`& $py scripts/collect.py --data-dir data --sources-only --only jiayl`，随后照常 `& $py scripts/build.py`（`--only` 不会影响 `sources.json`/`meta.sources` 中其他来源，也不会因 `--if-stale` 跳过）。
 - **source_url 死链防护（`scripts/linkcheck.py`，2026-12-25 起）**：6 个 discovered 源开启 `verify_links`，采集后按 URL 去重复核可达性；仅 HTTP 404/410 判「确认失效」并立即剔除（含既有报价的过期 URL），403/429/5xx/超时等「未能核实」保留，不因网络波动错杀。结果记入 `meta.link_reports`。XYAI 价格页「去入口站购买」旧路径（`/subscribe`、`/vibe-code/dashboard` 实测 404/403）已由 `normalize_source_url` 规范到入口站哈希路由 `https://new.xychatai.com/pastel/#/...`，旧 URL 报价在刷新时清退。
-- 云端兜底：`.github/workflows/daily-fallback.yml`（cron `0 4 * * *` UTC = 北京 12:00）跑 `collect.py --sources-only --if-stale`（当天已采过则跳过）+ build，仅当 data 有变化才提交。本机成功采集后兜底自动空转。
+- 云端兜底：`.github/workflows/daily-fallback.yml`（cron `17 4 * * *` UTC = 北京 12:17，避开整点调度拥堵；GitHub cron 高峰期仍可能延迟数十分钟至数小时）跑 `collect.py --sources-only --if-stale`（当天 `last_collect_date_cn` 已是今天则跳过）+ build，仅当 data 有变化才提交。当天已成功采集后兜底自动空转。
 
 ## ② 全网发现（每天 3–5 个查询，轮换）
 
@@ -79,7 +102,7 @@ git pull --rebase origin main    # 避免基于过期数据采集、减少 ⑥ r
 
 ## ③ 全网 offers
 
-对高价值线索用 web_fetch 抓原页，核实**价格/库存/质保**后才写入（经 collect 适配器或 store.upsert），必须带 `source_url`。
+对高价值线索用网页抓取工具（本机 DSH 用 `web_fetch`，Muse 用其自带网页抓取工具或 `collect.fetch`）抓原页，核实**价格/库存/质保**后才写入（经 collect 适配器或 store.upsert），必须带 `source_url`。
 **不得编造**价格、库存、质保；核实不了的线索不入库，只记入汇报。
 
 ## ④ 风险标注规则
@@ -99,9 +122,19 @@ high 卡片由 build 自动附注："成品号/合租/镜像类存在封号、�
 
 ```powershell
 & $py scripts/build.py          # 生成 site/，容忍空 offers
-& $py -m unittest discover -s tests -v      # Python 测试（期望 70 个全 OK，含 jiayl/ai_melody 现货核验测试）
+& $py -m unittest discover -s tests -v      # Python 测试（期望全部 OK，含 jiayl/ai_melody 现货核验测试）
 & $node --test tests/test_filter.mjs        # 前端筛选测试
 ```
+
+Muse 云端等价命令：
+
+```bash
+python3 scripts/build.py
+python3 -m unittest discover -s tests
+command -v node >/dev/null && node --test tests/test_filter.mjs || echo "skip node test (node not installed)"
+```
+
+若测试全过、随后又有并发 stock-watch 推入新提交导致 `pull --rebase` 重放本提交，rebase 成功且 `python3 scripts/build.py` 预检通过即可推送。
 
 可选本地预览：`& $py -m http.server 8000 --directory site`
 **Windows 注意**：`job_kill` 可能只杀外壳，python http.server 子进程会残留成孤儿继续占用端口。停止后必须验证端口已释放：
@@ -116,9 +149,24 @@ Get-NetTCPConnection -LocalPort 8000 -ErrorAction SilentlyContinue   # 无输出
 ```powershell
 git add data                     # 若修订了本手册，一并 add docs/RUNBOOK.md
 git commit -m "chore: daily collection YYYY-MM-DD"
-git pull --rebase origin main    # push 前必须 rebase，避免与云端兜底提交冲突
+git -c core.editor=true pull --rebase origin main   # push 前必须 rebase，避免与 stock-watch / 云端兜底提交冲突
 git push
 ```
+
+Muse 云端等价流程（与 2h 巡检提交错开，non-fast-forward 或 rebase 冲突时安全重试最多 3 次；冲突无法干净解决时 `git rebase --abort` 前先用 `git status` 确认，宁可放弃本次推送并如实汇报，绝不 `--force`）：
+
+```bash
+git add data    # 只加本次明确改过的文件，禁止 git add -A
+if ! git diff --cached --quiet; then
+  git commit -m "chore: daily collection $(TZ=Asia/Shanghai date +%F) (Muse)"
+fi
+git -c core.editor=true pull --rebase origin main
+git push
+```
+
+若 push 报 non-fast-forward：重新 `git -c core.editor=true pull --rebase origin main` 后再 `git push`；若 rebase 出现 `data/` 冲突且无法自动合并，安全处理（`git rebase --abort`）后重新基于最新 `origin/main` 跑采集或按 id 合并保留双方 `stock_*`/`unlisted` 字段，绝不强行覆盖远端库存巡检结果。
+
+下文 `gh` 验证仅在本机已登录 `gh` 时适用；Muse 若未安装/未登录 `gh`，改用 `git ls-remote origin main` 确认远端已包含自己的提交，并用 `https://waitaoxiao985.github.io/ai-yangmao/` 或 GitHub 公开 API 检查 Pages 状态，在汇报中注明 deploy run 未能直接查询（不因此判任务失败）。
 
 push 到 main 触发 `deploy-pages`（云端 pip install lxml → build → 发布 Pages）。验证：
 

@@ -109,12 +109,12 @@
 
 纯静态站点，无数据库、无服务器运维：
 
-1. **每日全量采集（更新商品与价格）**：本机 DSH 定时任务每天 **08:00（Asia/Shanghai）** 按 [docs/RUNBOOK.md](docs/RUNBOOK.md) 执行发现查询、固定源采集、库存与链接核验、提交并推送 `data/`。商品覆盖与报价价格以这层为准。
+1. **每日全量采集（更新商品与价格）**：Muse 原生定时任务 `ai-yangmao-daily-collect` 每天 **08:00（Asia/Shanghai）** 主跑（2026-12-26 起由本机 DSH 彻底移交 Muse，原 DSH 每日 08:00 定时任务已删除，仅保留本机手动补跑），按 [docs/RUNBOOK.md](docs/RUNBOOK.md) 执行发现查询、固定源采集、库存与链接核验、提交并推送 `data/`。商品覆盖与报价价格以这层为准。
 2. **每 2 小时库存与在架巡检（更新库存数字/等级与上下架状态）**：`scripts/stock_watch.py` 由 Muse 定时任务 `ai-yangmao-stock-watch-2h`（每 2 小时）主跑、GitHub Actions `stock-watch.yml`（偶数小时 `:52` 看门狗 `--if-stale-minutes 150`）兜底，支持 `gh workflow run stock-watch.yml` 手动触发：
    - 直连商家/发卡接口核实 `16688`（精确件数与售罄）、`wzyp`（上下架 `status`）、`ai_melody`（库存等级与售罄），并重抓列表型源核对在架；
    - 带 10 分钟硬时间预算护栏（超时预算用尽时剩余未查项保留上次结果收尾）与「0 成功答复不写盘」安全闸；
    - 有数据变更则提交推送（推送前 rebase；若与并发采集冲突则安全放弃本次推送、下一轮重算，绝不强行覆盖新数据）。
-3. **云端日采兜底**：GitHub Actions `daily-fallback.yml` 每天 **UTC 04:00（北京时间 12:00）** 运行 `python scripts/collect.py --sources-only --if-stale`，仅当天尚未采集成功时补采固定源。
+3. **云端日采兜底**：GitHub Actions `daily-fallback.yml` 每天 **UTC 04:17（北京时间 12:17，避开整点调度拥堵）** 运行 `python scripts/collect.py --sources-only --if-stale`：当天 `last_collect_date_cn` 已是今天则秒退跳过，否则补采固定源（仅作兜底；GitHub cron 高峰期可能延迟数十分钟至数小时）。
 4. **自动构建发布**：任何推送到 `main` 分支的提交都会触发 `deploy-pages.yml` → 运行纯标准库 `python scripts/build.py` 生成 `site/` → 自动发布到 **GitHub Pages**（约 20–30 秒上线）。
 
 `data/` 是唯一数据源；`site/` 为构建产物（已加入 `.gitignore`），不进入版本库。
