@@ -89,9 +89,9 @@
    ]
   }
  },
- "last_stock_watch_iso": "2026-12-26T04:14:07+08:00",
+ "last_stock_watch_iso": "2026-12-26T08:39:04+08:00",
  "stock_watch_summary": {
-  "checked_at": "2026-12-26T04:14:07+08:00",
+  "checked_at": "2026-12-26T08:39:04+08:00",
   "total_offers": 120,
   "targets": 120,
   "answered": 86,
@@ -104,9 +104,8 @@
   },
   "events": {
    "ok": 84,
-   "still_out": 1,
-   "unknown": 34,
-   "delisted": 1
+   "still_out": 2,
+   "unknown": 34
   },
   "per_source_route": {
    "16688 商品接口": {
@@ -147,7 +146,7 @@
     "unknown": 1
    }
   },
-  "duration_seconds": 106.9,
+  "duration_seconds": 76.5,
   "budget_cutoff": false,
   "dry_run": false
  },
