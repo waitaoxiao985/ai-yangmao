@@ -89,30 +89,30 @@
    ]
   }
  },
- "last_stock_watch_iso": "2026-12-26T10:59:55+08:00",
+ "last_stock_watch_iso": "2026-12-26T12:22:09+08:00",
  "stock_watch_summary": {
-  "checked_at": "2026-12-26T10:59:55+08:00",
+  "checked_at": "2026-12-26T12:22:09+08:00",
   "total_offers": 120,
   "targets": 120,
-  "answered": 84,
-  "unknown": 36,
+  "answered": 86,
+  "unknown": 34,
   "active_by_stock_kind": {
    "level": 21,
-   "exact": 12,
+   "exact": 11,
    "listed": 76,
    "unverified": 1
   },
   "events": {
-   "ok": 81,
+   "ok": 82,
    "still_out": 3,
-   "unknown": 36
+   "unknown": 34,
+   "delisted": 1
   },
   "per_source_route": {
    "16688 商品接口": {
     "level": 1,
-    "exact": 7,
-    "out": 1,
-    "unknown": 2
+    "exact": 8,
+    "out": 2
    },
    "商家库存接口（库存等级）": {
     "level": 20,
@@ -147,11 +147,17 @@
     "unknown": 1
    }
   },
-  "duration_seconds": 111.3,
+  "duration_seconds": 120.9,
   "budget_cutoff": false,
   "dry_run": false
  },
  "stock_watch_recent": [
+  {
+   "ts": "2026-12-26T12:22:09+08:00",
+   "kind": "delisted",
+   "title": "Muse AI ｜ 大额 token 成品号",
+   "text": "已下架"
+  },
   {
    "ts": "2026-12-26T10:22:15+08:00",
    "kind": "delisted",
