@@ -146,29 +146,30 @@
    "unverified": []
   }
  },
- "last_stock_watch_iso": "2026-12-26T14:22:17+08:00",
+ "last_stock_watch_iso": "2026-12-26T16:22:34+08:00",
  "stock_watch_summary": {
-  "checked_at": "2026-12-26T14:22:17+08:00",
+  "checked_at": "2026-12-26T16:22:34+08:00",
   "total_offers": 135,
   "targets": 135,
-  "answered": 87,
-  "unknown": 48,
+  "answered": 79,
+  "unknown": 56,
   "active_by_stock_kind": {
    "level": 20,
-   "exact": 15,
-   "listed": 77,
-   "unverified": 14
+   "exact": 16,
+   "listed": 78,
+   "unverified": 13
   },
   "events": {
-   "ok": 85,
-   "unknown": 48,
-   "still_out": 2
+   "ok": 77,
+   "unknown": 56,
+   "revived": 1,
+   "still_out": 1
   },
   "per_source_route": {
    "16688 商品接口": {
-    "exact": 8,
-    "out": 2,
-    "unknown": 1
+    "unknown": 10,
+    "exact": 3,
+    "out": 1
    },
    "商家库存接口（库存等级）": {
     "level": 20
@@ -180,13 +181,7 @@
     "unknown": 36
    },
    "16688 店铺接口": {
-    "unknown": 1
-   },
-   "16688 店铺接口（待核）": {
-    "unknown": 5
-   },
-   "16688 店铺商品接口": {
-    "exact": 3
+    "unknown": 6
    },
    "源站库存数字": {
     "exact": 3
@@ -204,15 +199,20 @@
     "listed": 34
    },
    "外链可达性": {
-    "listed": 5,
-    "unknown": 1
+    "listed": 6
    }
   },
-  "duration_seconds": 163.6,
+  "duration_seconds": 229.0,
   "budget_cutoff": false,
   "dry_run": false
  },
  "stock_watch_recent": [
+  {
+   "ts": "2026-12-26T16:22:34+08:00",
+   "kind": "restocked",
+   "title": "ChatGPT Plus ｜ 代充 / 卡密",
+   "text": "补货上架 · 库存 2 件"
+  },
   {
    "ts": "2026-12-26T14:22:17+08:00",
    "kind": "low_stock",
