@@ -1,6 +1,6 @@
 {
- "last_collect_iso": "2026-12-26T14:08:33+08:00",
- "last_collect_date_cn": "2026-12-26",
+ "last_collect_iso": "2026-12-27T08:00:55+08:00",
+ "last_collect_date_cn": "2026-12-27",
  "sources": {
   "jiayl": {
    "count": 2,
@@ -11,7 +11,7 @@
    "error": "robots"
   },
   "ai_melody": {
-   "count": 20,
+   "count": 22,
    "error": null
   },
   "suzhe": {
@@ -49,54 +49,36 @@
  },
  "last_changes": {
   "added": [
-   "302f9b3f32ed",
-   "dacd50ef3927",
-   "890250ce35da",
-   "8a5b95a70659",
-   "c8a0e638aa0d",
-   "81f5b96acbaa",
-   "109e187d5e81",
-   "4b12cf8d1e57",
-   "38c87568b697",
-   "87293082ae07",
-   "f66f73f485db",
-   "7b5e51a8a99f",
-   "de675c352ef6",
-   "474f05779066",
-   "62aed8f69a6c",
-   "ae0ae3003998",
-   "5aefeb9e58be",
-   "6c39e3dfce20",
-   "d11830e5dbdc"
+   "58bcda345b79",
+   "140a3a987641",
+   "60c722b90f86",
+   "a638b63d5339"
   ],
-  "price_changed": [
-   "3e37dbcb18e0"
-  ],
+  "price_changed": [],
   "revived": [],
   "pruned": [
-   "118f3e44652d",
-   "a1e23abe3aa0",
-   "58bcda345b79",
-   "63088f60e373"
+   "7112ac9bd4e4",
+   "cb91b410068f"
   ]
  },
  "stock_reports": {
   "jiayl": {
-   "checked": 2,
+   "checked": 3,
    "kept": 2,
-   "removed": 0,
+   "removed": 1,
    "errors": 0,
    "reasons": {
-    "ok": 2
+    "ok": 2,
+    "merchant_not_exists": 1
    }
   },
   "ai_melody": {
-   "checked": 20,
-   "kept": 20,
+   "checked": 22,
+   "kept": 22,
    "removed": 0,
    "errors": 0,
    "reasons": {
-    "ok": 20
+    "ok": 22
    }
   }
  },
@@ -107,7 +89,18 @@
    "removed": 0,
    "dead_urls": [],
    "unverified": [
-    "https://catfk.com/item/4g90r2"
+    "https://www.16688.com.cn/shop/S323867",
+    "https://www.16688.com.cn/shop/S556321",
+    "https://www.16688.com.cn/shop/S872517",
+    "https://wzyp.cn/item/8k3jpm",
+    "https://wzyp.cn/item/cg8dg1",
+    "https://wzyp.cn/item/dq3few",
+    "https://wzyp.cn/item/e90utx",
+    "https://wzyp.cn/item/h3imfv",
+    "https://wzyp.cn/item/jwdh4f",
+    "https://wzyp.cn/item/qc9l4f",
+    "https://wzyp.cn/item/wzg0uj",
+    "https://wzyp.cn/item/zyvy3i"
    ]
   },
   "gpthubs_mirror": {
@@ -146,34 +139,33 @@
    "unverified": []
   }
  },
- "last_stock_watch_iso": "2026-12-27T08:08:22+08:00",
+ "last_stock_watch_iso": "2026-12-27T03:07:24+08:00",
  "stock_watch_summary": {
-  "checked_at": "2026-12-27T08:08:22+08:00",
+  "checked_at": "2026-12-27T03:07:24+08:00",
   "total_offers": 135,
   "targets": 135,
-  "answered": 83,
-  "unknown": 52,
+  "answered": 89,
+  "unknown": 46,
   "active_by_stock_kind": {
-   "level": 18,
+   "level": 19,
    "exact": 15,
    "listed": 78,
    "unverified": 13
   },
   "events": {
-   "ok": 80,
+   "ok": 86,
    "delisted": 1,
-   "still_out": 2,
-   "unknown": 52
+   "unknown": 46,
+   "still_out": 2
   },
   "per_source_route": {
    "16688 商品接口": {
-    "unknown": 6,
-    "exact": 7,
-    "out": 1
+    "exact": 12,
+    "out": 2
    },
    "商家库存接口（库存等级）": {
-    "level": 18,
-    "out": 2
+    "level": 19,
+    "out": 1
    },
    "wzyp 商品接口": {
     "unknown": 4
@@ -182,10 +174,7 @@
     "unknown": 36
    },
    "16688 店铺接口（待核）": {
-    "unknown": 4
-   },
-   "16688 店铺接口": {
-    "unknown": 2
+    "unknown": 6
    },
    "源站库存数字": {
     "exact": 3
@@ -206,17 +195,11 @@
     "listed": 6
    }
   },
-  "duration_seconds": 370.1,
+  "duration_seconds": 118.4,
   "budget_cutoff": false,
   "dry_run": false
  },
  "stock_watch_recent": [
-  {
-   "ts": "2026-12-27T08:08:22+08:00",
-   "kind": "delisted",
-   "title": "Grok·X推特·Cursor 8 美刀三合一订阅 Plus 月卡",
-   "text": "已售罄"
-  },
   {
    "ts": "2026-12-27T03:07:24+08:00",
    "kind": "delisted",
