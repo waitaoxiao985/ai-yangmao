@@ -139,9 +139,9 @@
    "unverified": []
   }
  },
- "last_stock_watch_iso": "2026-12-27T12:22:21+08:00",
+ "last_stock_watch_iso": "2026-12-27T12:32:01+08:00",
  "stock_watch_summary": {
-  "checked_at": "2026-12-27T12:22:21+08:00",
+  "checked_at": "2026-12-27T12:32:01+08:00",
   "total_offers": 137,
   "targets": 137,
   "answered": 91,
@@ -172,10 +172,7 @@
     "unknown": 36
    },
    "16688 店铺接口（待核）": {
-    "unknown": 5
-   },
-   "16688 店铺接口": {
-    "unknown": 1
+    "unknown": 6
    },
    "源站库存数字": {
     "exact": 3
@@ -196,7 +193,7 @@
     "listed": 6
    }
   },
-  "duration_seconds": 157.2,
+  "duration_seconds": 117.8,
   "budget_cutoff": false,
   "dry_run": false
  },
