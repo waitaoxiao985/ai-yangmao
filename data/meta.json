@@ -139,31 +139,34 @@
    "unverified": []
   }
  },
- "last_stock_watch_iso": "2026-12-27T12:32:01+08:00",
+ "last_stock_watch_iso": "2026-12-27T14:22:38+08:00",
  "stock_watch_summary": {
-  "checked_at": "2026-12-27T12:32:01+08:00",
+  "checked_at": "2026-12-27T14:22:38+08:00",
   "total_offers": 137,
   "targets": 137,
-  "answered": 91,
-  "unknown": 46,
+  "answered": 85,
+  "unknown": 52,
   "active_by_stock_kind": {
-   "level": 22,
+   "level": 20,
    "exact": 15,
    "listed": 78,
    "unverified": 13
   },
   "events": {
-   "ok": 89,
-   "unknown": 46,
+   "ok": 81,
+   "delisted": 2,
+   "unknown": 52,
    "still_out": 2
   },
   "per_source_route": {
    "16688 商品接口": {
-    "exact": 12,
+    "exact": 6,
+    "unknown": 6,
     "out": 2
    },
    "商家库存接口（库存等级）": {
-    "level": 22
+    "level": 20,
+    "out": 2
    },
    "wzyp 商品接口": {
     "unknown": 4
@@ -171,8 +174,11 @@
    "wzyp 熔断保护": {
     "unknown": 36
    },
+   "16688 店铺接口": {
+    "unknown": 5
+   },
    "16688 店铺接口（待核）": {
-    "unknown": 6
+    "unknown": 1
    },
    "源站库存数字": {
     "exact": 3
@@ -193,11 +199,23 @@
     "listed": 6
    }
   },
-  "duration_seconds": 117.8,
+  "duration_seconds": 144.2,
   "budget_cutoff": false,
   "dry_run": false
  },
  "stock_watch_recent": [
+  {
+   "ts": "2026-12-27T14:22:38+08:00",
+   "kind": "delisted",
+   "title": "muse成品账号｜10/300亿额度｜仅质保发货后1小时内",
+   "text": "已售罄"
+  },
+  {
+   "ts": "2026-12-27T14:22:38+08:00",
+   "kind": "delisted",
+   "title": "Kling可灵 AI Standard 账号 1 个月 — 660–1000 积分（质保 2 天）",
+   "text": "已售罄"
+  },
   {
    "ts": "2026-12-27T12:22:21+08:00",
    "kind": "low_stock",
