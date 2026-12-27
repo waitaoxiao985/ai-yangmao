@@ -139,33 +139,34 @@
    "unverified": []
   }
  },
- "last_stock_watch_iso": "2026-12-27T03:07:24+08:00",
+ "last_stock_watch_iso": "2026-12-27T08:08:22+08:00",
  "stock_watch_summary": {
-  "checked_at": "2026-12-27T03:07:24+08:00",
+  "checked_at": "2026-12-27T08:08:22+08:00",
   "total_offers": 135,
   "targets": 135,
-  "answered": 89,
-  "unknown": 46,
+  "answered": 83,
+  "unknown": 52,
   "active_by_stock_kind": {
-   "level": 19,
+   "level": 18,
    "exact": 15,
    "listed": 78,
    "unverified": 13
   },
   "events": {
-   "ok": 86,
+   "ok": 80,
    "delisted": 1,
-   "unknown": 46,
-   "still_out": 2
+   "still_out": 2,
+   "unknown": 52
   },
   "per_source_route": {
    "16688 商品接口": {
-    "exact": 12,
-    "out": 2
+    "unknown": 6,
+    "exact": 7,
+    "out": 1
    },
    "商家库存接口（库存等级）": {
-    "level": 19,
-    "out": 1
+    "level": 18,
+    "out": 2
    },
    "wzyp 商品接口": {
     "unknown": 4
@@ -174,7 +175,10 @@
     "unknown": 36
    },
    "16688 店铺接口（待核）": {
-    "unknown": 6
+    "unknown": 4
+   },
+   "16688 店铺接口": {
+    "unknown": 2
    },
    "源站库存数字": {
     "exact": 3
@@ -195,11 +199,17 @@
     "listed": 6
    }
   },
-  "duration_seconds": 118.4,
+  "duration_seconds": 370.1,
   "budget_cutoff": false,
   "dry_run": false
  },
  "stock_watch_recent": [
+  {
+   "ts": "2026-12-27T08:08:22+08:00",
+   "kind": "delisted",
+   "title": "Grok·X推特·Cursor 8 美刀三合一订阅 Plus 月卡",
+   "text": "已售罄"
+  },
   {
    "ts": "2026-12-27T03:07:24+08:00",
    "kind": "delisted",
