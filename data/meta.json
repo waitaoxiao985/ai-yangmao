@@ -139,32 +139,33 @@
    "unverified": []
   }
  },
- "last_stock_watch_iso": "2026-12-28T00:22:14+08:00",
+ "last_stock_watch_iso": "2026-12-28T02:22:19+08:00",
  "stock_watch_summary": {
-  "checked_at": "2026-12-28T00:22:14+08:00",
+  "checked_at": "2026-12-28T02:22:19+08:00",
   "total_offers": 137,
   "targets": 137,
-  "answered": 82,
-  "unknown": 55,
+  "answered": 92,
+  "unknown": 45,
   "active_by_stock_kind": {
-   "level": 19,
-   "exact": 14,
+   "level": 20,
+   "exact": 16,
    "listed": 78,
-   "unverified": 13
+   "unverified": 12
   },
   "events": {
-   "ok": 79,
-   "still_out": 3,
-   "unknown": 55
+   "ok": 86,
+   "still_out": 4,
+   "unknown": 45,
+   "revived": 2
   },
   "per_source_route": {
    "16688 商品接口": {
-    "unknown": 9,
-    "exact": 5
+    "exact": 12,
+    "out": 2
    },
    "商家库存接口（库存等级）": {
-    "level": 19,
-    "out": 3
+    "level": 20,
+    "out": 2
    },
    "wzyp 商品接口": {
     "unknown": 4
@@ -172,8 +173,11 @@
    "wzyp 熔断保护": {
     "unknown": 36
    },
-   "16688 店铺接口": {
-    "unknown": 6
+   "16688 店铺接口（待核）": {
+    "unknown": 5
+   },
+   "16688 店铺商品接口": {
+    "exact": 1
    },
    "源站库存数字": {
     "exact": 3
@@ -194,11 +198,29 @@
     "listed": 6
    }
   },
-  "duration_seconds": 247.0,
+  "duration_seconds": 129.9,
   "budget_cutoff": false,
   "dry_run": false
  },
  "stock_watch_recent": [
+  {
+   "ts": "2026-12-28T02:22:19+08:00",
+   "kind": "restocked",
+   "title": "ChatGPT Plus ｜ 代充 / 卡密",
+   "text": "补货上架 · 库存 2 件"
+  },
+  {
+   "ts": "2026-12-28T02:22:19+08:00",
+   "kind": "rise",
+   "title": "Gemini Pro 充值与代充",
+   "text": "源站涨价 ¥103.88 → ¥111.72"
+  },
+  {
+   "ts": "2026-12-28T02:22:19+08:00",
+   "kind": "restocked",
+   "title": "Claude pro 1个月官方直充免k美区成品账号（稳定）",
+   "text": "补货上架 · 库存一般"
+  },
   {
    "ts": "2026-12-27T22:22:36+08:00",
    "kind": "restocked",
@@ -360,24 +382,6 @@
    "kind": "low_stock",
    "title": "Notion ｜ 商业版 / Plus 激活",
    "text": "库存告急 · 库存 2 件"
-  },
-  {
-   "ts": "2026-12-26T12:22:09+08:00",
-   "kind": "delisted",
-   "title": "Muse AI ｜ 大额 token 成品号",
-   "text": "已下架"
-  },
-  {
-   "ts": "2026-12-26T10:22:15+08:00",
-   "kind": "delisted",
-   "title": "【请下预定单】反重力 ulrta 企业team版母号 5x 额度（包反重力首登）",
-   "text": "已售罄"
-  },
-  {
-   "ts": "2026-12-26T04:14:07+08:00",
-   "kind": "rise",
-   "title": "Gemini Pro 1个月会员成品号---2年以上老号---质保订阅及封号---无反重力",
-   "text": "源站涨价 ¥63.80 → ¥71.50"
   }
  ]
 }
