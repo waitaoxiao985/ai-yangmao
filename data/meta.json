@@ -139,23 +139,22 @@
    "unverified": []
   }
  },
- "last_stock_watch_iso": "2026-12-27T16:24:17+08:00",
+ "last_stock_watch_iso": "2026-12-27T18:22:04+08:00",
  "stock_watch_summary": {
-  "checked_at": "2026-12-27T16:24:17+08:00",
+  "checked_at": "2026-12-27T18:22:04+08:00",
   "total_offers": 137,
   "targets": 137,
   "answered": 91,
   "unknown": 46,
   "active_by_stock_kind": {
-   "level": 21,
+   "level": 20,
    "exact": 14,
    "listed": 78,
    "unverified": 13
   },
   "events": {
    "ok": 86,
-   "revived": 1,
-   "still_out": 3,
+   "still_out": 4,
    "unknown": 46,
    "delisted": 1
   },
@@ -165,8 +164,8 @@
     "out": 3
    },
    "商家库存接口（库存等级）": {
-    "level": 21,
-    "out": 1
+    "level": 20,
+    "out": 2
    },
    "wzyp 商品接口": {
     "unknown": 4
@@ -196,11 +195,35 @@
     "listed": 6
    }
   },
-  "duration_seconds": 113.2,
+  "duration_seconds": 103.6,
   "budget_cutoff": false,
   "dry_run": false
  },
  "stock_watch_recent": [
+  {
+   "ts": "2026-12-27T18:22:04+08:00",
+   "kind": "rise",
+   "title": "Gemini Pro 充值与代充",
+   "text": "源站涨价 ¥86.00 → ¥98.00"
+  },
+  {
+   "ts": "2026-12-27T18:22:04+08:00",
+   "kind": "low_stock",
+   "title": "Gemini Pro 1个月会员成品号---6年以上老号---质保订阅及封号---无反重力",
+   "text": "库存告急 · 库存 5 件"
+  },
+  {
+   "ts": "2026-12-27T18:22:04+08:00",
+   "kind": "rise",
+   "title": "Gemini Pro 充值与代充",
+   "text": "源站涨价 ¥90.10 → ¥103.88"
+  },
+  {
+   "ts": "2026-12-27T18:22:04+08:00",
+   "kind": "delisted",
+   "title": "Gemini ulrta20x官方代开通（5x已下架）",
+   "text": "已售罄"
+  },
   {
    "ts": "2026-12-27T16:24:17+08:00",
    "kind": "restocked",
@@ -356,30 +379,6 @@
    "kind": "restocked",
    "title": "ChatGPT Plus ｜ 代充 / 卡密",
    "text": "补货上架 · 库存 1 件"
-  },
-  {
-   "ts": "2026-12-25T23:41:42+08:00",
-   "kind": "delisted",
-   "title": "ChatGPT Plus ｜ 代充 / 卡密",
-   "text": "已售罄"
-  },
-  {
-   "ts": "2026-12-25T23:40:19+08:00",
-   "kind": "delisted",
-   "title": "ChatGPT Go ｜ 官方轻量订阅",
-   "text": "链接商品不符"
-  },
-  {
-   "ts": "2026-12-25T23:40:19+08:00",
-   "kind": "delisted",
-   "title": "ChatGPT Plus ｜ 拼车车位",
-   "text": "链接商品不符"
-  },
-  {
-   "ts": "2026-12-25T23:40:19+08:00",
-   "kind": "delisted",
-   "title": "ChatGPT Pro 10X ｜ 官方代充（200刀档）",
-   "text": "链接商品不符"
   }
  ]
 }
