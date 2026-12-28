@@ -153,45 +153,48 @@
    "unverified": []
   }
  },
- "last_stock_watch_iso": "2026-12-28T06:22:08+08:00",
+ "last_stock_watch_iso": "2026-12-28T08:22:18+08:00",
  "stock_watch_summary": {
-  "checked_at": "2026-12-28T06:22:08+08:00",
-  "total_offers": 137,
-  "targets": 137,
-  "answered": 83,
-  "unknown": 54,
+  "checked_at": "2026-12-28T08:22:18+08:00",
+  "total_offers": 162,
+  "targets": 162,
+  "answered": 101,
+  "unknown": 61,
   "active_by_stock_kind": {
-   "level": 20,
-   "exact": 15,
-   "listed": 78,
-   "unverified": 12
+   "level": 21,
+   "exact": 18,
+   "listed": 85,
+   "unverified": 27
   },
   "events": {
-   "ok": 80,
+   "ok": 97,
+   "unknown": 61,
    "still_out": 3,
-   "unknown": 54
+   "delisted": 1
   },
   "per_source_route": {
    "16688 商品接口": {
-    "exact": 5,
-    "unknown": 9,
-    "out": 1
+    "exact": 14,
+    "out": 3,
+    "unknown": 2
    },
    "商家库存接口（库存等级）": {
-    "level": 20,
-    "out": 2
+    "level": 21
    },
    "wzyp 商品接口": {
     "unknown": 4
    },
    "wzyp 熔断保护": {
-    "unknown": 36
+    "unknown": 47
    },
    "16688 店铺接口": {
-    "unknown": 3
+    "unknown": 1
    },
    "16688 店铺接口（待核）": {
-    "unknown": 2
+    "unknown": 7
+   },
+   "16688 店铺商品接口": {
+    "out": 1
    },
    "源站库存数字": {
     "exact": 3
@@ -209,14 +212,26 @@
     "listed": 34
    },
    "外链可达性": {
-    "listed": 6
+    "listed": 13
    }
   },
-  "duration_seconds": 202.1,
+  "duration_seconds": 192.7,
   "budget_cutoff": false,
   "dry_run": false
  },
  "stock_watch_recent": [
+  {
+   "ts": "2026-12-28T08:22:18+08:00",
+   "kind": "low_stock",
+   "title": "Gemini Pro 1个月会员成品号---6年以上老号---质保订阅及封号---无反重力",
+   "text": "库存告急 · 库存 5 件"
+  },
+  {
+   "ts": "2026-12-28T08:22:18+08:00",
+   "kind": "delisted",
+   "title": "Gemini Pro ｜ 独享成品号",
+   "text": "已售罄"
+  },
   {
    "ts": "2026-12-28T04:22:07+08:00",
    "kind": "delisted",
@@ -383,18 +398,6 @@
    "ts": "2026-12-26T18:22:11+08:00",
    "kind": "low_stock",
    "title": "Gemini Pro 1个月会员成品号---6年以上老号---质保订阅及封号---无反重力",
-   "text": "库存告急 · 库存 5 件"
-  },
-  {
-   "ts": "2026-12-26T16:22:34+08:00",
-   "kind": "restocked",
-   "title": "ChatGPT Plus ｜ 代充 / 卡密",
-   "text": "补货上架 · 库存 2 件"
-  },
-  {
-   "ts": "2026-12-26T14:22:17+08:00",
-   "kind": "low_stock",
-   "title": "ChatGPT Plus ｜ 官方直充",
    "text": "库存告急 · 库存 5 件"
   }
  ]
