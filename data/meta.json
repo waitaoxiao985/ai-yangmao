@@ -153,30 +153,30 @@
    "unverified": []
   }
  },
- "last_stock_watch_iso": "2026-12-28T12:22:33+08:00",
+ "last_stock_watch_iso": "2026-12-28T14:22:04+08:00",
  "stock_watch_summary": {
-  "checked_at": "2026-12-28T12:22:33+08:00",
+  "checked_at": "2026-12-28T14:22:04+08:00",
   "total_offers": 162,
   "targets": 162,
-  "answered": 100,
-  "unknown": 62,
+  "answered": 101,
+  "unknown": 61,
   "active_by_stock_kind": {
    "level": 21,
-   "exact": 19,
+   "exact": 17,
    "listed": 85,
    "unverified": 26
   },
   "events": {
    "ok": 95,
-   "unknown": 62,
+   "unknown": 61,
    "still_out": 4,
-   "revived": 1
+   "delisted": 2
   },
   "per_source_route": {
    "16688 商品接口": {
-    "exact": 13,
-    "out": 3,
-    "unknown": 3
+    "exact": 12,
+    "out": 5,
+    "unknown": 2
    },
    "商家库存接口（库存等级）": {
     "level": 21
@@ -188,10 +188,10 @@
     "unknown": 47
    },
    "16688 店铺接口（待核）": {
-    "unknown": 4
+    "unknown": 7
    },
    "16688 店铺接口": {
-    "unknown": 4
+    "unknown": 1
    },
    "16688 店铺商品接口": {
     "out": 1
@@ -215,11 +215,23 @@
     "listed": 13
    }
   },
-  "duration_seconds": 241.2,
+  "duration_seconds": 238.8,
   "budget_cutoff": false,
   "dry_run": false
  },
  "stock_watch_recent": [
+  {
+   "ts": "2026-12-28T14:22:04+08:00",
+   "kind": "delisted",
+   "title": "Gemini Pro 充值与代充",
+   "text": "已下架"
+  },
+  {
+   "ts": "2026-12-28T14:22:04+08:00",
+   "kind": "delisted",
+   "title": "Gemini Pro 3个月成品号 网页版（不包反重力）",
+   "text": "已下架"
+  },
   {
    "ts": "2026-12-28T12:22:33+08:00",
    "kind": "rise",
@@ -387,18 +399,6 @@
    "kind": "restocked",
    "title": "ChatGPT Plus ｜ 代充 / 卡密",
    "text": "补货上架 · 库存 22 件"
-  },
-  {
-   "ts": "2026-12-27T00:22:25+08:00",
-   "kind": "drop",
-   "title": "Gemini Pro 充值与代充",
-   "text": "源站降价 ¥86.50 → ¥86.00"
-  },
-  {
-   "ts": "2026-12-27T00:22:25+08:00",
-   "kind": "rise",
-   "title": "Gemini Pro 充值与代充",
-   "text": "源站涨价 ¥86.48 → ¥91.16"
   }
  ]
 }
