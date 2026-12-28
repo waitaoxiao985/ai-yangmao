@@ -153,30 +153,30 @@
    "unverified": []
   }
  },
- "last_stock_watch_iso": "2026-12-28T18:22:08+08:00",
+ "last_stock_watch_iso": "2026-12-28T20:22:14+08:00",
  "stock_watch_summary": {
-  "checked_at": "2026-12-28T18:22:08+08:00",
+  "checked_at": "2026-12-28T20:22:14+08:00",
   "total_offers": 162,
   "targets": 162,
-  "answered": 103,
-  "unknown": 59,
+  "answered": 102,
+  "unknown": 60,
   "active_by_stock_kind": {
    "level": 21,
-   "exact": 19,
+   "exact": 16,
    "listed": 85,
    "unverified": 26
   },
   "events": {
-   "ok": 97,
-   "unknown": 59,
-   "revived": 2,
-   "still_out": 3,
-   "delisted": 1
+   "ok": 95,
+   "unknown": 60,
+   "delisted": 3,
+   "still_out": 4
   },
   "per_source_route": {
    "16688 商品接口": {
-    "exact": 16,
-    "out": 3
+    "unknown": 1,
+    "out": 6,
+    "exact": 12
    },
    "商家库存接口（库存等级）": {
     "level": 21
@@ -212,11 +212,29 @@
     "listed": 13
    }
   },
-  "duration_seconds": 169.3,
+  "duration_seconds": 192.5,
   "budget_cutoff": false,
   "dry_run": false
  },
  "stock_watch_recent": [
+  {
+   "ts": "2026-12-28T20:22:14+08:00",
+   "kind": "delisted",
+   "title": "ChatGPT Plus ｜ 代充 / 卡密",
+   "text": "已售罄"
+  },
+  {
+   "ts": "2026-12-28T20:22:14+08:00",
+   "kind": "delisted",
+   "title": "Gemini Pro 充值与代充",
+   "text": "已下架"
+  },
+  {
+   "ts": "2026-12-28T20:22:14+08:00",
+   "kind": "delisted",
+   "title": "Gemini 成品号 高权重美区反重力普号 （保一小时内首登封号）适合订阅utral和pro 带rt 实测过薅羊毛概率很高，但是不质保必过",
+   "text": "已下架"
+  },
   {
    "ts": "2026-12-28T18:22:08+08:00",
    "kind": "restocked",
@@ -378,24 +396,6 @@
    "kind": "restocked",
    "title": "Gemini ulrta20x官方代开通（5x已下架）",
    "text": "补货上架 · 库存一般"
-  },
-  {
-   "ts": "2026-12-27T20:22:04+08:00",
-   "kind": "delisted",
-   "title": "muse成品账号｜10/300亿额度｜仅质保发货后1小时内",
-   "text": "已售罄"
-  },
-  {
-   "ts": "2026-12-27T20:22:04+08:00",
-   "kind": "delisted",
-   "title": "Claude pro 1个月官方直充免k美区成品账号（稳定）",
-   "text": "已售罄"
-  },
-  {
-   "ts": "2026-12-27T18:22:04+08:00",
-   "kind": "rise",
-   "title": "Gemini Pro 充值与代充",
-   "text": "源站涨价 ¥86.00 → ¥98.00"
   }
  ]
 }
