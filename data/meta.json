@@ -153,30 +153,30 @@
    "unverified": []
   }
  },
- "last_stock_watch_iso": "2026-12-28T16:22:18+08:00",
+ "last_stock_watch_iso": "2026-12-28T18:22:08+08:00",
  "stock_watch_summary": {
-  "checked_at": "2026-12-28T16:22:18+08:00",
+  "checked_at": "2026-12-28T18:22:08+08:00",
   "total_offers": 162,
   "targets": 162,
   "answered": 103,
   "unknown": 59,
   "active_by_stock_kind": {
    "level": 21,
-   "exact": 18,
+   "exact": 19,
    "listed": 85,
    "unverified": 26
   },
   "events": {
-   "ok": 95,
+   "ok": 97,
    "unknown": 59,
+   "revived": 2,
    "still_out": 3,
-   "delisted": 2,
-   "revived": 3
+   "delisted": 1
   },
   "per_source_route": {
    "16688 商品接口": {
-    "exact": 15,
-    "out": 4
+    "exact": 16,
+    "out": 3
    },
    "商家库存接口（库存等级）": {
     "level": 21
@@ -212,11 +212,35 @@
     "listed": 13
    }
   },
-  "duration_seconds": 128.6,
+  "duration_seconds": 169.3,
   "budget_cutoff": false,
   "dry_run": false
  },
  "stock_watch_recent": [
+  {
+   "ts": "2026-12-28T18:22:08+08:00",
+   "kind": "restocked",
+   "title": "ChatGPT Plus ｜ 代充 / 卡密",
+   "text": "补货上架 · 库存 1 件"
+  },
+  {
+   "ts": "2026-12-28T18:22:08+08:00",
+   "kind": "restocked",
+   "title": "Gemini Pro ｜ 家庭组车位",
+   "text": "补货上架 · 库存 8 件"
+  },
+  {
+   "ts": "2026-12-28T18:22:08+08:00",
+   "kind": "low_stock",
+   "title": "Gemini 成品号 高权重美区反重力普号 （保一小时内首登封号）适合订阅utral和pro 带rt 实测过薅羊毛概率很高，但是不质保必过",
+   "text": "库存告急 · 库存 5 件"
+  },
+  {
+   "ts": "2026-12-28T18:22:08+08:00",
+   "kind": "delisted",
+   "title": "Gemini Pro 充值与代充",
+   "text": "已下架"
+  },
   {
    "ts": "2026-12-28T16:22:18+08:00",
    "kind": "delisted",
@@ -372,30 +396,6 @@
    "kind": "rise",
    "title": "Gemini Pro 充值与代充",
    "text": "源站涨价 ¥86.00 → ¥98.00"
-  },
-  {
-   "ts": "2026-12-27T18:22:04+08:00",
-   "kind": "low_stock",
-   "title": "Gemini Pro 1个月会员成品号---6年以上老号---质保订阅及封号---无反重力",
-   "text": "库存告急 · 库存 5 件"
-  },
-  {
-   "ts": "2026-12-27T18:22:04+08:00",
-   "kind": "rise",
-   "title": "Gemini Pro 充值与代充",
-   "text": "源站涨价 ¥90.10 → ¥103.88"
-  },
-  {
-   "ts": "2026-12-27T18:22:04+08:00",
-   "kind": "delisted",
-   "title": "Gemini ulrta20x官方代开通（5x已下架）",
-   "text": "已售罄"
-  },
-  {
-   "ts": "2026-12-27T16:24:17+08:00",
-   "kind": "restocked",
-   "title": "muse成品账号｜10/300亿额度｜仅质保发货后1小时内",
-   "text": "补货上架 · 即将售罄"
   }
  ]
 }
