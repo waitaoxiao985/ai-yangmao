@@ -153,30 +153,30 @@
    "unverified": []
   }
  },
- "last_stock_watch_iso": "2026-12-28T14:22:04+08:00",
+ "last_stock_watch_iso": "2026-12-28T16:22:18+08:00",
  "stock_watch_summary": {
-  "checked_at": "2026-12-28T14:22:04+08:00",
+  "checked_at": "2026-12-28T16:22:18+08:00",
   "total_offers": 162,
   "targets": 162,
-  "answered": 101,
-  "unknown": 61,
+  "answered": 103,
+  "unknown": 59,
   "active_by_stock_kind": {
    "level": 21,
-   "exact": 17,
+   "exact": 18,
    "listed": 85,
    "unverified": 26
   },
   "events": {
    "ok": 95,
-   "unknown": 61,
-   "still_out": 4,
-   "delisted": 2
+   "unknown": 59,
+   "still_out": 3,
+   "delisted": 2,
+   "revived": 3
   },
   "per_source_route": {
    "16688 商品接口": {
-    "exact": 12,
-    "out": 5,
-    "unknown": 2
+    "exact": 15,
+    "out": 4
    },
    "商家库存接口（库存等级）": {
     "level": 21
@@ -188,10 +188,7 @@
     "unknown": 47
    },
    "16688 店铺接口（待核）": {
-    "unknown": 7
-   },
-   "16688 店铺接口": {
-    "unknown": 1
+    "unknown": 8
    },
    "16688 店铺商品接口": {
     "out": 1
@@ -215,11 +212,65 @@
     "listed": 13
    }
   },
-  "duration_seconds": 238.8,
+  "duration_seconds": 128.6,
   "budget_cutoff": false,
   "dry_run": false
  },
  "stock_watch_recent": [
+  {
+   "ts": "2026-12-28T16:22:18+08:00",
+   "kind": "delisted",
+   "title": "Gemini Pro ｜ 家庭组车位",
+   "text": "已售罄"
+  },
+  {
+   "ts": "2026-12-28T16:22:18+08:00",
+   "kind": "restocked",
+   "title": "Gemini Pro 充值与代充",
+   "text": "补货上架 · 库存 132 件"
+  },
+  {
+   "ts": "2026-12-28T16:22:18+08:00",
+   "kind": "drop",
+   "title": "Codex ｜ 点数额度充值",
+   "text": "源站降价 ¥66.69 → ¥66.67"
+  },
+  {
+   "ts": "2026-12-28T16:22:18+08:00",
+   "kind": "restocked",
+   "title": "Kiro ｜ AWS 编程助手号",
+   "text": "补货上架 · 库存 43 件"
+  },
+  {
+   "ts": "2026-12-28T16:22:18+08:00",
+   "kind": "drop",
+   "title": "Gemini 成品号 高权重美区反重力普号 （保一小时内首登封号）适合订阅utral和pro 带rt 实测过薅羊毛概率很高，但是不质保必过",
+   "text": "源站降价 ¥19.25 → ¥16.50"
+  },
+  {
+   "ts": "2026-12-28T16:22:18+08:00",
+   "kind": "delisted",
+   "title": "ChatGPT Plus ｜ 官方直充",
+   "text": "已下架"
+  },
+  {
+   "ts": "2026-12-28T16:22:18+08:00",
+   "kind": "low_stock",
+   "title": "Notion ｜ 商业版 / Plus 激活",
+   "text": "库存告急 · 库存 5 件"
+  },
+  {
+   "ts": "2026-12-28T16:22:18+08:00",
+   "kind": "rise",
+   "title": "Gemini ulrta20x官方代开通（5x已下架）",
+   "text": "源站涨价 ¥1288.00 → ¥1328.00"
+  },
+  {
+   "ts": "2026-12-28T16:22:18+08:00",
+   "kind": "restocked",
+   "title": "Gemini Pro 3个月成品号 网页版（不包反重力）",
+   "text": "补货上架 · 库存 33 件"
+  },
   {
    "ts": "2026-12-28T14:22:04+08:00",
    "kind": "delisted",
@@ -345,60 +396,6 @@
    "kind": "restocked",
    "title": "muse成品账号｜10/300亿额度｜仅质保发货后1小时内",
    "text": "补货上架 · 即将售罄"
-  },
-  {
-   "ts": "2026-12-27T16:24:17+08:00",
-   "kind": "delisted",
-   "title": "ChatGPT Plus ｜ 代充 / 卡密",
-   "text": "已售罄"
-  },
-  {
-   "ts": "2026-12-27T16:24:17+08:00",
-   "kind": "drop",
-   "title": "Gemini Pro 1个月会员成品号---6年以上老号---质保订阅及封号---无反重力",
-   "text": "源站降价 ¥71.50 → ¥63.80"
-  },
-  {
-   "ts": "2026-12-27T16:24:17+08:00",
-   "kind": "drop",
-   "title": "Gemini Pro 充值与代充",
-   "text": "源站降价 ¥91.16 → ¥90.10"
-  },
-  {
-   "ts": "2026-12-27T14:22:38+08:00",
-   "kind": "delisted",
-   "title": "muse成品账号｜10/300亿额度｜仅质保发货后1小时内",
-   "text": "已售罄"
-  },
-  {
-   "ts": "2026-12-27T14:22:38+08:00",
-   "kind": "delisted",
-   "title": "Kling可灵 AI Standard 账号 1 个月 — 660–1000 积分（质保 2 天）",
-   "text": "已售罄"
-  },
-  {
-   "ts": "2026-12-27T12:22:21+08:00",
-   "kind": "low_stock",
-   "title": "ChatGPT Plus ｜ 代充 / 卡密",
-   "text": "库存告急 · 库存 2 件"
-  },
-  {
-   "ts": "2026-12-27T08:08:22+08:00",
-   "kind": "delisted",
-   "title": "Grok·X推特·Cursor 8 美刀三合一订阅 Plus 月卡",
-   "text": "已售罄"
-  },
-  {
-   "ts": "2026-12-27T03:07:24+08:00",
-   "kind": "delisted",
-   "title": "grok 一个月 plus 成品账号（质保7天）",
-   "text": "已售罄"
-  },
-  {
-   "ts": "2026-12-27T00:22:25+08:00",
-   "kind": "restocked",
-   "title": "ChatGPT Plus ｜ 代充 / 卡密",
-   "text": "补货上架 · 库存 22 件"
   }
  ]
 }
