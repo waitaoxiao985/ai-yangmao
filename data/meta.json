@@ -153,9 +153,9 @@
    "unverified": []
   }
  },
- "last_stock_watch_iso": "2026-12-28T08:22:18+08:00",
+ "last_stock_watch_iso": "2026-12-28T10:22:24+08:00",
  "stock_watch_summary": {
-  "checked_at": "2026-12-28T08:22:18+08:00",
+  "checked_at": "2026-12-28T10:22:24+08:00",
   "total_offers": 162,
   "targets": 162,
   "answered": 101,
@@ -164,18 +164,18 @@
    "level": 21,
    "exact": 18,
    "listed": 85,
-   "unverified": 27
+   "unverified": 26
   },
   "events": {
-   "ok": 97,
+   "ok": 96,
    "unknown": 61,
-   "still_out": 3,
+   "still_out": 4,
    "delisted": 1
   },
   "per_source_route": {
    "16688 商品接口": {
-    "exact": 14,
-    "out": 3,
+    "exact": 13,
+    "out": 4,
     "unknown": 2
    },
    "商家库存接口（库存等级）": {
@@ -187,11 +187,11 @@
    "wzyp 熔断保护": {
     "unknown": 47
    },
-   "16688 店铺接口": {
-    "unknown": 1
-   },
    "16688 店铺接口（待核）": {
-    "unknown": 7
+    "unknown": 6
+   },
+   "16688 店铺接口": {
+    "unknown": 2
    },
    "16688 店铺商品接口": {
     "out": 1
@@ -215,11 +215,23 @@
     "listed": 13
    }
   },
-  "duration_seconds": 192.7,
+  "duration_seconds": 211.5,
   "budget_cutoff": false,
   "dry_run": false
  },
  "stock_watch_recent": [
+  {
+   "ts": "2026-12-28T10:22:24+08:00",
+   "kind": "low_stock",
+   "title": "Gemini Pro ｜ 家庭组车位",
+   "text": "库存告急 · 库存 5 件"
+  },
+  {
+   "ts": "2026-12-28T10:22:24+08:00",
+   "kind": "delisted",
+   "title": "Gemini Pro 3个月成品号 网页版（不包反重力）",
+   "text": "已下架"
+  },
   {
    "ts": "2026-12-28T08:22:18+08:00",
    "kind": "low_stock",
@@ -387,18 +399,6 @@
    "kind": "delisted",
    "title": "Kiro ｜ AWS 编程助手号",
    "text": "已下架"
-  },
-  {
-   "ts": "2026-12-26T20:22:50+08:00",
-   "kind": "delisted",
-   "title": "🔥Gemini正规充值pro1个月成品账号（ 反重力封禁可换，可用最新模型）",
-   "text": "已售罄"
-  },
-  {
-   "ts": "2026-12-26T18:22:11+08:00",
-   "kind": "low_stock",
-   "title": "Gemini Pro 1个月会员成品号---6年以上老号---质保订阅及封号---无反重力",
-   "text": "库存告急 · 库存 5 件"
   }
  ]
 }
