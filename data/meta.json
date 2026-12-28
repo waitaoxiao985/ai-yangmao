@@ -153,30 +153,30 @@
    "unverified": []
   }
  },
- "last_stock_watch_iso": "2026-12-28T10:22:24+08:00",
+ "last_stock_watch_iso": "2026-12-28T12:22:33+08:00",
  "stock_watch_summary": {
-  "checked_at": "2026-12-28T10:22:24+08:00",
+  "checked_at": "2026-12-28T12:22:33+08:00",
   "total_offers": 162,
   "targets": 162,
-  "answered": 101,
-  "unknown": 61,
+  "answered": 100,
+  "unknown": 62,
   "active_by_stock_kind": {
    "level": 21,
-   "exact": 18,
+   "exact": 19,
    "listed": 85,
    "unverified": 26
   },
   "events": {
-   "ok": 96,
-   "unknown": 61,
+   "ok": 95,
+   "unknown": 62,
    "still_out": 4,
-   "delisted": 1
+   "revived": 1
   },
   "per_source_route": {
    "16688 商品接口": {
     "exact": 13,
-    "out": 4,
-    "unknown": 2
+    "out": 3,
+    "unknown": 3
    },
    "商家库存接口（库存等级）": {
     "level": 21
@@ -188,10 +188,10 @@
     "unknown": 47
    },
    "16688 店铺接口（待核）": {
-    "unknown": 6
+    "unknown": 4
    },
    "16688 店铺接口": {
-    "unknown": 2
+    "unknown": 4
    },
    "16688 店铺商品接口": {
     "out": 1
@@ -215,11 +215,29 @@
     "listed": 13
    }
   },
-  "duration_seconds": 211.5,
+  "duration_seconds": 241.2,
   "budget_cutoff": false,
   "dry_run": false
  },
  "stock_watch_recent": [
+  {
+   "ts": "2026-12-28T12:22:33+08:00",
+   "kind": "rise",
+   "title": "Gemini Pro ｜ 家庭组车位",
+   "text": "源站涨价 ¥15.00 → ¥17.00"
+  },
+  {
+   "ts": "2026-12-28T12:22:33+08:00",
+   "kind": "drop",
+   "title": "Codex ｜ 点数额度充值",
+   "text": "源站降价 ¥67.00 → ¥66.69"
+  },
+  {
+   "ts": "2026-12-28T12:22:33+08:00",
+   "kind": "restocked",
+   "title": "Gemini Pro 3个月成品号 网页版（不包反重力）",
+   "text": "补货上架 · 库存 34 件"
+  },
   {
    "ts": "2026-12-28T10:22:24+08:00",
    "kind": "low_stock",
@@ -381,24 +399,6 @@
    "kind": "rise",
    "title": "Gemini Pro 充值与代充",
    "text": "源站涨价 ¥86.48 → ¥91.16"
-  },
-  {
-   "ts": "2026-12-26T22:22:29+08:00",
-   "kind": "restocked",
-   "title": "🔥Gemini正规充值pro1个月成品账号（ 反重力封禁可换，可用最新模型）",
-   "text": "补货上架 · 库存非常多"
-  },
-  {
-   "ts": "2026-12-26T22:22:29+08:00",
-   "kind": "delisted",
-   "title": "ChatGPT Plus ｜ 代充 / 卡密",
-   "text": "已售罄"
-  },
-  {
-   "ts": "2026-12-26T22:22:29+08:00",
-   "kind": "delisted",
-   "title": "Kiro ｜ AWS 编程助手号",
-   "text": "已下架"
   }
  ]
 }
