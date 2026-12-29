@@ -136,31 +136,29 @@
    "unverified": []
   }
  },
- "last_stock_watch_iso": "2026-12-29T08:22:07+08:00",
+ "last_stock_watch_iso": "2026-12-29T10:22:03+08:00",
  "stock_watch_summary": {
-  "checked_at": "2026-12-29T08:22:07+08:00",
+  "checked_at": "2026-12-29T10:22:03+08:00",
   "total_offers": 160,
   "targets": 160,
-  "answered": 97,
-  "unknown": 63,
+  "answered": 101,
+  "unknown": 59,
   "active_by_stock_kind": {
    "level": 22,
-   "exact": 15,
+   "exact": 16,
    "listed": 84,
-   "unverified": 27
+   "unverified": 26
   },
   "events": {
-   "ok": 93,
-   "unknown": 63,
-   "revived": 1,
-   "still_out": 3
+   "ok": 97,
+   "unknown": 59,
+   "still_out": 4
   },
   "per_source_route": {
    "16688 商品接口": {
-    "exact": 10,
-    "unknown": 4,
-    "level": 2,
-    "out": 3
+    "exact": 13,
+    "out": 4,
+    "level": 2
    },
    "商家库存接口（库存等级）": {
     "level": 20
@@ -171,11 +169,11 @@
    "wzyp 熔断保护": {
     "unknown": 47
    },
-   "16688 店铺接口": {
-    "unknown": 2
-   },
    "16688 店铺接口（待核）": {
-    "unknown": 6
+    "unknown": 5
+   },
+   "16688 店铺接口": {
+    "unknown": 3
    },
    "源站库存数字": {
     "exact": 3
@@ -196,11 +194,17 @@
     "listed": 13
    }
   },
-  "duration_seconds": 259.5,
+  "duration_seconds": 166.8,
   "budget_cutoff": false,
   "dry_run": false
  },
  "stock_watch_recent": [
+  {
+   "ts": "2026-12-29T10:22:03+08:00",
+   "kind": "rise",
+   "title": "ChatGPT Plus ｜ 代充 / 卡密",
+   "text": "源站涨价 ¥53.00 → ¥61.00"
+  },
   {
    "ts": "2026-12-29T08:22:07+08:00",
    "kind": "restocked",
@@ -374,12 +378,6 @@
    "kind": "restocked",
    "title": "Gemini Pro 3个月成品号 网页版（不包反重力）",
    "text": "补货上架 · 库存 34 件"
-  },
-  {
-   "ts": "2026-12-28T10:22:24+08:00",
-   "kind": "low_stock",
-   "title": "Gemini Pro ｜ 家庭组车位",
-   "text": "库存告急 · 库存 5 件"
   }
  ]
 }
