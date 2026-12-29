@@ -136,31 +136,31 @@
    "unverified": []
   }
  },
- "last_stock_watch_iso": "2026-12-29T20:22:07+08:00",
+ "last_stock_watch_iso": "2026-12-29T22:22:10+08:00",
  "stock_watch_summary": {
-  "checked_at": "2026-12-29T20:22:07+08:00",
+  "checked_at": "2026-12-29T22:22:10+08:00",
   "total_offers": 160,
   "targets": 160,
-  "answered": 101,
-  "unknown": 59,
+  "answered": 97,
+  "unknown": 63,
   "active_by_stock_kind": {
    "level": 21,
-   "exact": 18,
+   "exact": 17,
    "listed": 84,
    "unverified": 26
   },
   "events": {
-   "ok": 97,
-   "delisted": 2,
-   "unknown": 59,
-   "revived": 1,
-   "still_out": 1
+   "ok": 94,
+   "still_out": 2,
+   "unknown": 63,
+   "delisted": 1
   },
   "per_source_route": {
    "16688 商品接口": {
-    "exact": 15,
-    "level": 3,
-    "out": 1
+    "exact": 11,
+    "out": 1,
+    "unknown": 4,
+    "level": 3
    },
    "商家库存接口（库存等级）": {
     "level": 18,
@@ -173,10 +173,10 @@
     "unknown": 47
    },
    "16688 店铺接口（待核）": {
-    "unknown": 7
+    "unknown": 6
    },
    "16688 店铺接口": {
-    "unknown": 1
+    "unknown": 2
    },
    "源站库存数字": {
     "exact": 3
@@ -197,11 +197,29 @@
     "listed": 13
    }
   },
-  "duration_seconds": 229.5,
+  "duration_seconds": 301.1,
   "budget_cutoff": false,
   "dry_run": false
  },
  "stock_watch_recent": [
+  {
+   "ts": "2026-12-29T22:22:10+08:00",
+   "kind": "drop",
+   "title": "🔥Gemini正规充值pro1个月成品账号（ 反重力封禁可换，可用最新模型）",
+   "text": "源站降价 ¥92.00 → ¥67.00"
+  },
+  {
+   "ts": "2026-12-29T22:22:10+08:00",
+   "kind": "delisted",
+   "title": "ChatGPT Plus ｜ 代充 / 卡密",
+   "text": "已售罄"
+  },
+  {
+   "ts": "2026-12-29T22:22:10+08:00",
+   "kind": "drop",
+   "title": "Gemini Pro 一个月 个人独享 成品号 | 不质保反重力一切可用性 | 质保一个月订阅 不质保封号",
+   "text": "源站降价 ¥107.00 → ¥87.00"
+  },
   {
    "ts": "2026-12-29T20:22:07+08:00",
    "kind": "delisted",
@@ -363,24 +381,6 @@
    "kind": "restocked",
    "title": "Gemini Pro ｜ 家庭组车位",
    "text": "补货上架 · 库存 8 件"
-  },
-  {
-   "ts": "2026-12-28T18:22:08+08:00",
-   "kind": "low_stock",
-   "title": "Gemini 成品号 高权重美区反重力普号 （保一小时内首登封号）适合订阅utral和pro 带rt 实测过薅羊毛概率很高，但是不质保必过",
-   "text": "库存告急 · 库存 5 件"
-  },
-  {
-   "ts": "2026-12-28T18:22:08+08:00",
-   "kind": "delisted",
-   "title": "Gemini Pro 充值与代充",
-   "text": "已下架"
-  },
-  {
-   "ts": "2026-12-28T16:22:18+08:00",
-   "kind": "delisted",
-   "title": "Gemini Pro ｜ 家庭组车位",
-   "text": "已售罄"
   }
  ]
 }
