@@ -1,9 +1,9 @@
 {
- "last_collect_iso": "2026-12-28T08:00:49+08:00",
- "last_collect_date_cn": "2026-12-28",
+ "last_collect_iso": "2026-12-29T08:00:25+08:00",
+ "last_collect_date_cn": "2026-12-29",
  "sources": {
   "jiayl": {
-   "count": 6,
+   "count": 5,
    "error": null
   },
   "parity": {
@@ -11,7 +11,7 @@
    "error": "robots"
   },
   "ai_melody": {
-   "count": 21,
+   "count": 20,
    "error": null
   },
   "suzhe": {
@@ -49,63 +49,42 @@
  },
  "last_changes": {
   "added": [
-   "9bcb315018c9",
-   "f0cce2550cd7",
-   "028c6658be47",
-   "4438605eef0b",
-   "7112ac9bd4e4",
-   "287a4900678d",
-   "e7efbbc51b3e",
-   "23ade2dfb4c0",
-   "036f72c3b2be",
-   "dc6d0c555ddf",
-   "810062deeda0",
-   "29a5a4278232",
-   "bc4f6a6ee75b",
-   "7ecc925a8656",
-   "46829478ba97",
-   "255e4c4b94c8",
-   "f50262836652",
-   "a6bcff4a0643",
-   "d3a642a43d89",
-   "20dc3d65ca9c",
-   "5ed925f96856",
-   "52b24ecac759",
-   "471f9a64cfbf",
-   "86691076bed0",
-   "028d10f7ba92",
-   "89612d07e0df",
-   "ce5363741ff4"
+   "a1799a397568",
+   "c3442fa21ee7",
+   "5ad1f3e0b7a4",
+   "7477165631db"
   ],
   "price_changed": [
-   "dacd50ef3927",
-   "4b12cf8d1e57",
-   "de675c352ef6",
-   "d11830e5dbdc"
+   "140a3a987641"
   ],
   "revived": [],
   "pruned": [
-   "26098ed8a1b0",
-   "589b386e4edd"
+   "302f9b3f32ed",
+   "dacd50ef3927",
+   "58bcda345b79",
+   "9bcb315018c9",
+   "028c6658be47",
+   "4438605eef0b"
   ]
  },
  "stock_reports": {
   "jiayl": {
-   "checked": 6,
-   "kept": 6,
+   "checked": 7,
+   "kept": 5,
    "removed": 0,
-   "errors": 0,
+   "errors": 2,
    "reasons": {
-    "ok": 6
+    "network_error": 2,
+    "ok": 5
    }
   },
   "ai_melody": {
-   "checked": 21,
-   "kept": 21,
+   "checked": 20,
+   "kept": 20,
    "removed": 0,
    "errors": 0,
    "reasons": {
-    "ok": 21
+    "ok": 20
    }
   }
  },
@@ -115,7 +94,11 @@
    "kept": 47,
    "removed": 0,
    "dead_urls": [],
-   "unverified": []
+   "unverified": [
+    "https://www.16688.com.cn/shop/S556321",
+    "https://www.16688.com.cn/shop/S728287",
+    "https://www.16688.com.cn/shop/S974686"
+   ]
   },
   "gpthubs_mirror": {
    "checked": 3,
