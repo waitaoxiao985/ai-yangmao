@@ -136,13 +136,13 @@
    "unverified": []
   }
  },
- "last_stock_watch_iso": "2026-12-29T16:22:11+08:00",
+ "last_stock_watch_iso": "2026-12-29T18:22:03+08:00",
  "stock_watch_summary": {
-  "checked_at": "2026-12-29T16:22:11+08:00",
+  "checked_at": "2026-12-29T18:22:03+08:00",
   "total_offers": 160,
   "targets": 160,
-  "answered": 89,
-  "unknown": 71,
+  "answered": 98,
+  "unknown": 62,
   "active_by_stock_kind": {
    "level": 22,
    "exact": 18,
@@ -150,15 +150,14 @@
    "unverified": 26
   },
   "events": {
-   "ok": 86,
-   "revived": 1,
-   "unknown": 71,
+   "ok": 96,
+   "unknown": 62,
    "still_out": 2
   },
   "per_source_route": {
    "16688 商品接口": {
-    "unknown": 12,
-    "exact": 3,
+    "exact": 12,
+    "unknown": 3,
     "level": 2,
     "out": 2
    },
@@ -172,7 +171,10 @@
     "unknown": 47
    },
    "16688 店铺接口": {
-    "unknown": 8
+    "unknown": 2
+   },
+   "16688 店铺接口（待核）": {
+    "unknown": 6
    },
    "源站库存数字": {
     "exact": 3
@@ -193,11 +195,29 @@
     "listed": 13
    }
   },
-  "duration_seconds": 266.6,
+  "duration_seconds": 222.1,
   "budget_cutoff": false,
   "dry_run": false
  },
  "stock_watch_recent": [
+  {
+   "ts": "2026-12-29T18:22:03+08:00",
+   "kind": "drop",
+   "title": "Gemini Pro 充值与代充",
+   "text": "源站降价 ¥98.00 → ¥97.00"
+  },
+  {
+   "ts": "2026-12-29T18:22:03+08:00",
+   "kind": "drop",
+   "title": "Gemini Pro 充值与代充",
+   "text": "源站降价 ¥110.58 → ¥102.34"
+  },
+  {
+   "ts": "2026-12-29T18:22:03+08:00",
+   "kind": "low_stock",
+   "title": "【个人Gmail邮箱丨独家渠道】反重力已封禁Gemini Pro成品号丨保1H首登丨【不可用反重力】丨更稳定不易跳人机丨轻松使用Pro4A最新模型",
+   "text": "库存告急 · 库存 5 件"
+  },
   {
    "ts": "2026-12-29T16:22:11+08:00",
    "kind": "restocked",
@@ -359,24 +379,6 @@
    "kind": "drop",
    "title": "Gemini 成品号 高权重美区反重力普号 （保一小时内首登封号）适合订阅utral和pro 带rt 实测过薅羊毛概率很高，但是不质保必过",
    "text": "源站降价 ¥19.25 → ¥16.50"
-  },
-  {
-   "ts": "2026-12-28T16:22:18+08:00",
-   "kind": "delisted",
-   "title": "ChatGPT Plus ｜ 官方直充",
-   "text": "已下架"
-  },
-  {
-   "ts": "2026-12-28T16:22:18+08:00",
-   "kind": "low_stock",
-   "title": "Notion ｜ 商业版 / Plus 激活",
-   "text": "库存告急 · 库存 5 件"
-  },
-  {
-   "ts": "2026-12-28T16:22:18+08:00",
-   "kind": "rise",
-   "title": "Gemini ulrta20x官方代开通（5x已下架）",
-   "text": "源站涨价 ¥1288.00 → ¥1328.00"
   }
  ]
 }
