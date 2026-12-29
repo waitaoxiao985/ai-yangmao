@@ -136,34 +136,34 @@
    "unverified": []
   }
  },
- "last_stock_watch_iso": "2026-12-29T14:22:11+08:00",
+ "last_stock_watch_iso": "2026-12-29T16:22:11+08:00",
  "stock_watch_summary": {
-  "checked_at": "2026-12-29T14:22:11+08:00",
+  "checked_at": "2026-12-29T16:22:11+08:00",
   "total_offers": 160,
   "targets": 160,
-  "answered": 90,
-  "unknown": 70,
+  "answered": 89,
+  "unknown": 71,
   "active_by_stock_kind": {
-   "level": 21,
+   "level": 22,
    "exact": 18,
    "listed": 84,
    "unverified": 26
   },
   "events": {
-   "ok": 88,
-   "still_out": 2,
-   "unknown": 70
+   "ok": 86,
+   "revived": 1,
+   "unknown": 71,
+   "still_out": 2
   },
   "per_source_route": {
    "16688 商品接口": {
-    "unknown": 11,
-    "exact": 6,
-    "out": 1,
-    "level": 1
+    "unknown": 12,
+    "exact": 3,
+    "level": 2,
+    "out": 2
    },
    "商家库存接口（库存等级）": {
-    "level": 19,
-    "out": 1
+    "level": 20
    },
    "wzyp 商品接口": {
     "unknown": 4
@@ -193,11 +193,17 @@
     "listed": 13
    }
   },
-  "duration_seconds": 283.1,
+  "duration_seconds": 266.6,
   "budget_cutoff": false,
   "dry_run": false
  },
  "stock_watch_recent": [
+  {
+   "ts": "2026-12-29T16:22:11+08:00",
+   "kind": "restocked",
+   "title": "Gemini Pro代开通",
+   "text": "补货上架 · 库存非常多"
+  },
   {
    "ts": "2026-12-29T14:22:11+08:00",
    "kind": "rise",
@@ -371,12 +377,6 @@
    "kind": "rise",
    "title": "Gemini ulrta20x官方代开通（5x已下架）",
    "text": "源站涨价 ¥1288.00 → ¥1328.00"
-  },
-  {
-   "ts": "2026-12-28T16:22:18+08:00",
-   "kind": "restocked",
-   "title": "Gemini Pro 3个月成品号 网页版（不包反重力）",
-   "text": "补货上架 · 库存 33 件"
   }
  ]
 }
