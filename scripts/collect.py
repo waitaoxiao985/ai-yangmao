@@ -34,6 +34,36 @@ def robots_allowed(url, fetcher=fetch):
         return True, "robots-unreachable"
     return rp.can_fetch(UA, url), "robots"
 
+def _is_wzyp_url(url):
+    host = (urlparse(url or "").netloc or "").lower()
+    return host == "wzyp.cn" or host.endswith(".wzyp.cn")
+
+
+def drop_new_wzyp_offers(existing, incoming):
+    """wzyp 止血（2026-12-30）：阿里云 WAF 拦云端 IP，库存无法在云端核验，
+    停收 wzyp 新增商品（已有保留、标未核实，靠本机脚本核验）。
+    已有商品按 URL 对齐标题/来源继续更新价格，不因标题变化产生重复新条。
+    返回 (kept_incoming, dropped_count)。"""
+    existing_by_url = {}
+    for o in existing:
+        if _is_wzyp_url(o.get("source_url")):
+            existing_by_url.setdefault(o["source_url"], o)
+    kept, dropped = [], 0
+    for raw in incoming:
+        if not _is_wzyp_url(raw.get("source_url")):
+            kept.append(raw)
+            continue
+        old = existing_by_url.get(raw["source_url"])
+        if old is None:
+            dropped += 1
+            continue
+        o = dict(raw)
+        o["title"] = old.get("title") or o.get("title")
+        o["source"] = old.get("source") or o.get("source")
+        kept.append(o)
+    return kept, dropped
+
+
 def run_source(src, fetcher=fetch, sleeper=time.sleep):
     allowed, reason = robots_allowed(src["url"], fetcher)
     if not allowed:
@@ -125,7 +155,11 @@ def main(argv=None):
             lr = r["link_report"]
             msg += f" [link checked={lr['checked']} kept={lr['kept']} removed={lr['removed']} unverified={len(lr['unverified'])}]"
         print(msg)
+    incoming, wzyp_dropped = drop_new_wzyp_offers(existing, incoming)
+    if wzyp_dropped:
+        print(f"wzyp stop-new: dropped {wzyp_dropped} new wzyp offers (cloud cannot verify stock)")
     merged, changes = store.upsert_offers(existing, incoming, today)
+    changes["wzyp_new_dropped"] = wzyp_dropped
     # 确认 404/410 的旧 source_url 即时清退（即使本次是 --only 定向采集/上游已改链接），
     # 避免死链以 active 或归档形式长期留在 offers.json。对已启用 verify_links 的来源
     # 复核既有报价的 URL（去重），兜住历史遗留的失效链接。

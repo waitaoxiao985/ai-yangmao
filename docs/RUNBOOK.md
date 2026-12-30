@@ -214,6 +214,10 @@ gh api repos/waitaoxiao985/ai-yangmao/pages --jq .html_url
   - 手动立即触发一次巡检：云端强制触发 `gh workflow run stock-watch.yml`（云端手动默认强制跑，受海外 IP 连通率限制）。
 
 
+### wzyp 止血与 16688 重试（2026-12-30）
+- **wzyp 停收新增**：阿里云 WAF 拦云端 IP，云端查不到 wzyp 库存（59 条全未核实）。`collect.py` 的 `drop_new_wzyp_offers` 在 upsert 前丢弃 wzyp 新增商品（计数记 `last_changes.wzyp_new_dropped`）；已有条目按 URL 对齐继续更新价格、保留未核实标记。已有 59 条靠本机脚本核验：涛涛在国内电脑仓库根目录跑 `python scripts/wzyp_local_check.py --push`（纯标准库、直连不走代理、连续 4 条全失败自动停且不写数据），说明见 `docs/wzyp-local-check.md`。不要试图绕 WAF/验证码，不要拿 aiapiprice 在架冒充库存核实。
+- **16688 多重试**：接口偶发 Cloudflare 522（成功率约四成）。`stock_watch.py` 商品详情与店铺列表单独重试 3 次、退避 3/6/9 秒、主机最小间隔 1 秒；重试受预算闸限制（详情重试只在整轮前 60% 时间内、店铺前 75%），防止饿死其他源。整轮预算仍 600 秒。
+
 ### 库存巡检字段与并发合并补充（2026-12-25 Pro 批次）
 - `stock_watch.py` 默认**直连优先（绕过 HTTP_PROXY）+ 代理兜底**，并内置 `wzyp` 连续 4 次网络异常熔断与 10 分钟硬预算。
 - 新增字段：`live_price`（源站接口实时售价）、`price_prev`（上次源站价，变动时更新）、`live_price_at`、`browse_url`（共享入口页的「定位套餐」锚点，不改 `source_url`/`id`）；存量 `duration` 为 unknown 时自动按标题/备注推断天卡/周卡/月卡等。

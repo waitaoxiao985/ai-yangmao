@@ -616,5 +616,90 @@ class TestAuditFixes(unittest.TestCase):
         self.assertEqual(nc["risk"], "high")
 
 
+class Test16688Retry(unittest.TestCase):
+    """16688 偶发 522：详情与店铺列表要重试多次、间隔拉长，预算闸防饿死其他源。"""
+
+    def setUp(self):
+        import stock_watch
+        self.sw = stock_watch
+        self.sources = [{"key": "aiapiprice", "url": "https://aiapiprice.com/channels", "adapter": "aiapiprice"},
+                        {"key": "jiayl", "url": "https://jiayl.cc/", "adapter": "jiayl"}]
+
+    def test_detail_retries_on_522_then_succeeds(self):
+        offers = [base_offer("g1", source="jiayl", source_url="https://www.16688.com.cn/goods/G1")]
+        with tempfile.TemporaryDirectory() as d:
+            run_inputs(d, offers, self.sources)
+            calls, sleeps = [], []
+
+            def flaky(url, payload=None, referer=None, timeout=15):
+                calls.append(url)
+                if len(calls) <= 2:
+                    raise TimeoutError("cloudflare 522")
+                return {"code": 1, "data": {"stock_available_quantity": 7,
+                                            "stock_available_status": "high", "price": 5}}
+
+            res = self.sw.run_stock_watch(data_dir=d, post_json=flaky,
+                                          sleeper=sleeps.append, now_iso=NOW)
+            self.assertEqual(len(calls), 3)
+            self.assertEqual(res["answered"], 1)
+            self.assertIn(3.0, sleeps)   # 第一次重试间隔拉长到 3s
+            self.assertIn(6.0, sleeps)   # 第二次 6s
+            saved = json.loads((pathlib.Path(d) / "offers.json").read_text(encoding="utf-8"))
+            self.assertEqual(saved[0]["stock_qty"], 7)
+
+    def test_detail_retries_on_5xx_json_code(self):
+        offers = [base_offer("g1", source="jiayl", source_url="https://www.16688.com.cn/goods/G1")]
+        with tempfile.TemporaryDirectory() as d:
+            run_inputs(d, offers, self.sources)
+            calls = []
+
+            def flaky(url, payload=None, referer=None, timeout=15):
+                calls.append(url)
+                if len(calls) == 1:
+                    return {"code": 522, "msg": "origin timeout"}
+                return {"code": 1, "data": {"stock_available_quantity": 3,
+                                            "stock_available_status": "high"}}
+
+            res = self.sw.run_stock_watch(data_dir=d, post_json=flaky,
+                                          sleeper=lambda s: None, now_iso=NOW)
+            self.assertEqual(len(calls), 2)
+            self.assertEqual(res["answered"], 1)
+
+    def test_shop_list_retries_then_matches(self):
+        offers = [base_offer("sh1", source="aiapiprice",
+                             source_url="https://www.16688.com.cn/shop/S1",
+                             title="GPT Plus 独享月卡", price_cny=99)]
+        with tempfile.TemporaryDirectory() as d:
+            run_inputs(d, offers, self.sources)
+            calls = []
+
+            def flaky(url, payload=None, referer=None, timeout=15):
+                calls.append(url)
+                if len(calls) <= 2:
+                    raise TimeoutError("cloudflare 522")
+                return {"code": 1, "data": {"list": [
+                    {"goods_no": "G9", "name": "GPT Plus 独享月卡", "price": 99,
+                     "stock_available_quantity": 5, "stock_available_status": "high"}]}}
+
+            res = self.sw.run_stock_watch(data_dir=d, post_json=flaky,
+                                          sleeper=lambda s: None, now_iso=NOW)
+            self.assertEqual(res["answered"], 1)
+            saved = json.loads((pathlib.Path(d) / "offers.json").read_text(encoding="utf-8"))
+            self.assertEqual(saved[0]["stock_qty"], 5)
+
+    def test_retry_deadline_stops_retrying(self):
+        calls = []
+
+        def always_fail(url, payload=None, referer=None, timeout=15):
+            calls.append(url)
+            raise TimeoutError("522")
+
+        with self.assertRaises(TimeoutError):
+            self.sw._post_16688_with_retry(always_fail, "https://www.16688.com.cn/shopApi/goods/detail",
+                                           lambda s: None, {"goods_no": "G1"}, "ref", 8,
+                                           retries=3, retry_deadline_ok=lambda: False)
+        self.assertEqual(len(calls), 1)  # 预算闸关着时只试一次，不饿死其他源
+
+
 if __name__ == "__main__":
     unittest.main()

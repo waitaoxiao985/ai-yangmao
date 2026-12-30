@@ -29,7 +29,7 @@ UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36")
 
 # 各主机最小请求间隔（秒）：对商家与比价站限速，避免高频连接触发风控/断连。
-HOST_MIN_INTERVAL = {"jiayl.cc": 1.0, "16688.com.cn": 0.3, "guitai.cc": 2.5}
+HOST_MIN_INTERVAL = {"jiayl.cc": 1.0, "16688.com.cn": 1.0, "guitai.cc": 2.5}
 _LAST_HIT = {}
 
 M_16688 = re.compile(r"^/goods/([A-Za-z0-9]+)")
@@ -116,7 +116,7 @@ def _is_transient_exc(e):
                           ssl.SSLError, ConnectionError, OSError, ValueError))
 
 
-def _call_with_retry(fn, url, sleeper, retries=2, **kw):
+def _call_with_retry(fn, url, sleeper, retries=2, backoff=2.0, **kw):
     """执行网络请求；瞬时网络/限流/非 JSON 异常重试后仍失败则抛给上层归为「未核实」。"""
     _throttle(url, sleeper)
     attempt = 0
@@ -127,7 +127,7 @@ def _call_with_retry(fn, url, sleeper, retries=2, **kw):
             if not _is_transient_exc(e) or attempt >= retries:
                 raise
             attempt += 1
-            sleeper(2.0 * attempt)
+            sleeper(backoff * attempt)
 
 
 def _to_float(v):

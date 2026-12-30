@@ -364,14 +364,47 @@ def _web_get_default(url, timeout=12):
         return None, ""
 
 
-def _fetch_shop_all_pages(origin, shop_no, post_json, sleeper, referer_url, req_timeout=8, retries=1):
+# 16688 接口偶发 Cloudflare 522（2026-12-30 实测成功率约四成，重试可救回大半）：
+# 商品详情与店铺列表单独多重试几次、间隔拉长；retry_deadline_ok 防止重试吃光整轮预算饿死其他源。
+RETRIES_16688 = 3
+BACKOFF_16688 = 3.0
+
+
+def _post_16688_with_retry(post_json, api, sleeper, payload, referer, timeout,
+                           retries=RETRIES_16688, retry_deadline_ok=None):
+    attempt = 0
+    while True:
+        try:
+            j = stockcheck._call_with_retry(post_json, api, sleeper, retries=0,
+                                            payload=payload, referer=referer, timeout=timeout)
+        except Exception as e:
+            if not stockcheck._is_transient_exc(e) or attempt >= retries:
+                raise
+            if retry_deadline_ok is not None and not retry_deadline_ok():
+                raise
+            attempt += 1
+            sleeper(BACKOFF_16688 * attempt)
+            continue
+        code = j.get("code") if isinstance(j, dict) else None
+        if isinstance(code, int) and (code == 429 or code >= 500) and attempt < retries:
+            if retry_deadline_ok is not None and not retry_deadline_ok():
+                return j
+            attempt += 1
+            sleeper(BACKOFF_16688 * attempt)
+            continue
+        return j
+
+
+def _fetch_shop_all_pages(origin, shop_no, post_json, sleeper, referer_url, req_timeout=8,
+                          retries=RETRIES_16688, retry_deadline_ok=None):
     items, seen_pages = [], []
     api = f"{origin}/shopApi/goods/list"
     for page in (1, 2, 3):
-        j = stockcheck._call_with_retry(
-            post_json, api, sleeper, retries=retries,
+        j = _post_16688_with_retry(
+            post_json, api, sleeper,
             payload={"shop_no": shop_no, "page": page, "limit": 100},
-            referer=referer_url, timeout=req_timeout)
+            referer=referer_url, timeout=req_timeout,
+            retries=retries, retry_deadline_ok=retry_deadline_ok)
         if not isinstance(j, dict) or j.get("code") != 1 or not isinstance(j.get("data"), dict):
             raise ValueError(f"shop list bad response code={getattr(j, 'get', lambda k: None)('code')}")
         page_items = j["data"].get("list") or []
@@ -432,7 +465,8 @@ def _default_list_runner(src, sleeper):
 def run_stock_watch(data_dir="data", post_json=None,
                     get_json=None, list_runner=None, web_get=None,
                     sleeper=time.sleep, now_iso=None, if_stale_minutes=None, dry_run=False,
-                    clock=time.monotonic, budget_seconds=600.0, req_timeout=8, retries=1):
+                    clock=time.monotonic, budget_seconds=600.0, req_timeout=8, retries=1,
+                    retries_16688=RETRIES_16688):
     if post_json is None:
         post_json = direct_first_post_json
     if get_json is None:
@@ -530,8 +564,9 @@ def run_stock_watch(data_dir="data", post_json=None,
             continue
         api = f"{origin}/shopApi/goods/detail"
         try:
-            j = stockcheck._call_with_retry(post_json, api, sleeper, retries=retries, payload={"goods_no": gno},
-                                            referer=ref, timeout=req_timeout)
+            j = _post_16688_with_retry(post_json, api, sleeper, payload={"goods_no": gno},
+                                       referer=ref, timeout=req_timeout, retries=retries_16688,
+                                       retry_deadline_ok=lambda: (clock() - t0) < budget_seconds * 0.6)
             obs = obs_16688_response(j)
         except Exception as e:
             obs = _obs("unknown", reason=f"请求异常 {type(e).__name__}", source="16688 商品接口")
@@ -590,7 +625,9 @@ def run_stock_watch(data_dir="data", post_json=None,
         shop_items = None
         if budget_ok():
             try:
-                shop_items = _fetch_shop_all_pages(origin, shop_no, post_json, sleeper, shop_url, req_timeout, retries)
+                shop_items = _fetch_shop_all_pages(origin, shop_no, post_json, sleeper, shop_url, req_timeout,
+                                                   retries_16688,
+                                                   retry_deadline_ok=lambda: (clock() - t0) < budget_seconds * 0.75)
             except Exception:
                 shop_items = None
         for o in group:
