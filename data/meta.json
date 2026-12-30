@@ -149,23 +149,25 @@
    "unverified": []
   }
  },
- "last_stock_watch_iso": "2026-12-30T18:33:46+08:00",
+ "last_stock_watch_iso": "2026-12-30T20:22:06+08:00",
  "stock_watch_summary": {
-  "checked_at": "2026-12-30T18:33:46+08:00",
+  "checked_at": "2026-12-30T20:22:06+08:00",
   "total_offers": 171,
   "targets": 171,
   "answered": 101,
   "unknown": 70,
   "active_by_stock_kind": {
-   "level": 21,
-   "exact": 17,
+   "level": 20,
+   "exact": 18,
    "listed": 84,
    "unverified": 37
   },
   "events": {
-   "ok": 97,
+   "ok": 96,
+   "delisted": 1,
    "unknown": 70,
-   "still_out": 4
+   "still_out": 3,
+   "revived": 1
   },
   "per_source_route": {
    "wzyp 商品接口": {
@@ -177,7 +179,8 @@
     "out": 3
    },
    "商家库存接口（库存等级）": {
-    "level": 20
+    "level": 19,
+    "out": 1
    },
    "wzyp 熔断保护": {
     "unknown": 54
@@ -186,7 +189,7 @@
     "unknown": 11
    },
    "16688 店铺商品接口": {
-    "out": 1
+    "exact": 1
    },
    "源站库存数字": {
     "exact": 3
@@ -207,11 +210,29 @@
     "listed": 13
    }
   },
-  "duration_seconds": 506.6,
+  "duration_seconds": 249.2,
   "budget_cutoff": false,
   "dry_run": false
  },
  "stock_watch_recent": [
+  {
+   "ts": "2026-12-30T20:22:06+08:00",
+   "kind": "delisted",
+   "title": "CapCut（国际剪映）个人版 pro 账号 1 个月会员",
+   "text": "已售罄"
+  },
+  {
+   "ts": "2026-12-30T20:22:06+08:00",
+   "kind": "drop",
+   "title": "Codex ｜ 点数额度充值",
+   "text": "源站降价 ¥66.63 → ¥66.61"
+  },
+  {
+   "ts": "2026-12-30T20:22:06+08:00",
+   "kind": "restocked",
+   "title": "Gemini Plus ｜ 激活链接 / 试用",
+   "text": "补货上架 · 库存 24 件"
+  },
   {
    "ts": "2026-12-30T18:33:46+08:00",
    "kind": "drop",
@@ -373,24 +394,6 @@
    "kind": "restocked",
    "title": "Gemini Pro代开通",
    "text": "补货上架 · 库存非常多"
-  },
-  {
-   "ts": "2026-12-29T14:22:11+08:00",
-   "kind": "rise",
-   "title": "下单前先问我有没有现货！Gemini Pro六个月成品号 已过反重力可用 带RT已过扫码验证 质保首登",
-   "text": "源站涨价 ¥132.00 → ¥165.00"
-  },
-  {
-   "ts": "2026-12-29T12:22:11+08:00",
-   "kind": "delisted",
-   "title": "Gemini Pro代开通",
-   "text": "已售罄"
-  },
-  {
-   "ts": "2026-12-29T12:22:11+08:00",
-   "kind": "restocked",
-   "title": "Gemini Pro 充值与代充",
-   "text": "补货上架 · 库存 80 件"
   }
  ]
 }
