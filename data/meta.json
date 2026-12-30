@@ -149,34 +149,33 @@
    "unverified": []
   }
  },
- "last_stock_watch_iso": "2026-12-30T16:22:10+08:00",
+ "last_stock_watch_iso": "2026-12-30T18:22:05+08:00",
  "stock_watch_summary": {
-  "checked_at": "2026-12-30T16:22:10+08:00",
+  "checked_at": "2026-12-30T18:22:05+08:00",
   "total_offers": 171,
   "targets": 171,
-  "answered": 90,
-  "unknown": 81,
+  "answered": 97,
+  "unknown": 74,
   "active_by_stock_kind": {
    "level": 21,
-   "exact": 16,
+   "exact": 17,
    "listed": 84,
-   "unverified": 38
+   "unverified": 37
   },
   "events": {
-   "ok": 88,
-   "unknown": 81,
-   "delisted": 1,
-   "still_out": 1
+   "ok": 93,
+   "unknown": 74,
+   "still_out": 4
   },
   "per_source_route": {
    "wzyp 商品接口": {
     "unknown": 5
    },
    "16688 商品接口": {
-    "unknown": 9,
-    "exact": 5,
+    "unknown": 4,
+    "exact": 9,
     "level": 1,
-    "out": 2
+    "out": 3
    },
    "商家库存接口（库存等级）": {
     "level": 20
@@ -184,8 +183,15 @@
    "wzyp 熔断保护": {
     "unknown": 54
    },
+   "16688 店铺接口（待核）": {
+    "unknown": 7
+   },
    "16688 店铺接口": {
-    "unknown": 13
+    "unknown": 4
+   },
+   "16688 店铺商品接口": {
+    "out": 1,
+    "exact": 1
    },
    "源站库存数字": {
     "exact": 3
@@ -206,11 +212,17 @@
     "listed": 13
    }
   },
-  "duration_seconds": 281.5,
+  "duration_seconds": 308.4,
   "budget_cutoff": false,
   "dry_run": false
  },
  "stock_watch_recent": [
+  {
+   "ts": "2026-12-30T18:22:05+08:00",
+   "kind": "low_stock",
+   "title": "Gemini Pro 一个月 个人独享 成品号 | 不质保反重力一切可用性 | 质保一个月订阅 不质保封号",
+   "text": "库存告急 · 库存 5 件"
+  },
   {
    "ts": "2026-12-30T16:22:10+08:00",
    "kind": "low_stock",
@@ -384,12 +396,6 @@
    "kind": "low_stock",
    "title": "GPT 月卡",
    "text": "库存告急 · 库存 4 件"
-  },
-  {
-   "ts": "2026-12-29T12:22:11+08:00",
-   "kind": "restocked",
-   "title": "Gemini Pro 充值与代充",
-   "text": "补货上架 · 库存 115 件"
   }
  ]
 }
