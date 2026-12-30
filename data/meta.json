@@ -149,25 +149,24 @@
    "unverified": []
   }
  },
- "last_stock_watch_iso": "2026-12-30T14:22:06+08:00",
+ "last_stock_watch_iso": "2026-12-30T16:22:10+08:00",
  "stock_watch_summary": {
-  "checked_at": "2026-12-30T14:22:06+08:00",
+  "checked_at": "2026-12-30T16:22:10+08:00",
   "total_offers": 171,
   "targets": 171,
   "answered": 90,
   "unknown": 81,
   "active_by_stock_kind": {
-   "level": 22,
+   "level": 21,
    "exact": 16,
    "listed": 84,
    "unverified": 38
   },
   "events": {
-   "ok": 87,
+   "ok": 88,
    "unknown": 81,
-   "still_out": 1,
-   "revived": 1,
-   "delisted": 1
+   "delisted": 1,
+   "still_out": 1
   },
   "per_source_route": {
    "wzyp 商品接口": {
@@ -207,11 +206,23 @@
     "listed": 13
    }
   },
-  "duration_seconds": 246.3,
+  "duration_seconds": 281.5,
   "budget_cutoff": false,
   "dry_run": false
  },
  "stock_watch_recent": [
+  {
+   "ts": "2026-12-30T16:22:10+08:00",
+   "kind": "low_stock",
+   "title": "ChatGPT Plus ｜ 代充 / 卡密",
+   "text": "库存告急 · 库存 1 件"
+  },
+  {
+   "ts": "2026-12-30T16:22:10+08:00",
+   "kind": "delisted",
+   "title": "Muse AI ｜ 大额 token 成品号",
+   "text": "已下架"
+  },
   {
    "ts": "2026-12-30T14:22:06+08:00",
    "kind": "restocked",
@@ -379,18 +390,6 @@
    "kind": "restocked",
    "title": "Gemini Pro 充值与代充",
    "text": "补货上架 · 库存 115 件"
-  },
-  {
-   "ts": "2026-12-29T10:22:03+08:00",
-   "kind": "rise",
-   "title": "ChatGPT Plus ｜ 代充 / 卡密",
-   "text": "源站涨价 ¥53.00 → ¥61.00"
-  },
-  {
-   "ts": "2026-12-29T08:22:07+08:00",
-   "kind": "restocked",
-   "title": "Kiro ｜ AWS 编程助手号",
-   "text": "补货上架 · 库存 191 件"
   }
  ]
 }
