@@ -136,13 +136,13 @@
    "unverified": []
   }
  },
- "last_stock_watch_iso": "2026-12-30T08:22:18+08:00",
+ "last_stock_watch_iso": "2026-12-30T10:22:21+08:00",
  "stock_watch_summary": {
-  "checked_at": "2026-12-30T08:22:18+08:00",
+  "checked_at": "2026-12-30T10:22:21+08:00",
   "total_offers": 160,
   "targets": 160,
-  "answered": 100,
-  "unknown": 60,
+  "answered": 96,
+  "unknown": 64,
   "active_by_stock_kind": {
    "level": 22,
    "exact": 18,
@@ -150,14 +150,14 @@
    "unverified": 26
   },
   "events": {
-   "ok": 98,
-   "unknown": 60,
+   "ok": 94,
+   "unknown": 64,
    "still_out": 2
   },
   "per_source_route": {
    "16688 商品接口": {
-    "exact": 14,
-    "unknown": 1,
+    "exact": 10,
+    "unknown": 5,
     "level": 3,
     "out": 1
    },
@@ -171,11 +171,11 @@
    "wzyp 熔断保护": {
     "unknown": 47
    },
-   "16688 店铺接口": {
-    "unknown": 1
-   },
    "16688 店铺接口（待核）": {
     "unknown": 7
+   },
+   "16688 店铺接口": {
+    "unknown": 1
    },
    "源站库存数字": {
     "exact": 3
@@ -196,11 +196,17 @@
     "listed": 13
    }
   },
-  "duration_seconds": 188.1,
+  "duration_seconds": 243.3,
   "budget_cutoff": false,
   "dry_run": false
  },
  "stock_watch_recent": [
+  {
+   "ts": "2026-12-30T10:22:21+08:00",
+   "kind": "low_stock",
+   "title": "ChatGPT Plus ｜ 代充 / 卡密",
+   "text": "库存告急 · 库存 3 件"
+  },
   {
    "ts": "2026-12-30T02:22:13+08:00",
    "kind": "restocked",
@@ -374,12 +380,6 @@
    "kind": "drop",
    "title": "Kiro ｜ AWS 编程助手号",
    "text": "源站降价 ¥0.72 → ¥0.65"
-  },
-  {
-   "ts": "2026-12-28T20:22:14+08:00",
-   "kind": "delisted",
-   "title": "ChatGPT Plus ｜ 代充 / 卡密",
-   "text": "已售罄"
   }
  ]
 }
