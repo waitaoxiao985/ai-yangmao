@@ -149,46 +149,47 @@
    "unverified": []
   }
  },
- "last_stock_watch_iso": "2026-12-30T10:22:21+08:00",
+ "last_stock_watch_iso": "2026-12-30T12:22:04+08:00",
  "stock_watch_summary": {
-  "checked_at": "2026-12-30T10:22:21+08:00",
-  "total_offers": 160,
-  "targets": 160,
-  "answered": 96,
-  "unknown": 64,
+  "checked_at": "2026-12-30T12:22:04+08:00",
+  "total_offers": 171,
+  "targets": 171,
+  "answered": 100,
+  "unknown": 71,
   "active_by_stock_kind": {
-   "level": 22,
-   "exact": 18,
+   "level": 21,
+   "exact": 17,
    "listed": 84,
-   "unverified": 26
+   "unverified": 38
   },
   "events": {
-   "ok": 94,
-   "unknown": 64,
-   "still_out": 2
+   "ok": 97,
+   "unknown": 71,
+   "still_out": 1,
+   "delisted": 2
   },
   "per_source_route": {
+   "wzyp 商品接口": {
+    "unknown": 5
+   },
    "16688 商品接口": {
-    "exact": 10,
-    "unknown": 5,
-    "level": 3,
+    "exact": 13,
+    "level": 2,
     "out": 1
    },
    "商家库存接口（库存等级）": {
     "level": 19,
     "out": 1
    },
-   "wzyp 商品接口": {
-    "unknown": 4
-   },
    "wzyp 熔断保护": {
-    "unknown": 47
+    "unknown": 54
    },
    "16688 店铺接口（待核）": {
-    "unknown": 7
+    "unknown": 12
    },
-   "16688 店铺接口": {
-    "unknown": 1
+   "16688 店铺商品接口": {
+    "out": 1,
+    "exact": 1
    },
    "源站库存数字": {
     "exact": 3
@@ -209,11 +210,41 @@
     "listed": 13
    }
   },
-  "duration_seconds": 243.3,
+  "duration_seconds": 229.2,
   "budget_cutoff": false,
   "dry_run": false
  },
  "stock_watch_recent": [
+  {
+   "ts": "2026-12-30T12:22:04+08:00",
+   "kind": "drop",
+   "title": "Codex ｜ 点数额度充值",
+   "text": "源站降价 ¥66.67 → ¥66.65"
+  },
+  {
+   "ts": "2026-12-30T12:22:04+08:00",
+   "kind": "low_stock",
+   "title": "Gemini Pro 1个月会员成品号---质保30天订阅及封号---6年以上老号---无反重力",
+   "text": "库存告急 · 库存 4 件"
+  },
+  {
+   "ts": "2026-12-30T12:22:04+08:00",
+   "kind": "delisted",
+   "title": "Claude pro 1个月官方直充免k美区成品账号（稳定）",
+   "text": "已售罄"
+  },
+  {
+   "ts": "2026-12-30T12:22:04+08:00",
+   "kind": "delisted",
+   "title": "Gemini Plus ｜ 激活链接 / 试用",
+   "text": "已售罄"
+  },
+  {
+   "ts": "2026-12-30T12:22:04+08:00",
+   "kind": "low_stock",
+   "title": "Gemini Pro ｜ 独享成品号",
+   "text": "库存告急 · 库存 3 件"
+  },
   {
    "ts": "2026-12-30T10:22:21+08:00",
    "kind": "low_stock",
@@ -363,36 +394,6 @@
    "kind": "rise",
    "title": "Gemini Pro ｜ 家庭组车位",
    "text": "源站涨价 ¥17.00 → ¥18.50"
-  },
-  {
-   "ts": "2026-12-29T00:22:04+08:00",
-   "kind": "low_stock",
-   "title": "ChatGPT Plus ｜ 代充 / 卡密",
-   "text": "库存告急 · 库存 2 件"
-  },
-  {
-   "ts": "2026-12-29T00:22:04+08:00",
-   "kind": "delisted",
-   "title": "Claude pro 1个月官方直充免k美区成品账号（稳定）",
-   "text": "已售罄"
-  },
-  {
-   "ts": "2026-12-29T00:22:04+08:00",
-   "kind": "delisted",
-   "title": "Gemini Pro 3个月成品号 网页版（不包反重力）",
-   "text": "已下架"
-  },
-  {
-   "ts": "2026-12-28T22:22:24+08:00",
-   "kind": "restocked",
-   "title": "ChatGPT Plus ｜ 代充 / 卡密",
-   "text": "补货上架 · 库存 10 件"
-  },
-  {
-   "ts": "2026-12-28T22:22:24+08:00",
-   "kind": "drop",
-   "title": "Kiro ｜ AWS 编程助手号",
-   "text": "源站降价 ¥0.72 → ¥0.65"
   }
  ]
 }
