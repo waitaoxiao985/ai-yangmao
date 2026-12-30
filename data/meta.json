@@ -149,47 +149,44 @@
    "unverified": []
   }
  },
- "last_stock_watch_iso": "2026-12-30T12:22:04+08:00",
+ "last_stock_watch_iso": "2026-12-30T14:22:06+08:00",
  "stock_watch_summary": {
-  "checked_at": "2026-12-30T12:22:04+08:00",
+  "checked_at": "2026-12-30T14:22:06+08:00",
   "total_offers": 171,
   "targets": 171,
-  "answered": 100,
-  "unknown": 71,
+  "answered": 90,
+  "unknown": 81,
   "active_by_stock_kind": {
-   "level": 21,
-   "exact": 17,
+   "level": 22,
+   "exact": 16,
    "listed": 84,
    "unverified": 38
   },
   "events": {
-   "ok": 97,
-   "unknown": 71,
+   "ok": 87,
+   "unknown": 81,
    "still_out": 1,
-   "delisted": 2
+   "revived": 1,
+   "delisted": 1
   },
   "per_source_route": {
    "wzyp 商品接口": {
     "unknown": 5
    },
    "16688 商品接口": {
-    "exact": 13,
-    "level": 2,
-    "out": 1
+    "unknown": 9,
+    "exact": 5,
+    "level": 1,
+    "out": 2
    },
    "商家库存接口（库存等级）": {
-    "level": 19,
-    "out": 1
+    "level": 20
    },
    "wzyp 熔断保护": {
     "unknown": 54
    },
-   "16688 店铺接口（待核）": {
-    "unknown": 12
-   },
-   "16688 店铺商品接口": {
-    "out": 1,
-    "exact": 1
+   "16688 店铺接口": {
+    "unknown": 13
    },
    "源站库存数字": {
     "exact": 3
@@ -210,11 +207,23 @@
     "listed": 13
    }
   },
-  "duration_seconds": 229.2,
+  "duration_seconds": 246.3,
   "budget_cutoff": false,
   "dry_run": false
  },
  "stock_watch_recent": [
+  {
+   "ts": "2026-12-30T14:22:06+08:00",
+   "kind": "restocked",
+   "title": "Claude pro 1个月官方直充免k美区成品账号（稳定）",
+   "text": "补货上架 · 即将售罄"
+  },
+  {
+   "ts": "2026-12-30T14:22:06+08:00",
+   "kind": "delisted",
+   "title": "Gemini Pro ｜ 独享成品号",
+   "text": "已下架"
+  },
   {
    "ts": "2026-12-30T12:22:04+08:00",
    "kind": "drop",
@@ -382,18 +391,6 @@
    "kind": "restocked",
    "title": "Kiro ｜ AWS 编程助手号",
    "text": "补货上架 · 库存 191 件"
-  },
-  {
-   "ts": "2026-12-29T04:22:09+08:00",
-   "kind": "delisted",
-   "title": "Kiro ｜ AWS 编程助手号",
-   "text": "已下架"
-  },
-  {
-   "ts": "2026-12-29T02:22:16+08:00",
-   "kind": "rise",
-   "title": "Gemini Pro ｜ 家庭组车位",
-   "text": "源站涨价 ¥17.00 → ¥18.50"
   }
  ]
 }
