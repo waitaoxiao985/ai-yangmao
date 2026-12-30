@@ -134,22 +134,22 @@
    "unverified": []
   }
  },
- "last_stock_watch_iso": "2026-12-30T22:22:18+08:00",
+ "last_stock_watch_iso": "2026-12-31T00:22:03+08:00",
  "stock_watch_summary": {
-  "checked_at": "2026-12-30T22:22:18+08:00",
-  "total_offers": 171,
-  "targets": 171,
-  "answered": 81,
-  "unknown": 90,
+  "checked_at": "2026-12-31T00:22:03+08:00",
+  "total_offers": 167,
+  "targets": 167,
+  "answered": 88,
+  "unknown": 79,
   "active_by_stock_kind": {
-   "level": 20,
-   "exact": 18,
+   "level": 17,
+   "exact": 17,
    "listed": 84,
-   "unverified": 37
+   "unverified": 38
   },
   "events": {
-   "unknown": 90,
-   "ok": 78,
+   "ok": 85,
+   "unknown": 79,
    "still_out": 3
   },
   "per_source_route": {
@@ -157,18 +157,22 @@
     "unknown": 5
    },
    "16688 商品接口": {
-    "exact": 15,
+    "unknown": 9,
+    "exact": 6,
     "level": 1,
     "out": 3
    },
-   "ai_melody 接口": {
-    "unknown": 20
+   "商家库存接口（库存等级）": {
+    "level": 16
    },
    "wzyp 熔断保护": {
     "unknown": 54
    },
+   "16688 店铺接口": {
+    "unknown": 10
+   },
    "16688 店铺接口（待核）": {
-    "unknown": 11
+    "unknown": 1
    },
    "源站库存数字": {
     "exact": 3
@@ -189,11 +193,17 @@
     "listed": 13
    }
   },
-  "duration_seconds": 301.3,
+  "duration_seconds": 363.4,
   "budget_cutoff": false,
   "dry_run": false
  },
  "stock_watch_recent": [
+  {
+   "ts": "2026-12-31T00:22:03+08:00",
+   "kind": "drop",
+   "title": "GPT PLUS【官方直充｜月卡｜质保30天订阅】",
+   "text": "源站降价 ¥110.00 → ¥108.00"
+  },
   {
    "ts": "2026-12-30T22:22:18+08:00",
    "kind": "drop",
@@ -367,12 +377,6 @@
    "kind": "drop",
    "title": "Gemini Pro 充值与代充",
    "text": "源站降价 ¥110.58 → ¥102.34"
-  },
-  {
-   "ts": "2026-12-29T18:22:03+08:00",
-   "kind": "low_stock",
-   "title": "【个人Gmail邮箱丨独家渠道】反重力已封禁Gemini Pro成品号丨保1H首登丨【不可用反重力】丨更稳定不易跳人机丨轻松使用Pro4A最新模型",
-   "text": "库存告急 · 库存 5 件"
   }
  ]
 }
