@@ -149,13 +149,13 @@
    "unverified": []
   }
  },
- "last_stock_watch_iso": "2026-12-30T20:22:06+08:00",
+ "last_stock_watch_iso": "2026-12-30T22:22:18+08:00",
  "stock_watch_summary": {
-  "checked_at": "2026-12-30T20:22:06+08:00",
+  "checked_at": "2026-12-30T22:22:18+08:00",
   "total_offers": 171,
   "targets": 171,
-  "answered": 101,
-  "unknown": 70,
+  "answered": 81,
+  "unknown": 90,
   "active_by_stock_kind": {
    "level": 20,
    "exact": 18,
@@ -163,33 +163,27 @@
    "unverified": 37
   },
   "events": {
-   "ok": 96,
-   "delisted": 1,
-   "unknown": 70,
-   "still_out": 3,
-   "revived": 1
+   "unknown": 90,
+   "ok": 78,
+   "still_out": 3
   },
   "per_source_route": {
    "wzyp 商品接口": {
     "unknown": 5
    },
    "16688 商品接口": {
-    "exact": 14,
+    "exact": 15,
     "level": 1,
     "out": 3
    },
-   "商家库存接口（库存等级）": {
-    "level": 19,
-    "out": 1
+   "ai_melody 接口": {
+    "unknown": 20
    },
    "wzyp 熔断保护": {
     "unknown": 54
    },
    "16688 店铺接口（待核）": {
     "unknown": 11
-   },
-   "16688 店铺商品接口": {
-    "exact": 1
    },
    "源站库存数字": {
     "exact": 3
@@ -210,11 +204,17 @@
     "listed": 13
    }
   },
-  "duration_seconds": 249.2,
+  "duration_seconds": 301.3,
   "budget_cutoff": false,
   "dry_run": false
  },
  "stock_watch_recent": [
+  {
+   "ts": "2026-12-30T22:22:18+08:00",
+   "kind": "drop",
+   "title": "Codex ｜ 点数额度充值",
+   "text": "源站降价 ¥66.61 → ¥66.57"
+  },
   {
    "ts": "2026-12-30T20:22:06+08:00",
    "kind": "delisted",
@@ -388,12 +388,6 @@
    "kind": "low_stock",
    "title": "【个人Gmail邮箱丨独家渠道】反重力已封禁Gemini Pro成品号丨保1H首登丨【不可用反重力】丨更稳定不易跳人机丨轻松使用Pro4A最新模型",
    "text": "库存告急 · 库存 5 件"
-  },
-  {
-   "ts": "2026-12-29T16:22:11+08:00",
-   "kind": "restocked",
-   "title": "Gemini Pro代开通",
-   "text": "补货上架 · 库存非常多"
   }
  ]
 }
