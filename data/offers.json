@@ -16,10 +16,10 @@
   "risk": "medium",
   "seller": "",
   "warranty": "未注明",
-  "duration": "月卡",
+  "duration": "unknown",
   "id": "d89a7c9d44c5",
   "first_seen": "2026-12-25",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "status": "active",
   "price_history": [
    {
@@ -55,10 +55,10 @@
   "risk": "medium",
   "seller": "",
   "warranty": "未注明",
-  "duration": "月卡",
+  "duration": "unknown",
   "id": "d0bcc38378c4",
   "first_seen": "2026-12-25",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "status": "active",
   "price_history": [
    {
@@ -98,7 +98,7 @@
   "duration": "unknown",
   "id": "812da6bb95c8",
   "first_seen": "2026-12-25",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "status": "active",
   "price_history": [
    {
@@ -135,10 +135,10 @@
   "risk": "medium",
   "seller": "",
   "warranty": "未注明",
-  "duration": "月卡",
+  "duration": "unknown",
   "id": "707aea5433bd",
   "first_seen": "2026-12-25",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "status": "active",
   "price_history": [
    {
@@ -162,7 +162,7 @@
   "title": "🔥Gemini正规充值pro1个月成品账号（ 反重力封禁可换，可用最新模型）",
   "line": "gemini",
   "deal_type": "finished_account",
-  "price_cny": 92.0,
+  "price_cny": 67.0,
   "price_note": "",
   "source_url": "https://ai-melody.shop/item/513",
   "notes": "库存:非常多",
@@ -175,15 +175,19 @@
   "risk": "high",
   "seller": "",
   "warranty": "未注明",
-  "duration": "月卡",
+  "duration": "unknown",
   "id": "9f4aebd0b36b",
   "first_seen": "2026-12-25",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "status": "active",
   "price_history": [
    {
     "date": "2026-12-25",
     "price": 92.0
+   },
+   {
+    "date": "2026-12-30",
+    "price": 67.0
    }
   ],
   "stock_kind": "level",
@@ -217,7 +221,7 @@
   "risk": "high",
   "seller": "",
   "warranty": "未注明",
-  "duration": "月卡",
+  "duration": "unknown",
   "id": "004a27942db6",
   "first_seen": "2026-12-25",
   "last_seen": "2026-12-30",
@@ -258,10 +262,10 @@
   "risk": "medium",
   "seller": "",
   "warranty": "未注明",
-  "duration": "季卡",
+  "duration": "unknown",
   "id": "dfdc30c62740",
   "first_seen": "2026-12-25",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "status": "active",
   "price_history": [
    {
@@ -300,7 +304,7 @@
   "duration": "unknown",
   "id": "142aa72b2930",
   "first_seen": "2026-12-25",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "status": "active",
   "price_history": [
    {
@@ -340,7 +344,7 @@
   "duration": "unknown",
   "id": "3f6c8a43c14f",
   "first_seen": "2026-12-25",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "status": "active",
   "price_history": [
    {
@@ -367,7 +371,7 @@
   "price_cny": 110.0,
   "price_note": "",
   "source_url": "https://ai-melody.shop/item/1039",
-  "notes": "库存:一般",
+  "notes": "库存:非常多",
   "tags": [
    "官方充值",
    "现货已核"
@@ -380,7 +384,7 @@
   "duration": "unknown",
   "id": "e0e435b292a5",
   "first_seen": "2026-12-25",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "status": "active",
   "price_history": [
    {
@@ -421,7 +425,7 @@
   "duration": "unknown",
   "id": "e6462838d839",
   "first_seen": "2026-12-25",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "status": "active",
   "price_history": [
    {
@@ -458,10 +462,10 @@
   "risk": "medium",
   "seller": "",
   "warranty": "未注明",
-  "duration": "月卡",
+  "duration": "unknown",
   "id": "a877039f6795",
   "first_seen": "2026-12-25",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "status": "active",
   "price_history": [
    {
@@ -501,7 +505,7 @@
   "duration": "unknown",
   "id": "e6ae4fa19430",
   "first_seen": "2026-12-25",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "status": "active",
   "price_history": [
    {
@@ -538,10 +542,10 @@
   "risk": "medium",
   "seller": "",
   "warranty": "未注明",
-  "duration": "月卡",
+  "duration": "unknown",
   "id": "8f19f3ef7a86",
   "first_seen": "2026-12-25",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "status": "active",
   "price_history": [
    {
@@ -568,7 +572,7 @@
   "price_cny": 35.0,
   "price_note": "",
   "source_url": "https://ai-melody.shop/item/152",
-  "notes": "库存:充足",
+  "notes": "库存:一般",
   "tags": [
    "官方充值",
    "现货已核"
@@ -578,10 +582,10 @@
   "risk": "medium",
   "seller": "",
   "warranty": "未注明",
-  "duration": "月卡",
+  "duration": "unknown",
   "id": "785deca8892e",
   "first_seen": "2026-12-25",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "status": "active",
   "price_history": [
    {
@@ -621,7 +625,7 @@
   "duration": "unknown",
   "id": "25573a075ac5",
   "first_seen": "2026-12-25",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "status": "active",
   "price_history": [
    {
@@ -939,7 +943,7 @@
   "delivery": "",
   "id": "a606ad1b1ae7",
   "first_seen": "2026-12-25",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "status": "active",
   "price_history": [
    {
@@ -978,7 +982,7 @@
   "delivery": "",
   "id": "5ce15cc9bb61",
   "first_seen": "2026-12-25",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "status": "active",
   "price_history": [
    {
@@ -1005,7 +1009,7 @@
   "price_cny": 480.0,
   "price_note": "",
   "source_url": "https://wzyp.cn/item/imvo80",
-  "notes": "质保最低 ¥587.78订阅30天 · 详情 https://aiapiprice.com/gpt-pro-10x",
+  "notes": "质保最低 ¥603.93保30天 · 月卡 · 详情 https://aiapiprice.com/gpt-pro-10x",
   "seller": "AI小卖铺",
   "tags": [
    "现货"
@@ -1017,7 +1021,7 @@
   "delivery": "",
   "id": "11505fadbcf9",
   "first_seen": "2026-12-25",
-  "last_seen": "2026-12-27",
+  "last_seen": "2026-12-30",
   "status": "archived",
   "price_history": [
    {
@@ -1054,11 +1058,11 @@
   "warranty": "",
   "source": "aiapiprice",
   "risk": "medium",
-  "duration": "月卡",
+  "duration": "unknown",
   "delivery": "",
   "id": "71734f2aae6e",
   "first_seen": "2026-12-25",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "status": "archived",
   "price_history": [
    {
@@ -1099,7 +1103,7 @@
   "delivery": "",
   "id": "b4442044fa02",
   "first_seen": "2026-12-25",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "status": "active",
   "price_history": [
    {
@@ -1127,7 +1131,7 @@
   "price_cny": 120.0,
   "price_note": "",
   "source_url": "https://blog.esfine.chat/products/claude-pro-ios-self-service-30-days",
-  "notes": "质保最低 ¥2502.1×仅保首登 · 详情 https://aiapiprice.com/claude-pro-finished",
+  "notes": "质保最低 ¥192.5仅保首登 · 详情 https://aiapiprice.com/claude-pro-finished",
   "seller": "Esfine",
   "tags": [
    "现货"
@@ -1139,7 +1143,7 @@
   "delivery": "",
   "id": "0f7a7e801c9b",
   "first_seen": "2026-12-25",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "status": "active",
   "price_history": [
    {
@@ -1176,7 +1180,7 @@
   "delivery": "",
   "id": "d4a03fcdbafe",
   "first_seen": "2026-12-25",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "status": "active",
   "price_history": [
    {
@@ -1215,7 +1219,7 @@
   "delivery": "",
   "id": "532ed0d02247",
   "first_seen": "2026-12-25",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "status": "active",
   "price_history": [
    {
@@ -1242,7 +1246,7 @@
   "price_cny": 700.0,
   "price_note": "",
   "source_url": "https://wzyp.cn/item/qc9l4f",
-  "notes": "质保最低 ¥15122.2×保30天 · 详情 https://aiapiprice.com/claude-max-20x",
+  "notes": "质保最低 ¥15402.2×保30天 · 详情 https://aiapiprice.com/claude-max-20x",
   "seller": "AI工具大全",
   "tags": [
    "现货"
@@ -1254,7 +1258,7 @@
   "delivery": "",
   "id": "4aa27f0d3464",
   "first_seen": "2026-12-25",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "status": "active",
   "price_history": [
    {
@@ -1293,7 +1297,7 @@
   "delivery": "",
   "id": "0096ba372db8",
   "first_seen": "2026-12-25",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "status": "active",
   "price_history": [
    {
@@ -1333,7 +1337,7 @@
   "delivery": "",
   "id": "b8bbba3be5a6",
   "first_seen": "2026-12-25",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "status": "active",
   "price_history": [
    {
@@ -1372,7 +1376,7 @@
   "delivery": "",
   "id": "8bae0d801f0c",
   "first_seen": "2026-12-25",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "status": "active",
   "price_history": [
    {
@@ -1396,10 +1400,10 @@
   "title": "Gemini Pro ｜ 家庭组车位",
   "line": "gemini",
   "deal_type": "shared_account",
-  "price_cny": 15.0,
+  "price_cny": 18.5,
   "price_note": "",
   "source_url": "https://www.16688.com.cn/shop/S996304",
-  "notes": "质保最低 ¥15订阅30天 · 月卡 · 详情 https://aiapiprice.com/gemini-family",
+  "notes": "质保最低 ¥18.5订阅30天 · 月卡 · 详情 https://aiapiprice.com/gemini-family",
   "seller": "Gemini Pro/Ultra 家庭组源头【全程质保掉车重邀】分销 对接DC261012RD0X6K7I",
   "tags": [
    "现货"
@@ -1407,16 +1411,20 @@
   "warranty": "",
   "source": "aiapiprice",
   "risk": "high",
-  "duration": "月卡",
+  "duration": "unknown",
   "delivery": "",
   "id": "9ab972a08eff",
   "first_seen": "2026-12-25",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "status": "active",
   "price_history": [
    {
     "date": "2026-12-25",
     "price": 15.0
+   },
+   {
+    "date": "2026-12-30",
+    "price": 18.5
    }
   ],
   "stock_kind": "exact",
@@ -1569,7 +1577,7 @@
   "id": "d1dfb29a8c99",
   "first_seen": "2026-12-25",
   "last_seen": "2026-12-27",
-  "status": "active",
+  "status": "stale",
   "price_history": [
    {
     "date": "2026-12-25",
@@ -1728,7 +1736,7 @@
   "id": "47c2b0208cb3",
   "first_seen": "2026-12-25",
   "last_seen": "2026-12-27",
-  "status": "active",
+  "status": "stale",
   "price_history": [
    {
     "date": "2026-12-25",
@@ -1793,7 +1801,7 @@
   "price_cny": 0.05,
   "price_note": "",
   "source_url": "https://catfk.com/item/4g90r2",
-  "notes": "质保最低 ¥165033000.0×订阅质保 · 月卡 · 详情 https://aiapiprice.com/grok-x",
+  "notes": "质保最低 — · 详情 https://aiapiprice.com/grok-x",
   "seller": "风里的AI小铺",
   "tags": [
    "现货"
@@ -1801,11 +1809,11 @@
   "warranty": "",
   "source": "aiapiprice",
   "risk": "high",
-  "duration": "月卡",
+  "duration": "unknown",
   "delivery": "",
   "id": "b267e736e0d4",
   "first_seen": "2026-12-25",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "status": "active",
   "price_history": [
    {
@@ -1830,7 +1838,7 @@
   "price_cny": 30.31,
   "price_note": "",
   "source_url": "https://123456787kelie.top/?cid=2493",
-  "notes": "质保最低 ¥32.87保24小时 · 月卡 · 详情 https://aiapiprice.com/grok-plus",
+  "notes": "质保最低 ¥35.88保24小时 · 月卡 · 详情 https://aiapiprice.com/grok-plus",
   "seller": "可列卡网",
   "tags": [
    "现货"
@@ -1838,11 +1846,11 @@
   "warranty": "",
   "source": "aiapiprice",
   "risk": "high",
-  "duration": "月卡",
+  "duration": "unknown",
   "delivery": "",
   "id": "3e37dbcb18e0",
   "first_seen": "2026-12-25",
-  "last_seen": "2026-12-27",
+  "last_seen": "2026-12-30",
   "status": "active",
   "price_history": [
    {
@@ -1923,7 +1931,7 @@
   "id": "395dc53bb5aa",
   "first_seen": "2026-12-25",
   "last_seen": "2026-12-27",
-  "status": "active",
+  "status": "stale",
   "price_history": [
    {
     "date": "2026-12-25",
@@ -1957,11 +1965,11 @@
   "warranty": "",
   "source": "aiapiprice",
   "risk": "high",
-  "duration": "月卡",
+  "duration": "unknown",
   "delivery": "",
   "id": "efc717e4310d",
   "first_seen": "2026-12-25",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "status": "active",
   "price_history": [
    {
@@ -1985,7 +1993,7 @@
   "title": "Codex ｜ 点数额度充值",
   "line": "chatgpt",
   "deal_type": "recharge",
-  "price_cny": 67.0,
+  "price_cny": 66.67,
   "price_note": "",
   "source_url": "https://www.16688.com.cn/shop/S556321",
   "notes": "质保最低 ¥72订阅质保 · 月卡 · 详情 https://aiapiprice.com/gpt-codex-points",
@@ -1996,16 +2004,20 @@
   "warranty": "",
   "source": "aiapiprice",
   "risk": "medium",
-  "duration": "月卡",
+  "duration": "unknown",
   "delivery": "",
   "id": "21f8ea7e774b",
   "first_seen": "2026-12-25",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "status": "active",
   "price_history": [
    {
     "date": "2026-12-25",
     "price": 67.0
+   },
+   {
+    "date": "2026-12-30",
+    "price": 66.67
    }
   ],
   "stock_kind": "exact",
@@ -2037,11 +2049,11 @@
   "warranty": "",
   "source": "aiapiprice",
   "risk": "high",
-  "duration": "周卡",
+  "duration": "unknown",
   "delivery": "",
   "id": "d4b08482618a",
   "first_seen": "2026-12-25",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "status": "active",
   "price_history": [
    {
@@ -2076,11 +2088,11 @@
   "warranty": "",
   "source": "aiapiprice",
   "risk": "high",
-  "duration": "月卡",
+  "duration": "unknown",
   "delivery": "",
   "id": "a67bdd20698a",
   "first_seen": "2026-12-25",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "status": "active",
   "price_history": [
    {
@@ -2115,11 +2127,11 @@
   "warranty": "",
   "source": "aiapiprice",
   "risk": "high",
-  "duration": "月卡",
+  "duration": "unknown",
   "delivery": "",
   "id": "c49b5c040e88",
   "first_seen": "2026-12-25",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "status": "active",
   "price_history": [
    {
@@ -2275,7 +2287,7 @@
   "delivery": "",
   "id": "54d53af2526f",
   "first_seen": "2026-12-25",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "status": "active",
   "price_history": [
    {
@@ -2395,7 +2407,7 @@
   "delivery": "",
   "id": "6267e1069c48",
   "first_seen": "2026-12-25",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "status": "active",
   "price_history": [
    {
@@ -2435,7 +2447,7 @@
   "id": "30952b8b6b67",
   "first_seen": "2026-12-25",
   "last_seen": "2026-12-27",
-  "status": "active",
+  "status": "stale",
   "price_history": [
    {
     "date": "2026-12-25",
@@ -2500,7 +2512,7 @@
   "price_cny": 5.0,
   "price_note": "",
   "source_url": "https://gpthubs.net/buy/gpt-mirror-day",
-  "notes": "库存 24 件·源站口径",
+  "notes": "库存 22 件·源站口径",
   "tags": [
    "现货"
   ],
@@ -2508,11 +2520,11 @@
   "risk": "high",
   "seller": "",
   "warranty": "未注明",
-  "duration": "天卡",
+  "duration": "unknown",
   "delivery": "",
   "id": "d13ceac08e74",
   "first_seen": "2026-12-25",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "status": "active",
   "price_history": [
    {
@@ -2545,11 +2557,11 @@
   "risk": "high",
   "seller": "",
   "warranty": "未注明",
-  "duration": "周卡",
+  "duration": "unknown",
   "delivery": "",
   "id": "62d6906b6818",
   "first_seen": "2026-12-25",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "status": "active",
   "price_history": [
    {
@@ -2574,7 +2586,7 @@
   "price_cny": 80.0,
   "price_note": "",
   "source_url": "https://gpthubs.net/buy/gpt-mirror-month",
-  "notes": "库存 6 件·源站口径",
+  "notes": "库存 3 件·源站口径",
   "tags": [
    "现货"
   ],
@@ -2582,11 +2594,11 @@
   "risk": "high",
   "seller": "",
   "warranty": "未注明",
-  "duration": "月卡",
+  "duration": "unknown",
   "delivery": "",
   "id": "d12627bcab9c",
   "first_seen": "2026-12-25",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "status": "active",
   "price_history": [
    {
@@ -2621,7 +2633,7 @@
   "delivery": "",
   "id": "d9f26917fe74",
   "first_seen": "2026-12-25",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "status": "active",
   "price_history": [
    {
@@ -2656,7 +2668,7 @@
   "delivery": "",
   "id": "d7a1728f0515",
   "first_seen": "2026-12-25",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "status": "active",
   "price_history": [
    {
@@ -2691,7 +2703,7 @@
   "delivery": "",
   "id": "0e6590e9f499",
   "first_seen": "2026-12-25",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "status": "active",
   "price_history": [
    {
@@ -2726,7 +2738,7 @@
   "delivery": "",
   "id": "0d54b8ec4283",
   "first_seen": "2026-12-25",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "status": "active",
   "price_history": [
    {
@@ -2762,7 +2774,7 @@
   "delivery": "",
   "id": "04b9600686c7",
   "first_seen": "2026-12-25",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "status": "active",
   "price_history": [
    {
@@ -2798,7 +2810,7 @@
   "delivery": "",
   "id": "e01dbd0ba0a6",
   "first_seen": "2026-12-25",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "status": "active",
   "price_history": [
    {
@@ -2834,7 +2846,7 @@
   "delivery": "",
   "id": "8813499defdc",
   "first_seen": "2026-12-25",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "status": "active",
   "price_history": [
    {
@@ -2870,7 +2882,7 @@
   "delivery": "",
   "id": "bfab41d07db5",
   "first_seen": "2026-12-25",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "status": "active",
   "price_history": [
    {
@@ -2906,7 +2918,7 @@
   "delivery": "",
   "id": "d74480b4d8d5",
   "first_seen": "2026-12-25",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "status": "active",
   "price_history": [
    {
@@ -2941,7 +2953,7 @@
   "delivery": "",
   "id": "c35b36bfc9b1",
   "first_seen": "2026-12-25",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "status": "active",
   "price_history": [
    {
@@ -2977,7 +2989,7 @@
   "delivery": "",
   "id": "1a7d25e8c5f2",
   "first_seen": "2026-12-25",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "status": "active",
   "price_history": [
    {
@@ -3013,7 +3025,7 @@
   "delivery": "",
   "id": "d1ef67c2c457",
   "first_seen": "2026-12-25",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "status": "active",
   "price_history": [
    {
@@ -3045,11 +3057,11 @@
   "risk": "high",
   "seller": "",
   "warranty": "未注明",
-  "duration": "天卡",
+  "duration": "unknown",
   "delivery": "",
   "id": "b54d9601dc8a",
   "first_seen": "2026-12-25",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "status": "active",
   "price_history": [
    {
@@ -3081,11 +3093,11 @@
   "risk": "high",
   "seller": "",
   "warranty": "未注明",
-  "duration": "周卡",
+  "duration": "unknown",
   "delivery": "",
   "id": "c11de379283b",
   "first_seen": "2026-12-25",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "status": "active",
   "price_history": [
    {
@@ -3117,11 +3129,11 @@
   "risk": "high",
   "seller": "",
   "warranty": "未注明",
-  "duration": "月卡",
+  "duration": "unknown",
   "delivery": "",
   "id": "5d1ae9375fcb",
   "first_seen": "2026-12-25",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "status": "active",
   "price_history": [
    {
@@ -3153,11 +3165,11 @@
   "risk": "high",
   "seller": "",
   "warranty": "未注明",
-  "duration": "季卡",
+  "duration": "unknown",
   "delivery": "",
   "id": "7fc76aa7a244",
   "first_seen": "2026-12-25",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "status": "active",
   "price_history": [
    {
@@ -3189,11 +3201,11 @@
   "risk": "high",
   "seller": "",
   "warranty": "未注明",
-  "duration": "年卡",
+  "duration": "unknown",
   "delivery": "",
   "id": "f4c7de8481a7",
   "first_seen": "2026-12-25",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "status": "active",
   "price_history": [
    {
@@ -3225,11 +3237,11 @@
   "risk": "high",
   "seller": "",
   "warranty": "未注明",
-  "duration": "天卡",
+  "duration": "unknown",
   "delivery": "",
   "id": "cdc3b0dd3a9c",
   "first_seen": "2026-12-25",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "status": "active",
   "price_history": [
    {
@@ -3261,11 +3273,11 @@
   "risk": "high",
   "seller": "",
   "warranty": "未注明",
-  "duration": "周卡",
+  "duration": "unknown",
   "delivery": "",
   "id": "899100a9be2d",
   "first_seen": "2026-12-25",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "status": "active",
   "price_history": [
    {
@@ -3297,11 +3309,11 @@
   "risk": "high",
   "seller": "",
   "warranty": "未注明",
-  "duration": "月卡",
+  "duration": "unknown",
   "delivery": "",
   "id": "b65c5d669a27",
   "first_seen": "2026-12-25",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "status": "active",
   "price_history": [
    {
@@ -3333,11 +3345,11 @@
   "risk": "high",
   "seller": "",
   "warranty": "未注明",
-  "duration": "季卡",
+  "duration": "unknown",
   "delivery": "",
   "id": "542cd208ff5b",
   "first_seen": "2026-12-25",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "status": "active",
   "price_history": [
    {
@@ -3369,11 +3381,11 @@
   "risk": "high",
   "seller": "",
   "warranty": "未注明",
-  "duration": "年卡",
+  "duration": "unknown",
   "delivery": "",
   "id": "f0d7065f43a5",
   "first_seen": "2026-12-25",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "status": "active",
   "price_history": [
    {
@@ -3405,11 +3417,11 @@
   "risk": "high",
   "seller": "",
   "warranty": "未注明",
-  "duration": "天卡",
+  "duration": "unknown",
   "delivery": "",
   "id": "5b828c922b33",
   "first_seen": "2026-12-25",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "status": "active",
   "price_history": [
    {
@@ -3441,11 +3453,11 @@
   "risk": "high",
   "seller": "",
   "warranty": "未注明",
-  "duration": "周卡",
+  "duration": "unknown",
   "delivery": "",
   "id": "201021a34faa",
   "first_seen": "2026-12-25",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "status": "active",
   "price_history": [
    {
@@ -3477,11 +3489,11 @@
   "risk": "high",
   "seller": "",
   "warranty": "未注明",
-  "duration": "月卡",
+  "duration": "unknown",
   "delivery": "",
   "id": "97dad28a8cde",
   "first_seen": "2026-12-25",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "status": "active",
   "price_history": [
    {
@@ -3513,11 +3525,11 @@
   "risk": "high",
   "seller": "",
   "warranty": "未注明",
-  "duration": "天卡",
+  "duration": "unknown",
   "delivery": "",
   "id": "bc2303a89005",
   "first_seen": "2026-12-25",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "status": "active",
   "price_history": [
    {
@@ -3549,11 +3561,11 @@
   "risk": "high",
   "seller": "",
   "warranty": "未注明",
-  "duration": "周卡",
+  "duration": "unknown",
   "delivery": "",
   "id": "5121cfb9ae32",
   "first_seen": "2026-12-25",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "status": "active",
   "price_history": [
    {
@@ -3585,11 +3597,11 @@
   "risk": "high",
   "seller": "",
   "warranty": "未注明",
-  "duration": "月卡",
+  "duration": "unknown",
   "delivery": "",
   "id": "cce098f06d18",
   "first_seen": "2026-12-25",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "status": "active",
   "price_history": [
    {
@@ -3621,11 +3633,11 @@
   "risk": "high",
   "seller": "",
   "warranty": "未注明",
-  "duration": "季卡",
+  "duration": "unknown",
   "delivery": "",
   "id": "b61f5f3d2783",
   "first_seen": "2026-12-25",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "status": "active",
   "price_history": [
    {
@@ -3657,11 +3669,11 @@
   "risk": "high",
   "seller": "",
   "warranty": "未注明",
-  "duration": "年卡",
+  "duration": "unknown",
   "delivery": "",
   "id": "91674e423d8f",
   "first_seen": "2026-12-25",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "status": "active",
   "price_history": [
    {
@@ -3693,11 +3705,11 @@
   "risk": "high",
   "seller": "",
   "warranty": "未注明",
-  "duration": "天卡",
+  "duration": "unknown",
   "delivery": "",
   "id": "a9761a924551",
   "first_seen": "2026-12-25",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "status": "active",
   "price_history": [
    {
@@ -3729,11 +3741,11 @@
   "risk": "high",
   "seller": "",
   "warranty": "未注明",
-  "duration": "周卡",
+  "duration": "unknown",
   "delivery": "",
   "id": "21af21395f26",
   "first_seen": "2026-12-25",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "status": "active",
   "price_history": [
    {
@@ -3765,11 +3777,11 @@
   "risk": "high",
   "seller": "",
   "warranty": "未注明",
-  "duration": "月卡",
+  "duration": "unknown",
   "delivery": "",
   "id": "30314bab762a",
   "first_seen": "2026-12-25",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "status": "active",
   "price_history": [
    {
@@ -3801,11 +3813,11 @@
   "risk": "high",
   "seller": "",
   "warranty": "未注明",
-  "duration": "天卡",
+  "duration": "unknown",
   "delivery": "",
   "id": "99c5d3481808",
   "first_seen": "2026-12-25",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "status": "active",
   "price_history": [
    {
@@ -3837,11 +3849,11 @@
   "risk": "high",
   "seller": "",
   "warranty": "未注明",
-  "duration": "周卡",
+  "duration": "unknown",
   "delivery": "",
   "id": "9b132e223560",
   "first_seen": "2026-12-25",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "status": "active",
   "price_history": [
    {
@@ -3873,11 +3885,11 @@
   "risk": "high",
   "seller": "",
   "warranty": "未注明",
-  "duration": "月卡",
+  "duration": "unknown",
   "delivery": "",
   "id": "290b997768f9",
   "first_seen": "2026-12-25",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "status": "active",
   "price_history": [
    {
@@ -3909,11 +3921,11 @@
   "risk": "high",
   "seller": "",
   "warranty": "未注明",
-  "duration": "天卡",
+  "duration": "unknown",
   "delivery": "",
   "id": "d0996aa32fac",
   "first_seen": "2026-12-25",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "status": "active",
   "price_history": [
    {
@@ -3945,11 +3957,11 @@
   "risk": "high",
   "seller": "",
   "warranty": "未注明",
-  "duration": "周卡",
+  "duration": "unknown",
   "delivery": "",
   "id": "595097ead79b",
   "first_seen": "2026-12-25",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "status": "active",
   "price_history": [
    {
@@ -3981,11 +3993,11 @@
   "risk": "high",
   "seller": "",
   "warranty": "未注明",
-  "duration": "月卡",
+  "duration": "unknown",
   "delivery": "",
   "id": "39ed8650ac32",
   "first_seen": "2026-12-25",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "status": "active",
   "price_history": [
    {
@@ -4017,11 +4029,11 @@
   "risk": "high",
   "seller": "",
   "warranty": "未注明",
-  "duration": "季卡",
+  "duration": "unknown",
   "delivery": "",
   "id": "9da9500afb27",
   "first_seen": "2026-12-25",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "status": "active",
   "price_history": [
    {
@@ -4053,11 +4065,11 @@
   "risk": "high",
   "seller": "",
   "warranty": "未注明",
-  "duration": "年卡",
+  "duration": "unknown",
   "delivery": "",
   "id": "d3018be1ffe6",
   "first_seen": "2026-12-25",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "status": "active",
   "price_history": [
    {
@@ -4089,11 +4101,11 @@
   "risk": "high",
   "seller": "",
   "warranty": "未注明",
-  "duration": "天卡",
+  "duration": "unknown",
   "delivery": "",
   "id": "d69aa4aa7f43",
   "first_seen": "2026-12-25",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "status": "active",
   "price_history": [
    {
@@ -4125,11 +4137,11 @@
   "risk": "high",
   "seller": "",
   "warranty": "未注明",
-  "duration": "月卡",
+  "duration": "unknown",
   "delivery": "",
   "id": "2d0770d64c26",
   "first_seen": "2026-12-25",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "status": "active",
   "price_history": [
    {
@@ -4161,11 +4173,11 @@
   "risk": "high",
   "seller": "",
   "warranty": "未注明",
-  "duration": "月卡",
+  "duration": "unknown",
   "delivery": "",
   "id": "f1b7315da49e",
   "first_seen": "2026-12-25",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "status": "active",
   "price_history": [
    {
@@ -4197,11 +4209,11 @@
   "risk": "high",
   "seller": "",
   "warranty": "未注明",
-  "duration": "月卡",
+  "duration": "unknown",
   "delivery": "",
   "id": "5e66169c5097",
   "first_seen": "2026-12-25",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "status": "active",
   "price_history": [
    {
@@ -4233,11 +4245,11 @@
   "risk": "high",
   "seller": "",
   "warranty": "未注明",
-  "duration": "月卡",
+  "duration": "unknown",
   "delivery": "",
   "id": "ff155825f6c1",
   "first_seen": "2026-12-25",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "status": "active",
   "price_history": [
    {
@@ -4276,7 +4288,7 @@
   "id": "890250ce35da",
   "first_seen": "2026-12-26",
   "last_seen": "2026-12-27",
-  "status": "active",
+  "status": "stale",
   "price_history": [
    {
     "date": "2026-12-26",
@@ -4306,7 +4318,7 @@
   "id": "8a5b95a70659",
   "first_seen": "2026-12-26",
   "last_seen": "2026-12-27",
-  "status": "active",
+  "status": "stale",
   "price_history": [
    {
     "date": "2026-12-26",
@@ -4336,7 +4348,7 @@
   "id": "c8a0e638aa0d",
   "first_seen": "2026-12-26",
   "last_seen": "2026-12-27",
-  "status": "active",
+  "status": "stale",
   "price_history": [
    {
     "date": "2026-12-26",
@@ -4366,7 +4378,7 @@
   "id": "81f5b96acbaa",
   "first_seen": "2026-12-26",
   "last_seen": "2026-12-27",
-  "status": "active",
+  "status": "stale",
   "price_history": [
    {
     "date": "2026-12-26",
@@ -4425,7 +4437,7 @@
   "price_cny": 180.0,
   "price_note": "",
   "source_url": "https://wzyp.cn/item/wzg0uj",
-  "notes": "质保最低 ¥315保30天 · 详情 https://aiapiprice.com/gpt-team-mother",
+  "notes": "质保最低 ¥181.25仅保首登 · 详情 https://aiapiprice.com/gpt-team-mother",
   "seller": "橘子Ai源头",
   "tags": [
    "现货"
@@ -4437,7 +4449,7 @@
   "delivery": "",
   "id": "4b12cf8d1e57",
   "first_seen": "2026-12-26",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "status": "active",
   "price_history": [
    {
@@ -4472,7 +4484,7 @@
   "id": "38c87568b697",
   "first_seen": "2026-12-26",
   "last_seen": "2026-12-27",
-  "status": "active",
+  "status": "stale",
   "price_history": [
    {
     "date": "2026-12-26",
@@ -4502,7 +4514,7 @@
   "id": "87293082ae07",
   "first_seen": "2026-12-26",
   "last_seen": "2026-12-27",
-  "status": "active",
+  "status": "stale",
   "price_history": [
    {
     "date": "2026-12-26",
@@ -4532,7 +4544,7 @@
   "id": "f66f73f485db",
   "first_seen": "2026-12-26",
   "last_seen": "2026-12-27",
-  "status": "active",
+  "status": "stale",
   "price_history": [
    {
     "date": "2026-12-26",
@@ -4638,7 +4650,7 @@
   "id": "474f05779066",
   "first_seen": "2026-12-26",
   "last_seen": "2026-12-27",
-  "status": "active",
+  "status": "stale",
   "price_history": [
    {
     "date": "2026-12-26",
@@ -4663,11 +4675,11 @@
   "warranty": "",
   "source": "aiapiprice",
   "risk": "high",
-  "duration": "天卡",
+  "duration": "unknown",
   "delivery": "",
   "id": "62aed8f69a6c",
   "first_seen": "2026-12-26",
-  "last_seen": "2026-12-27",
+  "last_seen": "2026-12-30",
   "status": "active",
   "price_history": [
    {
@@ -4778,7 +4790,7 @@
   "id": "6c39e3dfce20",
   "first_seen": "2026-12-26",
   "last_seen": "2026-12-27",
-  "status": "active",
+  "status": "stale",
   "price_history": [
    {
     "date": "2026-12-26",
@@ -4792,10 +4804,10 @@
   "title": "CapCut / 剪映会员 ｜ Pro 成品号 / 代充",
   "line": "other",
   "deal_type": "finished_account",
-  "price_cny": 6.99,
+  "price_cny": 6.98,
   "price_note": "",
   "source_url": "https://123456787kelie.top/?cid=2880",
-  "notes": "质保最低 ¥12.751.8×保28天 · 详情 https://aiapiprice.com/capcut-pro",
+  "notes": "质保最低 ¥12.711.8×保28天 · 详情 https://aiapiprice.com/capcut-pro",
   "seller": "可列卡网",
   "tags": [
    "现货"
@@ -4807,7 +4819,7 @@
   "delivery": "",
   "id": "d11830e5dbdc",
   "first_seen": "2026-12-26",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "status": "active",
   "price_history": [
    {
@@ -4817,6 +4829,10 @@
    {
     "date": "2026-12-28",
     "price": 6.99
+   },
+   {
+    "date": "2026-12-30",
+    "price": 6.98
    }
   ],
   "stock_kind": "listed",
@@ -4828,53 +4844,6 @@
   "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0
- },
- {
-  "title": "Gemini ulrta20x官方代开通（5x已下架）",
-  "line": "gemini",
-  "deal_type": "recharge",
-  "price_cny": 1328.0,
-  "price_note": "",
-  "source_url": "https://ai-melody.shop/item/701",
-  "notes": "库存:即将售罄",
-  "tags": [
-   "官方充值",
-   "现货已核"
-  ],
-  "delivery": "商家直充/代充",
-  "source": "ai_melody",
-  "risk": "medium",
-  "seller": "",
-  "warranty": "未注明",
-  "duration": "unknown",
-  "id": "140a3a987641",
-  "first_seen": "2026-12-27",
-  "last_seen": "2026-12-29",
-  "status": "archived",
-  "price_history": [
-   {
-    "date": "2026-12-27",
-    "price": 1288.0
-   },
-   {
-    "date": "2026-12-29",
-    "price": 1328.0
-   }
-  ],
-  "stock_kind": "out",
-  "stock_qty": null,
-  "stock_text": "已售罄",
-  "stock_source": "商家库存接口（库存等级）",
-  "stock_checked_at": "2026-12-30T10:22:21+08:00",
-  "stock_attempt_at": "2026-12-30T10:22:21+08:00",
-  "stock_unverified": false,
-  "delist_pending": false,
-  "delist_misses": 0,
-  "live_price": 1328.0,
-  "live_price_at": "2026-12-29T18:22:03+08:00",
-  "unlisted": true,
-  "price_prev": 1288.0,
-  "delist_reason": "商家接口标记库存售罄"
  },
  {
   "title": "ChatGPT 年PLUS会员 官方代充值",
@@ -4896,7 +4865,7 @@
   "duration": "unknown",
   "id": "60c722b90f86",
   "first_seen": "2026-12-27",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "status": "active",
   "price_history": [
    {
@@ -4937,7 +4906,7 @@
   "duration": "unknown",
   "id": "a638b63d5339",
   "first_seen": "2026-12-27",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "status": "active",
   "price_history": [
    {
@@ -4958,46 +4927,6 @@
   "live_price_at": "2026-12-30T10:22:21+08:00"
  },
  {
-  "title": "Gemini Pro 3 个月丨真机订阅丨稳定成品号",
-  "line": "gemini",
-  "deal_type": "finished_account",
-  "price_cny": 51.5,
-  "price_note": "商家现价 ¥51.50（比价参考 标价 ¥51.50 + 手续费 ¥1.45）",
-  "source_url": "https://www.16688.com.cn/goods/G62776464",
-  "notes": "新店；商家现货库存 26 件",
-  "seller": "AIZUIDIJIA｜AI会员订阅",
-  "duration": "3 个月",
-  "delivery": "商家提供成品账号",
-  "tags": [
-   "新店",
-   "现货已核"
-  ],
-  "source": "jiayl",
-  "risk": "high",
-  "warranty": "未注明",
-  "id": "f0cce2550cd7",
-  "first_seen": "2026-12-28",
-  "last_seen": "2026-12-29",
-  "status": "active",
-  "price_history": [
-   {
-    "date": "2026-12-28",
-    "price": 51.5
-   }
-  ],
-  "stock_kind": "exact",
-  "stock_qty": 26,
-  "stock_text": "库存 26 件",
-  "stock_source": "16688 商品接口",
-  "stock_checked_at": "2026-12-30T10:22:21+08:00",
-  "stock_attempt_at": "2026-12-30T10:22:21+08:00",
-  "stock_unverified": false,
-  "delist_pending": false,
-  "delist_misses": 0,
-  "live_price": 51.5,
-  "live_price_at": "2026-12-30T10:22:21+08:00"
- },
- {
   "title": "Grok·X推特·Cursor 8 美刀三合一订阅 Plus 月卡",
   "line": "cursor",
   "deal_type": "recharge",
@@ -5014,10 +4943,10 @@
   "risk": "medium",
   "seller": "",
   "warranty": "未注明",
-  "duration": "月卡",
+  "duration": "unknown",
   "id": "7112ac9bd4e4",
   "first_seen": "2026-12-28",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "status": "active",
   "price_history": [
    {
@@ -5081,7 +5010,7 @@
   "price_cny": 3.88,
   "price_note": "",
   "source_url": "https://aigrocery.store/p/2d9153aa-743b-4987-ae45-2847a13697db",
-  "notes": "质保最低 ¥26.997.0×订阅30天 · 详情 https://aiapiprice.com/gpt-go",
+  "notes": "质保最低 ¥26.736.9×订阅30天 · 详情 https://aiapiprice.com/gpt-go",
   "seller": "AI GROCERY",
   "tags": [
    "现货"
@@ -5093,7 +5022,7 @@
   "delivery": "",
   "id": "e7efbbc51b3e",
   "first_seen": "2026-12-28",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "status": "active",
   "price_history": [
    {
@@ -5178,7 +5107,7 @@
   "price_cny": 50.55,
   "price_note": "",
   "source_url": "https://wzyp.cn/item/6d38wn",
-  "notes": "质保最低 ¥51保28天 · 详情 https://aiapiprice.com/gpt-plus-card",
+  "notes": "质保最低 ¥59保30天 · 月卡 · 详情 https://aiapiprice.com/gpt-plus-card",
   "seller": "人工智能小铺",
   "tags": [
    "现货"
@@ -5190,7 +5119,7 @@
   "delivery": "",
   "id": "dc6d0c555ddf",
   "first_seen": "2026-12-28",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "status": "active",
   "price_history": [
    {
@@ -5310,7 +5239,7 @@
   "delivery": "",
   "id": "7ecc925a8656",
   "first_seen": "2026-12-28",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "status": "active",
   "price_history": [
    {
@@ -5434,7 +5363,7 @@
   "price_cny": 300.0,
   "price_note": "",
   "source_url": "https://wzyp.cn/item/hvg1cr",
-  "notes": "质保最低 ¥395订阅质保 · 月卡 · 详情 https://aiapiprice.com/gemini-ultra-20x",
+  "notes": "质保最低 ¥380保7天 · 详情 https://aiapiprice.com/gemini-ultra-20x",
   "seller": "AI学习小店",
   "tags": [
    "现货"
@@ -5442,11 +5371,11 @@
   "warranty": "",
   "source": "aiapiprice",
   "risk": "high",
-  "duration": "月卡",
+  "duration": "unknown",
   "delivery": "",
   "id": "a6bcff4a0643",
   "first_seen": "2026-12-28",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "status": "active",
   "price_history": [
    {
@@ -5476,7 +5405,7 @@
   "delivery": "",
   "id": "d3a642a43d89",
   "first_seen": "2026-12-28",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "status": "active",
   "price_history": [
    {
@@ -5561,7 +5490,7 @@
   "price_cny": 260.0,
   "price_note": "",
   "source_url": "https://aisou.pro/?cid=37",
-  "notes": "质保最低 ¥280订阅质保 · 详情 https://aiapiprice.com/grok-super",
+  "notes": "质保最低 ¥6602.5×订阅质保 · 月卡 · 详情 https://aiapiprice.com/grok-super",
   "seller": "Aisou智充",
   "tags": [
    "现货"
@@ -5573,7 +5502,7 @@
   "delivery": "",
   "id": "52b24ecac759",
   "first_seen": "2026-12-28",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "status": "active",
   "price_history": [
    {
@@ -5628,7 +5557,7 @@
   "price_cny": 1.18,
   "price_note": "",
   "source_url": "https://wzyp.cn/item/1ct95o",
-  "notes": "质保最低 ¥86.973.6×仅保首登 · 详情 https://aiapiprice.com/kiro",
+  "notes": "质保最低 ¥10084.7×仅保首登 · 详情 https://aiapiprice.com/kiro",
   "seller": "各类低价对接汇总",
   "tags": [
    "现货"
@@ -5640,7 +5569,7 @@
   "delivery": "",
   "id": "86691076bed0",
   "first_seen": "2026-12-28",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "status": "active",
   "price_history": [
    {
@@ -5733,11 +5662,11 @@
   "warranty": "",
   "source": "aiapiprice",
   "risk": "high",
-  "duration": "月卡",
+  "duration": "unknown",
   "delivery": "",
   "id": "ce5363741ff4",
   "first_seen": "2026-12-28",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "status": "active",
   "price_history": [
    {
@@ -5756,53 +5685,13 @@
   "delist_misses": 0
  },
  {
-  "title": "【个人Gmail邮箱丨独家渠道】反重力已封禁Gemini Pro成品号丨保1H首登丨【不可用反重力】丨更稳定不易跳人机丨轻松使用Pro4A最新模型",
-  "line": "gemini",
-  "deal_type": "finished_account",
-  "price_cny": 40.5,
-  "price_note": "商家现价 ¥40.50（比价参考 标价 ¥40.50 + 手续费 ¥1.14）",
-  "source_url": "https://www.16688.com.cn/goods/G24065864",
-  "notes": "新店；商家现货库存 11 件",
-  "seller": "AIZUIDIJIA｜AI会员订阅",
-  "duration": "unknown",
-  "delivery": "商家提供成品账号",
-  "tags": [
-   "新店",
-   "现货已核"
-  ],
-  "source": "jiayl",
-  "risk": "high",
-  "warranty": "未注明",
-  "id": "a1799a397568",
-  "first_seen": "2026-12-29",
-  "last_seen": "2026-12-29",
-  "status": "active",
-  "price_history": [
-   {
-    "date": "2026-12-29",
-    "price": 40.5
-   }
-  ],
-  "stock_attempt_at": "2026-12-30T10:22:21+08:00",
-  "stock_unverified": false,
-  "stock_kind": "exact",
-  "stock_qty": 5,
-  "stock_text": "库存 5 件",
-  "stock_source": "16688 商品接口",
-  "stock_checked_at": "2026-12-30T10:22:21+08:00",
-  "delist_pending": false,
-  "delist_misses": 0,
-  "live_price": 38.5,
-  "live_price_at": "2026-12-30T10:22:21+08:00"
- },
- {
   "title": "Gemini Pro 1个月会员成品号---质保30天订阅及封号---6年以上老号---无反重力",
   "line": "gemini",
   "deal_type": "finished_account",
   "price_cny": 63.8,
   "price_note": "无额外手续费",
   "source_url": "https://www.16688.com.cn/goods/G91143720",
-  "notes": "商家现货库存 17 件",
+  "notes": "商家现货库存 5 件",
   "seller": "小北Ai",
   "duration": "1 个月",
   "delivery": "商家提供成品账号",
@@ -5814,7 +5703,7 @@
   ],
   "id": "c3442fa21ee7",
   "first_seen": "2026-12-29",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "status": "active",
   "price_history": [
    {
@@ -5838,10 +5727,10 @@
   "title": "Gemini Pro 一个月 个人独享 成品号 | 不质保反重力一切可用性 | 质保一个月订阅 不质保封号",
   "line": "gemini",
   "deal_type": "finished_account",
-  "price_cny": 107.0,
-  "price_note": "商家现价 ¥107.00（比价参考 标价 ¥107 + 手续费 ¥3）",
+  "price_cny": 82.5,
+  "price_note": "商家现价 ¥82.50（比价参考 标价 ¥82.50 + 手续费 ¥2.31）",
   "source_url": "https://www.16688.com.cn/goods/G58316943",
-  "notes": "新店；商家现货库存 9 件",
+  "notes": "新店；商家现货库存 6 件",
   "seller": "AIZUIDIJIA｜AI会员订阅",
   "duration": "1 个月",
   "delivery": "商家提供成品账号",
@@ -5854,12 +5743,16 @@
   "warranty": "未注明",
   "id": "5ad1f3e0b7a4",
   "first_seen": "2026-12-29",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "status": "active",
   "price_history": [
    {
     "date": "2026-12-29",
     "price": 107.0
+   },
+   {
+    "date": "2026-12-30",
+    "price": 82.5
    }
   ],
   "stock_kind": "exact",
@@ -5876,43 +5769,425 @@
   "price_prev": 87.0
  },
  {
-  "title": "下单前先问我有没有现货！Gemini Pro六个月成品号 已过反重力可用 带RT已过扫码验证 质保首登",
-  "line": "gemini",
+  "title": "Claude pro 1个月官方直充免k美区成品账号（稳定）",
+  "line": "claude",
   "deal_type": "finished_account",
-  "price_cny": 132.0,
-  "price_note": "无额外手续费",
-  "source_url": "https://www.16688.com.cn/goods/G33590382",
-  "notes": "商家页面可下单（人工发货/不限量库存）",
-  "seller": "小北Ai",
-  "duration": "6 个月",
-  "delivery": "商家提供成品账号",
-  "source": "jiayl",
-  "risk": "high",
-  "warranty": "未注明",
+  "price_cny": 258.0,
+  "price_note": "",
+  "source_url": "https://ai-melody.shop/item/597",
+  "notes": "库存:一般",
   "tags": [
+   "成品账号",
+   "官方充值",
    "现货已核"
   ],
-  "id": "7477165631db",
-  "first_seen": "2026-12-29",
-  "last_seen": "2026-12-29",
+  "delivery": "商家提供成品账号",
+  "source": "ai_melody",
+  "risk": "high",
+  "seller": "",
+  "warranty": "未注明",
+  "duration": "unknown",
+  "id": "58bcda345b79",
+  "first_seen": "2026-12-30",
+  "last_seen": "2026-12-30",
   "status": "active",
   "price_history": [
    {
-    "date": "2026-12-29",
-    "price": 132.0
+    "date": "2026-12-30",
+    "price": 258.0
    }
+  ]
+ },
+ {
+  "title": "ChatGPT ｜ 基础普通号 / 白号",
+  "line": "chatgpt",
+  "deal_type": "finished_account",
+  "price_cny": 0.3,
+  "price_note": "",
+  "source_url": "https://wzyp.cn/item/rbpteu",
+  "notes": "质保最低 — · 详情 https://aiapiprice.com/gpt-free",
+  "seller": "卖小女孩的Ai 帐号批发源头",
+  "tags": [
+   "现货"
   ],
-  "stock_kind": "level",
-  "stock_qty": null,
-  "stock_text": "现货可下单（人工发货）",
-  "stock_source": "16688 商品接口",
-  "stock_checked_at": "2026-12-30T10:22:21+08:00",
-  "stock_attempt_at": "2026-12-30T10:22:21+08:00",
-  "stock_unverified": false,
-  "delist_pending": false,
-  "delist_misses": 0,
-  "live_price": 165.0,
-  "live_price_at": "2026-12-30T10:22:21+08:00",
-  "price_prev": 132.0
+  "warranty": "",
+  "source": "aiapiprice",
+  "risk": "high",
+  "duration": "unknown",
+  "delivery": "",
+  "id": "8e62e44b33e1",
+  "first_seen": "2026-12-30",
+  "last_seen": "2026-12-30",
+  "status": "active",
+  "price_history": [
+   {
+    "date": "2026-12-30",
+    "price": 0.3
+   }
+  ]
+ },
+ {
+  "title": "ChatGPT Plus ｜ 拼车车位",
+  "line": "chatgpt",
+  "deal_type": "shared_account",
+  "price_cny": 5.5,
+  "price_note": "",
+  "source_url": "https://wzyp.cn/shop/mirage",
+  "notes": "质保最低 ¥8.4仅保首登 · 详情 https://aiapiprice.com/gpt-plus-team",
+  "seller": "幻境MirageAI",
+  "tags": [
+   "现货"
+  ],
+  "warranty": "",
+  "source": "aiapiprice",
+  "risk": "high",
+  "duration": "unknown",
+  "delivery": "",
+  "id": "e18e878404a3",
+  "first_seen": "2026-12-30",
+  "last_seen": "2026-12-30",
+  "status": "active",
+  "price_history": [
+   {
+    "date": "2026-12-30",
+    "price": 5.5
+   }
+  ]
+ },
+ {
+  "title": "ChatGPT Plus 成品号",
+  "line": "chatgpt",
+  "deal_type": "finished_account",
+  "price_cny": 26.0,
+  "price_note": "",
+  "source_url": "https://wzyp.cn/item/zmrpl0",
+  "notes": "质保最低 ¥26保1小时 · 详情 https://aiapiprice.com/gpt-plus-finished",
+  "seller": "可乐Gemini专营",
+  "tags": [
+   "现货"
+  ],
+  "warranty": "",
+  "source": "aiapiprice",
+  "risk": "high",
+  "duration": "unknown",
+  "delivery": "",
+  "id": "703793a9377e",
+  "first_seen": "2026-12-30",
+  "last_seen": "2026-12-30",
+  "status": "active",
+  "price_history": [
+   {
+    "date": "2026-12-30",
+    "price": 26.0
+   }
+  ]
+ },
+ {
+  "title": "ChatGPT Plus ｜ 官方直充",
+  "line": "chatgpt",
+  "deal_type": "recharge",
+  "price_cny": 51.0,
+  "price_note": "",
+  "source_url": "https://www.16688.com.cn/shop/S569657",
+  "notes": "质保最低 ¥51订阅质保 · 月卡 · 详情 https://aiapiprice.com/gpt-plus-recharge",
+  "seller": "小鸟 ai",
+  "tags": [
+   "现货"
+  ],
+  "warranty": "",
+  "source": "aiapiprice",
+  "risk": "medium",
+  "duration": "unknown",
+  "delivery": "",
+  "id": "f9a33652a704",
+  "first_seen": "2026-12-30",
+  "last_seen": "2026-12-30",
+  "status": "active",
+  "price_history": [
+   {
+    "date": "2026-12-30",
+    "price": 51.0
+   }
+  ]
+ },
+ {
+  "title": "Gemini Plus ｜ 激活链接 / 试用",
+  "line": "gemini",
+  "deal_type": "official_trial",
+  "price_cny": 10.5,
+  "price_note": "",
+  "source_url": "https://www.16688.com.cn/shop/S323867",
+  "notes": "质保最低 ¥10.5保24小时 · 年卡 · 详情 https://aiapiprice.com/gemini-plus",
+  "seller": "奶龙Gemini订阅",
+  "tags": [
+   "现货"
+  ],
+  "warranty": "",
+  "source": "aiapiprice",
+  "risk": "low",
+  "duration": "unknown",
+  "delivery": "",
+  "id": "879dde83a6a8",
+  "first_seen": "2026-12-30",
+  "last_seen": "2026-12-30",
+  "status": "active",
+  "price_history": [
+   {
+    "date": "2026-12-30",
+    "price": 10.5
+   }
+  ]
+ },
+ {
+  "title": "Gemini ｜ 5x/10x 团队轮转车",
+  "line": "gemini",
+  "deal_type": "finished_account",
+  "price_cny": 16.5,
+  "price_note": "",
+  "source_url": "https://wzyp.cn/item/27rlyf",
+  "notes": "质保最低 ¥16.5仅保首登 · 永久 · 详情 https://aiapiprice.com/gemini-team-car",
+  "seller": "各类低价对接汇总",
+  "tags": [
+   "现货"
+  ],
+  "warranty": "",
+  "source": "aiapiprice",
+  "risk": "high",
+  "duration": "unknown",
+  "delivery": "",
+  "id": "28a11d6d68d5",
+  "first_seen": "2026-12-30",
+  "last_seen": "2026-12-30",
+  "status": "active",
+  "price_history": [
+   {
+    "date": "2026-12-30",
+    "price": 16.5
+   }
+  ]
+ },
+ {
+  "title": "Gemini Pro ｜ 独享成品号",
+  "line": "gemini",
+  "deal_type": "finished_account",
+  "price_cny": 31.94,
+  "price_note": "",
+  "source_url": "https://www.16688.com.cn/shop/S469191",
+  "notes": "质保最低 ¥42.9保1小时 · 2小时 · 详情 https://aiapiprice.com/gemini-pro-finished",
+  "seller": "佩佩AI",
+  "tags": [
+   "现货"
+  ],
+  "warranty": "",
+  "source": "aiapiprice",
+  "risk": "high",
+  "duration": "unknown",
+  "delivery": "",
+  "id": "464a03c8b4fa",
+  "first_seen": "2026-12-30",
+  "last_seen": "2026-12-30",
+  "status": "active",
+  "price_history": [
+   {
+    "date": "2026-12-30",
+    "price": 31.94
+   }
+  ]
+ },
+ {
+  "title": "Google AI / Gemini ｜ 母号（可开组）",
+  "line": "gemini",
+  "deal_type": "finished_account",
+  "price_cny": 79.9,
+  "price_note": "",
+  "source_url": "https://wzyp.cn/item/1peoyo",
+  "notes": "质保最低 ¥1501.9×仅保首登 · 详情 https://aiapiprice.com/gemini-mother",
+  "seller": "ai源头批发",
+  "tags": [
+   "现货"
+  ],
+  "warranty": "",
+  "source": "aiapiprice",
+  "risk": "high",
+  "duration": "unknown",
+  "delivery": "",
+  "id": "f73ab3c26b56",
+  "first_seen": "2026-12-30",
+  "last_seen": "2026-12-30",
+  "status": "active",
+  "price_history": [
+   {
+    "date": "2026-12-30",
+    "price": 79.9
+   }
+  ]
+ },
+ {
+  "title": "Gemini Pro 充值与代充",
+  "line": "gemini",
+  "deal_type": "recharge",
+  "price_cny": 96.0,
+  "price_note": "",
+  "source_url": "https://wzyp.cn/item/z7gfvu",
+  "notes": "质保最低 ¥97订阅30天 · 月卡 · 详情 https://aiapiprice.com/gemini-pro-recharge",
+  "seller": "LXY的Ai百货",
+  "tags": [
+   "现货"
+  ],
+  "warranty": "",
+  "source": "aiapiprice",
+  "risk": "medium",
+  "duration": "unknown",
+  "delivery": "",
+  "id": "cd7af601fb09",
+  "first_seen": "2026-12-30",
+  "last_seen": "2026-12-30",
+  "status": "active",
+  "price_history": [
+   {
+    "date": "2026-12-30",
+    "price": 96.0
+   }
+  ]
+ },
+ {
+  "title": "Google AI Ultra 5x ｜ 车位 / 代充",
+  "line": "gemini",
+  "deal_type": "shared_account",
+  "price_cny": 180.0,
+  "price_note": "",
+  "source_url": "https://wzyp.cn/item/ydwcp6",
+  "notes": "质保最低 ¥180保7天 · 详情 https://aiapiprice.com/gemini-ultra-5x",
+  "seller": "JieAiTop",
+  "tags": [
+   "现货"
+  ],
+  "warranty": "",
+  "source": "aiapiprice",
+  "risk": "high",
+  "duration": "unknown",
+  "delivery": "",
+  "id": "3fdbe678e42b",
+  "first_seen": "2026-12-30",
+  "last_seen": "2026-12-30",
+  "status": "active",
+  "price_history": [
+   {
+    "date": "2026-12-30",
+    "price": 180.0
+   }
+  ]
+ },
+ {
+  "title": "反重力成品号与账号购买",
+  "line": "antigravity",
+  "deal_type": "finished_account",
+  "price_cny": 19.26,
+  "price_note": "",
+  "source_url": "https://www.16688.com.cn/shop/S545395",
+  "notes": "质保最低 ¥392.0×仅保首登 · 2小时 · 详情 https://aiapiprice.com/antigravity",
+  "seller": "土豆AI小铺",
+  "tags": [
+   "现货"
+  ],
+  "warranty": "",
+  "source": "aiapiprice",
+  "risk": "high",
+  "duration": "unknown",
+  "delivery": "",
+  "id": "b72c47ba3e72",
+  "first_seen": "2026-12-30",
+  "last_seen": "2026-12-30",
+  "status": "active",
+  "price_history": [
+   {
+    "date": "2026-12-30",
+    "price": 19.26
+   }
+  ]
+ },
+ {
+  "title": "Notion ｜ 商业版 / Plus 激活",
+  "line": "other",
+  "deal_type": "finished_account",
+  "price_cny": 5.39,
+  "price_note": "",
+  "source_url": "https://wzyp.cn/item/l2q6l6",
+  "notes": "质保最低 ¥31859.0×订阅90天 · 年卡 · 详情 https://aiapiprice.com/notion-business",
+  "seller": "比爆铺AI源头直供",
+  "tags": [
+   "现货"
+  ],
+  "warranty": "",
+  "source": "aiapiprice",
+  "risk": "high",
+  "duration": "unknown",
+  "delivery": "",
+  "id": "5dc29ef90613",
+  "first_seen": "2026-12-30",
+  "last_seen": "2026-12-30",
+  "status": "active",
+  "price_history": [
+   {
+    "date": "2026-12-30",
+    "price": 5.39
+   }
+  ]
+ },
+ {
+  "title": "Muse AI ｜ 大额 token 成品号",
+  "line": "other",
+  "deal_type": "finished_account",
+  "price_cny": 0.52,
+  "price_note": "",
+  "source_url": "https://www.16688.com.cn/shop/S915775",
+  "notes": "质保最低 ¥1.12.1×仅保首登 · 详情 https://aiapiprice.com/muse-ai",
+  "seller": "白泽严选",
+  "tags": [
+   "现货"
+  ],
+  "warranty": "",
+  "source": "aiapiprice",
+  "risk": "high",
+  "duration": "unknown",
+  "delivery": "",
+  "id": "5c2dc6723a2d",
+  "first_seen": "2026-12-30",
+  "last_seen": "2026-12-30",
+  "status": "active",
+  "price_history": [
+   {
+    "date": "2026-12-30",
+    "price": 0.52
+   }
+  ]
+ },
+ {
+  "title": "短时号 ｜ 日抛·速刷·天卡·周卡·体验卡",
+  "line": "other",
+  "deal_type": "finished_account",
+  "price_cny": 21.25,
+  "price_note": "",
+  "source_url": "https://www.16688.com.cn/shop/S482487",
+  "notes": "质保最低 ¥27.5保7天 · 详情 https://aiapiprice.com/short-term",
+  "seller": "AI 卡券主理人",
+  "tags": [
+   "现货"
+  ],
+  "warranty": "",
+  "source": "aiapiprice",
+  "risk": "high",
+  "duration": "unknown",
+  "delivery": "",
+  "id": "5c86488b35a2",
+  "first_seen": "2026-12-30",
+  "last_seen": "2026-12-30",
+  "status": "active",
+  "price_history": [
+   {
+    "date": "2026-12-30",
+    "price": 21.25
+   }
+  ]
  }
 ]
