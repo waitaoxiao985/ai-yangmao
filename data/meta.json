@@ -134,22 +134,23 @@
    "unverified": []
   }
  },
- "last_stock_watch_iso": "2026-12-31T00:22:03+08:00",
+ "last_stock_watch_iso": "2026-12-31T02:22:10+08:00",
  "stock_watch_summary": {
-  "checked_at": "2026-12-31T00:22:03+08:00",
+  "checked_at": "2026-12-31T02:22:10+08:00",
   "total_offers": 167,
   "targets": 167,
-  "answered": 88,
-  "unknown": 79,
+  "answered": 97,
+  "unknown": 70,
   "active_by_stock_kind": {
-   "level": 17,
-   "exact": 17,
+   "level": 16,
+   "exact": 18,
    "listed": 84,
-   "unverified": 38
+   "unverified": 37
   },
   "events": {
-   "ok": 85,
-   "unknown": 79,
+   "ok": 93,
+   "delisted": 1,
+   "unknown": 70,
    "still_out": 3
   },
   "per_source_route": {
@@ -157,22 +158,19 @@
     "unknown": 5
    },
    "16688 商品接口": {
-    "unknown": 9,
-    "exact": 6,
+    "exact": 15,
     "level": 1,
     "out": 3
    },
    "商家库存接口（库存等级）": {
-    "level": 16
+    "level": 15,
+    "out": 1
    },
    "wzyp 熔断保护": {
     "unknown": 54
    },
-   "16688 店铺接口": {
-    "unknown": 10
-   },
    "16688 店铺接口（待核）": {
-    "unknown": 1
+    "unknown": 11
    },
    "源站库存数字": {
     "exact": 3
@@ -193,11 +191,29 @@
     "listed": 13
    }
   },
-  "duration_seconds": 363.4,
+  "duration_seconds": 320.3,
   "budget_cutoff": false,
   "dry_run": false
  },
  "stock_watch_recent": [
+  {
+   "ts": "2026-12-31T02:22:10+08:00",
+   "kind": "delisted",
+   "title": "Super Grok 3月 CDK （旧版丨非3合1）仅Grok 用不了cursor和推特会员",
+   "text": "已售罄"
+  },
+  {
+   "ts": "2026-12-31T02:22:10+08:00",
+   "kind": "drop",
+   "title": "Codex ｜ 点数额度充值",
+   "text": "源站降价 ¥66.57 → ¥66.46"
+  },
+  {
+   "ts": "2026-12-31T02:22:10+08:00",
+   "kind": "drop",
+   "title": "Gemini Plus ｜ 激活链接 / 试用",
+   "text": "源站降价 ¥10.50 → ¥9.90"
+  },
   {
    "ts": "2026-12-31T00:22:03+08:00",
    "kind": "drop",
@@ -359,24 +375,6 @@
    "kind": "delisted",
    "title": "Gemini ulrta20x官方代开通（5x已下架）",
    "text": "已售罄"
-  },
-  {
-   "ts": "2026-12-29T20:22:07+08:00",
-   "kind": "low_stock",
-   "title": "Gemini Pro 1个月会员成品号---质保30天订阅及封号---6年以上老号---无反重力",
-   "text": "库存告急 · 库存 5 件"
-  },
-  {
-   "ts": "2026-12-29T18:22:03+08:00",
-   "kind": "drop",
-   "title": "Gemini Pro 充值与代充",
-   "text": "源站降价 ¥98.00 → ¥97.00"
-  },
-  {
-   "ts": "2026-12-29T18:22:03+08:00",
-   "kind": "drop",
-   "title": "Gemini Pro 充值与代充",
-   "text": "源站降价 ¥110.58 → ¥102.34"
   }
  ]
 }
