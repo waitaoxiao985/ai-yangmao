@@ -118,22 +118,22 @@
    "unverified": []
   }
  },
- "last_stock_watch_iso": "2026-12-31T10:26:04+08:00",
+ "last_stock_watch_iso": "2026-12-31T12:22:17+08:00",
  "stock_watch_summary": {
-  "checked_at": "2026-12-31T10:26:04+08:00",
-  "total_offers": 168,
-  "targets": 168,
-  "answered": 98,
-  "unknown": 70,
+  "checked_at": "2026-12-31T12:22:17+08:00",
+  "total_offers": 170,
+  "targets": 170,
+  "answered": 75,
+  "unknown": 95,
   "active_by_stock_kind": {
    "level": 19,
-   "exact": 17,
+   "exact": 18,
    "listed": 84,
-   "unverified": 37
+   "unverified": 38
   },
   "events": {
-   "ok": 95,
-   "unknown": 70,
+   "unknown": 95,
+   "ok": 72,
    "still_out": 3
   },
   "per_source_route": {
@@ -141,17 +141,17 @@
     "unknown": 5
    },
    "16688 商品接口": {
-    "exact": 14,
-    "level": 1,
+    "exact": 10,
+    "unknown": 7,
     "out": 3
    },
-   "商家库存接口（库存等级）": {
-    "level": 18
+   "ai_melody 接口": {
+    "unknown": 18
    },
    "wzyp 熔断保护": {
     "unknown": 54
    },
-   "16688 店铺接口（待核）": {
+   "16688 店铺接口": {
     "unknown": 11
    },
    "源站库存数字": {
@@ -173,11 +173,23 @@
     "listed": 13
    }
   },
-  "duration_seconds": 380.5,
+  "duration_seconds": 329.3,
   "budget_cutoff": false,
   "dry_run": false
  },
  "stock_watch_recent": [
+  {
+   "ts": "2026-12-31T12:22:17+08:00",
+   "kind": "low_stock",
+   "title": "ChatGPT Plus ｜ 代充 / 卡密",
+   "text": "库存告急 · 库存 5 件"
+  },
+  {
+   "ts": "2026-12-31T12:22:17+08:00",
+   "kind": "low_stock",
+   "title": "Gemini Pro 1-3个月成品号 网页版",
+   "text": "库存告急 · 库存 2 件"
+  },
   {
    "ts": "2026-12-31T08:22:27+08:00",
    "kind": "rise",
@@ -345,18 +357,6 @@
    "kind": "drop",
    "title": "Gemini Pro 一个月 个人独享 成品号 | 不质保反重力一切可用性 | 质保一个月订阅 不质保封号",
    "text": "源站降价 ¥107.00 → ¥87.00"
-  },
-  {
-   "ts": "2026-12-29T20:22:07+08:00",
-   "kind": "delisted",
-   "title": "CapCut（国际剪映）个人版 pro 账号 1 个月会员",
-   "text": "已售罄"
-  },
-  {
-   "ts": "2026-12-29T20:22:07+08:00",
-   "kind": "restocked",
-   "title": "Muse AI ｜ 大额 token 成品号",
-   "text": "补货上架 · 现货可下单（人工发货）"
   }
  ]
 }
