@@ -132,22 +132,22 @@
    "unverified": []
   }
  },
- "last_stock_watch_iso": "2026-12-31T08:22:27+08:00",
+ "last_stock_watch_iso": "2026-12-31T10:26:04+08:00",
  "stock_watch_summary": {
-  "checked_at": "2026-12-31T08:22:27+08:00",
+  "checked_at": "2026-12-31T10:26:04+08:00",
   "total_offers": 168,
   "targets": 168,
-  "answered": 92,
-  "unknown": 76,
+  "answered": 98,
+  "unknown": 70,
   "active_by_stock_kind": {
    "level": 19,
-   "exact": 16,
+   "exact": 17,
    "listed": 84,
-   "unverified": 38
+   "unverified": 37
   },
   "events": {
-   "ok": 89,
-   "unknown": 76,
+   "ok": 95,
+   "unknown": 70,
    "still_out": 3
   },
   "per_source_route": {
@@ -155,8 +155,8 @@
     "unknown": 5
    },
    "16688 商品接口": {
-    "exact": 9,
-    "unknown": 6,
+    "exact": 14,
+    "level": 1,
     "out": 3
    },
    "商家库存接口（库存等级）": {
@@ -165,11 +165,8 @@
    "wzyp 熔断保护": {
     "unknown": 54
    },
-   "16688 店铺接口": {
-    "unknown": 9
-   },
    "16688 店铺接口（待核）": {
-    "unknown": 2
+    "unknown": 11
    },
    "源站库存数字": {
     "exact": 3
@@ -190,7 +187,7 @@
     "listed": 13
    }
   },
-  "duration_seconds": 232.2,
+  "duration_seconds": 380.5,
   "budget_cutoff": false,
   "dry_run": false
  },
