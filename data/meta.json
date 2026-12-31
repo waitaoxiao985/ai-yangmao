@@ -144,13 +144,13 @@
    "unverified": []
   }
  },
- "last_stock_watch_iso": "2027-01-01T04:22:13+08:00",
+ "last_stock_watch_iso": "2027-01-01T06:22:12+08:00",
  "stock_watch_summary": {
-  "checked_at": "2027-01-01T04:22:13+08:00",
+  "checked_at": "2027-01-01T06:22:12+08:00",
   "total_offers": 180,
   "targets": 172,
-  "answered": 109,
-  "unknown": 63,
+  "answered": 108,
+  "unknown": 64,
   "active_by_stock_kind": {
    "level": 25,
    "exact": 18,
@@ -158,8 +158,8 @@
    "unverified": 37
   },
   "events": {
-   "ok": 106,
-   "unknown": 63,
+   "ok": 105,
+   "unknown": 64,
    "still_out": 3
   },
   "per_source_route": {
@@ -167,9 +167,9 @@
     "unknown": 5
    },
    "16688 商品接口": {
-    "exact": 15,
+    "exact": 14,
+    "unknown": 2,
     "level": 1,
-    "unknown": 1,
     "out": 3
    },
    "商家库存接口（库存等级）": {
@@ -200,11 +200,17 @@
     "listed": 17
    }
   },
-  "duration_seconds": 272.3,
+  "duration_seconds": 344.2,
   "budget_cutoff": false,
   "dry_run": false
  },
  "stock_watch_recent": [
+  {
+   "ts": "2027-01-01T06:22:12+08:00",
+   "kind": "drop",
+   "title": "Codex ｜ 点数额度充值",
+   "text": "源站降价 ¥64.39 → ¥64.35"
+  },
   {
    "ts": "2027-01-01T04:22:13+08:00",
    "kind": "drop",
@@ -378,12 +384,6 @@
    "kind": "drop",
    "title": "grok 一个月 plus 成品账号（质保7天）",
    "text": "源站降价 ¥43.00 → ¥41.00"
-  },
-  {
-   "ts": "2026-12-31T22:22:09+08:00",
-   "kind": "drop",
-   "title": "Super Grok 3月 CDK （旧版丨非3合1）仅Grok 用不了cursor和推特会员",
-   "text": "源站降价 ¥270.00 → ¥265.00"
   }
  ]
 }
