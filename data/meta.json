@@ -140,22 +140,23 @@
    "unverified": []
   }
  },
- "last_stock_watch_iso": "2026-12-31T16:22:18+08:00",
+ "last_stock_watch_iso": "2026-12-31T18:22:06+08:00",
  "stock_watch_summary": {
-  "checked_at": "2026-12-31T16:22:18+08:00",
-  "total_offers": 170,
-  "targets": 170,
-  "answered": 100,
-  "unknown": 70,
+  "checked_at": "2026-12-31T18:22:06+08:00",
+  "total_offers": 181,
+  "targets": 181,
+  "answered": 110,
+  "unknown": 71,
   "active_by_stock_kind": {
-   "level": 19,
-   "exact": 19,
-   "listed": 84,
-   "unverified": 37
+   "level": 25,
+   "exact": 17,
+   "listed": 88,
+   "unverified": 38
   },
   "events": {
-   "ok": 97,
-   "unknown": 70,
+   "ok": 105,
+   "unknown": 71,
+   "delisted": 2,
    "still_out": 3
   },
   "per_source_route": {
@@ -163,21 +164,24 @@
     "unknown": 5
    },
    "16688 商品接口": {
-    "exact": 16,
-    "level": 1,
-    "out": 3
+    "exact": 13,
+    "out": 5,
+    "level": 1
    },
    "商家库存接口（库存等级）": {
-    "level": 18
+    "level": 24
    },
    "wzyp 熔断保护": {
     "unknown": 54
    },
-   "16688 店铺接口（待核）": {
-    "unknown": 7
-   },
    "16688 店铺接口": {
-    "unknown": 4
+    "unknown": 2
+   },
+   "16688 店铺接口（待核）": {
+    "unknown": 10
+   },
+   "16688 店铺商品接口": {
+    "exact": 1
    },
    "源站库存数字": {
     "exact": 3
@@ -195,14 +199,44 @@
     "listed": 34
    },
    "外链可达性": {
-    "listed": 13
+    "listed": 17
    }
   },
-  "duration_seconds": 444.4,
+  "duration_seconds": 415.1,
   "budget_cutoff": false,
   "dry_run": false
  },
  "stock_watch_recent": [
+  {
+   "ts": "2026-12-31T18:22:06+08:00",
+   "kind": "low_stock",
+   "title": "ChatGPT Plus ｜ 代充 / 卡密",
+   "text": "库存告急 · 库存 4 件"
+  },
+  {
+   "ts": "2026-12-31T18:22:06+08:00",
+   "kind": "delisted",
+   "title": "Gemini Pro 充值与代充",
+   "text": "已下架"
+  },
+  {
+   "ts": "2026-12-31T18:22:06+08:00",
+   "kind": "drop",
+   "title": "Kiro ｜ AWS 编程助手号",
+   "text": "源站降价 ¥0.65 → ¥0.63"
+  },
+  {
+   "ts": "2026-12-31T18:22:06+08:00",
+   "kind": "drop",
+   "title": "Gemini Pro 充值与代充",
+   "text": "源站降价 ¥102.34 → ¥100.34"
+  },
+  {
+   "ts": "2026-12-31T18:22:06+08:00",
+   "kind": "delisted",
+   "title": "Gemini Pro 1-3个月成品号 网页版",
+   "text": "已售罄"
+  },
   {
    "ts": "2026-12-31T16:22:18+08:00",
    "kind": "low_stock",
@@ -352,36 +386,6 @@
    "kind": "delisted",
    "title": "Gemini Plus ｜ 激活链接 / 试用",
    "text": "已售罄"
-  },
-  {
-   "ts": "2026-12-30T12:22:04+08:00",
-   "kind": "low_stock",
-   "title": "Gemini Pro ｜ 独享成品号",
-   "text": "库存告急 · 库存 3 件"
-  },
-  {
-   "ts": "2026-12-30T10:22:21+08:00",
-   "kind": "low_stock",
-   "title": "ChatGPT Plus ｜ 代充 / 卡密",
-   "text": "库存告急 · 库存 3 件"
-  },
-  {
-   "ts": "2026-12-30T02:22:13+08:00",
-   "kind": "restocked",
-   "title": "CapCut（国际剪映）个人版 pro 账号 1 个月会员",
-   "text": "补货上架 · 即将售罄"
-  },
-  {
-   "ts": "2026-12-30T02:22:13+08:00",
-   "kind": "low_stock",
-   "title": "Notion ｜ 商业版 / Plus 激活",
-   "text": "库存告急 · 库存 5 件"
-  },
-  {
-   "ts": "2026-12-30T00:22:04+08:00",
-   "kind": "restocked",
-   "title": "ChatGPT Plus ｜ 代充 / 卡密",
-   "text": "补货上架 · 库存 7 件"
   }
  ]
 }
