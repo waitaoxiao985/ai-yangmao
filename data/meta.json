@@ -1,9 +1,9 @@
 {
- "last_collect_iso": "2026-12-30T23:58:40+08:00",
- "last_collect_date_cn": "2026-12-30",
+ "last_collect_iso": "2026-12-31T08:00:18+08:00",
+ "last_collect_date_cn": "2026-12-31",
  "sources": {
   "jiayl": {
-   "count": 2,
+   "count": 1,
    "error": null
   },
   "parity": {
@@ -11,7 +11,7 @@
    "error": "robots"
   },
   "ai_melody": {
-   "count": 16,
+   "count": 18,
    "error": null
   },
   "suzhe": {
@@ -49,40 +49,39 @@
  },
  "last_changes": {
   "added": [
-   "f0cce2550cd7"
+   "0a8cf0738f0d",
+   "7112ac9bd4e4",
+   "140a3a987641",
+   "785deca8892e"
   ],
-  "price_changed": [
-   "d0bcc38378c4"
-  ],
+  "price_changed": [],
   "revived": [],
   "wzyp_new_dropped": 0,
   "pruned": [
-   "004a27942db6",
-   "785deca8892e",
-   "7112ac9bd4e4",
-   "c3442fa21ee7",
-   "58bcda345b79"
+   "dfdc30c62740",
+   "5ad1f3e0b7a4",
+   "f0cce2550cd7"
   ]
  },
  "stock_reports": {
   "jiayl": {
-   "checked": 6,
-   "kept": 2,
-   "removed": 3,
-   "errors": 1,
+   "checked": 5,
+   "kept": 1,
+   "removed": 1,
+   "errors": 3,
    "reasons": {
-    "network_error": 1,
-    "merchant_not_exists": 3,
-    "ok": 2
+    "network_error": 3,
+    "merchant_not_exists": 1,
+    "ok": 1
    }
   },
   "ai_melody": {
-   "checked": 16,
-   "kept": 16,
+   "checked": 18,
+   "kept": 18,
    "removed": 0,
    "errors": 0,
    "reasons": {
-    "ok": 16
+    "ok": 18
    }
   }
  },
@@ -93,7 +92,6 @@
    "removed": 0,
    "dead_urls": [],
    "unverified": [
-    "https://www.16688.com.cn/shop/S469191",
     "https://www.16688.com.cn/shop/S482487",
     "https://www.16688.com.cn/shop/S974686"
    ]
