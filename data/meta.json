@@ -144,43 +144,49 @@
    "unverified": []
   }
  },
- "last_stock_watch_iso": "2026-12-31T22:22:09+08:00",
+ "last_stock_watch_iso": "2027-01-01T00:22:12+08:00",
  "stock_watch_summary": {
-  "checked_at": "2026-12-31T22:22:09+08:00",
-  "total_offers": 181,
-  "targets": 181,
-  "answered": 97,
-  "unknown": 84,
+  "checked_at": "2027-01-01T00:22:12+08:00",
+  "total_offers": 180,
+  "targets": 172,
+  "answered": 108,
+  "unknown": 64,
   "active_by_stock_kind": {
    "level": 25,
-   "exact": 17,
-   "listed": 88,
-   "unverified": 38
+   "exact": 18,
+   "listed": 80,
+   "unverified": 37
   },
   "events": {
-   "ok": 95,
-   "unknown": 84,
-   "still_out": 1,
-   "revived": 1
+   "ok": 103,
+   "unknown": 64,
+   "revived": 1,
+   "still_out": 4
   },
   "per_source_route": {
    "wzyp 商品接口": {
     "unknown": 5
    },
    "16688 商品接口": {
-    "exact": 5,
-    "unknown": 13,
+    "exact": 12,
     "level": 1,
-    "out": 1
+    "out": 4,
+    "unknown": 2
    },
    "商家库存接口（库存等级）": {
     "level": 24
    },
    "wzyp 熔断保护": {
-    "unknown": 54
+    "unknown": 48
+   },
+   "16688 店铺接口（待核）": {
+    "unknown": 8
+   },
+   "16688 店铺商品接口": {
+    "exact": 1
    },
    "16688 店铺接口": {
-    "unknown": 12
+    "unknown": 1
    },
    "源站库存数字": {
     "exact": 3
@@ -201,11 +207,41 @@
     "listed": 17
    }
   },
-  "duration_seconds": 395.3,
+  "duration_seconds": 436.0,
   "budget_cutoff": false,
   "dry_run": false
  },
  "stock_watch_recent": [
+  {
+   "ts": "2027-01-01T00:22:12+08:00",
+   "kind": "restocked",
+   "title": "Gemini Pro 充值与代充",
+   "text": "补货上架 · 库存 82 件"
+  },
+  {
+   "ts": "2027-01-01T00:22:12+08:00",
+   "kind": "drop",
+   "title": "Codex ｜ 点数额度充值",
+   "text": "源站降价 ¥66.46 → ¥64.45"
+  },
+  {
+   "ts": "2027-01-01T00:22:12+08:00",
+   "kind": "drop",
+   "title": "Gemini Pro 充值与代充",
+   "text": "源站降价 ¥100.34 → ¥99.34"
+  },
+  {
+   "ts": "2027-01-01T00:22:12+08:00",
+   "kind": "rise",
+   "title": "反重力成品号与账号购买",
+   "text": "源站涨价 ¥24.00 → ¥25.00"
+  },
+  {
+   "ts": "2027-01-01T00:22:12+08:00",
+   "kind": "low_stock",
+   "title": "Google AI Pixel Pro 成品号（27年5月到期）｜带RT·实测可用反重力",
+   "text": "库存告急 · 库存 5 件"
+  },
   {
    "ts": "2026-12-31T22:22:09+08:00",
    "kind": "drop",
@@ -355,36 +391,6 @@
    "kind": "low_stock",
    "title": "ChatGPT Plus ｜ 代充 / 卡密",
    "text": "库存告急 · 库存 4 件"
-  },
-  {
-   "ts": "2026-12-31T18:22:06+08:00",
-   "kind": "delisted",
-   "title": "Gemini Pro 充值与代充",
-   "text": "已下架"
-  },
-  {
-   "ts": "2026-12-31T18:22:06+08:00",
-   "kind": "drop",
-   "title": "Kiro ｜ AWS 编程助手号",
-   "text": "源站降价 ¥0.65 → ¥0.63"
-  },
-  {
-   "ts": "2026-12-31T18:22:06+08:00",
-   "kind": "drop",
-   "title": "Gemini Pro 充值与代充",
-   "text": "源站降价 ¥102.34 → ¥100.34"
-  },
-  {
-   "ts": "2026-12-31T18:22:06+08:00",
-   "kind": "delisted",
-   "title": "Gemini Pro 1-3个月成品号 网页版",
-   "text": "已售罄"
-  },
-  {
-   "ts": "2026-12-31T16:22:18+08:00",
-   "kind": "low_stock",
-   "title": "Gemini Pro 1个月会员成品号---质保30天订阅及封号---6年以上老号---无反重力",
-   "text": "库存告急 · 库存 5 件"
   }
  ]
 }
