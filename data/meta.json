@@ -140,24 +140,24 @@
    "unverified": []
   }
  },
- "last_stock_watch_iso": "2026-12-31T18:22:06+08:00",
+ "last_stock_watch_iso": "2026-12-31T20:22:16+08:00",
  "stock_watch_summary": {
-  "checked_at": "2026-12-31T18:22:06+08:00",
+  "checked_at": "2026-12-31T20:22:16+08:00",
   "total_offers": 181,
   "targets": 181,
-  "answered": 110,
-  "unknown": 71,
+  "answered": 109,
+  "unknown": 72,
   "active_by_stock_kind": {
    "level": 25,
-   "exact": 17,
+   "exact": 16,
    "listed": 88,
    "unverified": 38
   },
   "events": {
-   "ok": 105,
-   "unknown": 71,
-   "delisted": 2,
-   "still_out": 3
+   "ok": 104,
+   "unknown": 72,
+   "still_out": 4,
+   "delisted": 1
   },
   "per_source_route": {
    "wzyp 商品接口": {
@@ -165,8 +165,9 @@
    },
    "16688 商品接口": {
     "exact": 13,
-    "out": 5,
-    "level": 1
+    "unknown": 1,
+    "level": 1,
+    "out": 5
    },
    "商家库存接口（库存等级）": {
     "level": 24
@@ -174,14 +175,11 @@
    "wzyp 熔断保护": {
     "unknown": 54
    },
-   "16688 店铺接口": {
-    "unknown": 2
-   },
    "16688 店铺接口（待核）": {
-    "unknown": 10
+    "unknown": 11
    },
-   "16688 店铺商品接口": {
-    "exact": 1
+   "16688 店铺接口": {
+    "unknown": 1
    },
    "源站库存数字": {
     "exact": 3
@@ -202,11 +200,35 @@
     "listed": 17
    }
   },
-  "duration_seconds": 415.1,
+  "duration_seconds": 415.3,
   "budget_cutoff": false,
   "dry_run": false
  },
  "stock_watch_recent": [
+  {
+   "ts": "2026-12-31T20:22:16+08:00",
+   "kind": "drop",
+   "title": "Claude MAX5x/20x IOS 渠道官方订阅到你账号【 cdk自动充值】",
+   "text": "源站降价 ¥778.00 → ¥768.00"
+  },
+  {
+   "ts": "2026-12-31T20:22:16+08:00",
+   "kind": "drop",
+   "title": "Grok·X·Cursor 三合一订阅 200美刀 Ultra 月卡",
+   "text": "源站降价 ¥1288.00 → ¥1268.00"
+  },
+  {
+   "ts": "2026-12-31T20:22:16+08:00",
+   "kind": "delisted",
+   "title": "Gemini Plus ｜ 激活链接 / 试用",
+   "text": "已下架"
+  },
+  {
+   "ts": "2026-12-31T20:22:16+08:00",
+   "kind": "rise",
+   "title": "CapCut（国际剪映）个人版 pro 账号 1 个月会员",
+   "text": "源站涨价 ¥10.00 → ¥14.00"
+  },
   {
    "ts": "2026-12-31T18:22:06+08:00",
    "kind": "low_stock",
@@ -362,30 +384,6 @@
    "kind": "delisted",
    "title": "Gemini Pro ｜ 独享成品号",
    "text": "已下架"
-  },
-  {
-   "ts": "2026-12-30T12:22:04+08:00",
-   "kind": "drop",
-   "title": "Codex ｜ 点数额度充值",
-   "text": "源站降价 ¥66.67 → ¥66.65"
-  },
-  {
-   "ts": "2026-12-30T12:22:04+08:00",
-   "kind": "low_stock",
-   "title": "Gemini Pro 1个月会员成品号---质保30天订阅及封号---6年以上老号---无反重力",
-   "text": "库存告急 · 库存 4 件"
-  },
-  {
-   "ts": "2026-12-30T12:22:04+08:00",
-   "kind": "delisted",
-   "title": "Claude pro 1个月官方直充免k美区成品账号（稳定）",
-   "text": "已售罄"
-  },
-  {
-   "ts": "2026-12-30T12:22:04+08:00",
-   "kind": "delisted",
-   "title": "Gemini Plus ｜ 激活链接 / 试用",
-   "text": "已售罄"
   }
  ]
 }
