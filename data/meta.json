@@ -144,13 +144,13 @@
    "unverified": []
   }
  },
- "last_stock_watch_iso": "2027-01-01T02:22:18+08:00",
+ "last_stock_watch_iso": "2027-01-01T04:22:13+08:00",
  "stock_watch_summary": {
-  "checked_at": "2027-01-01T02:22:18+08:00",
+  "checked_at": "2027-01-01T04:22:13+08:00",
   "total_offers": 180,
   "targets": 172,
-  "answered": 110,
-  "unknown": 62,
+  "answered": 109,
+  "unknown": 63,
   "active_by_stock_kind": {
    "level": 25,
    "exact": 18,
@@ -159,8 +159,8 @@
   },
   "events": {
    "ok": 106,
-   "unknown": 62,
-   "still_out": 4
+   "unknown": 63,
+   "still_out": 3
   },
   "per_source_route": {
    "wzyp 商品接口": {
@@ -169,7 +169,8 @@
    "16688 商品接口": {
     "exact": 15,
     "level": 1,
-    "out": 4
+    "unknown": 1,
+    "out": 3
    },
    "商家库存接口（库存等级）": {
     "level": 24
@@ -199,11 +200,17 @@
     "listed": 17
    }
   },
-  "duration_seconds": 338.9,
+  "duration_seconds": 272.3,
   "budget_cutoff": false,
   "dry_run": false
  },
  "stock_watch_recent": [
+  {
+   "ts": "2027-01-01T04:22:13+08:00",
+   "kind": "drop",
+   "title": "Codex ｜ 点数额度充值",
+   "text": "源站降价 ¥64.42 → ¥64.39"
+  },
   {
    "ts": "2027-01-01T02:22:18+08:00",
    "kind": "drop",
@@ -377,12 +384,6 @@
    "kind": "drop",
    "title": "Super Grok 3月 CDK （旧版丨非3合1）仅Grok 用不了cursor和推特会员",
    "text": "源站降价 ¥270.00 → ¥265.00"
-  },
-  {
-   "ts": "2026-12-31T22:22:09+08:00",
-   "kind": "drop",
-   "title": "GitHub Copilot Max（99刀）· 自助充值 CDK（渠道2，需要账密上号充值）",
-   "text": "源站降价 ¥600.00 → ¥598.00"
   }
  ]
 }
