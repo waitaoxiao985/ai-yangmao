@@ -144,13 +144,13 @@
    "unverified": []
   }
  },
- "last_stock_watch_iso": "2027-01-01T00:22:12+08:00",
+ "last_stock_watch_iso": "2027-01-01T02:22:18+08:00",
  "stock_watch_summary": {
-  "checked_at": "2027-01-01T00:22:12+08:00",
+  "checked_at": "2027-01-01T02:22:18+08:00",
   "total_offers": 180,
   "targets": 172,
-  "answered": 108,
-  "unknown": 64,
+  "answered": 110,
+  "unknown": 62,
   "active_by_stock_kind": {
    "level": 25,
    "exact": 18,
@@ -158,9 +158,8 @@
    "unverified": 37
   },
   "events": {
-   "ok": 103,
-   "unknown": 64,
-   "revived": 1,
+   "ok": 106,
+   "unknown": 62,
    "still_out": 4
   },
   "per_source_route": {
@@ -168,10 +167,9 @@
     "unknown": 5
    },
    "16688 商品接口": {
-    "exact": 12,
+    "exact": 15,
     "level": 1,
-    "out": 4,
-    "unknown": 2
+    "out": 4
    },
    "商家库存接口（库存等级）": {
     "level": 24
@@ -180,13 +178,7 @@
     "unknown": 48
    },
    "16688 店铺接口（待核）": {
-    "unknown": 8
-   },
-   "16688 店铺商品接口": {
-    "exact": 1
-   },
-   "16688 店铺接口": {
-    "unknown": 1
+    "unknown": 9
    },
    "源站库存数字": {
     "exact": 3
@@ -207,11 +199,41 @@
     "listed": 17
    }
   },
-  "duration_seconds": 436.0,
+  "duration_seconds": 338.9,
   "budget_cutoff": false,
   "dry_run": false
  },
  "stock_watch_recent": [
+  {
+   "ts": "2027-01-01T02:22:18+08:00",
+   "kind": "drop",
+   "title": "GPT PLUS【官方直充｜月卡｜质保30天订阅】",
+   "text": "源站降价 ¥108.00 → ¥107.00"
+  },
+  {
+   "ts": "2027-01-01T02:22:18+08:00",
+   "kind": "drop",
+   "title": "ChatGPT 5X 100 美刀官方充值",
+   "text": "源站降价 ¥598.00 → ¥590.00"
+  },
+  {
+   "ts": "2027-01-01T02:22:18+08:00",
+   "kind": "drop",
+   "title": "ChatGPT 200 美刀官方充值",
+   "text": "源站降价 ¥983.00 → ¥975.00"
+  },
+  {
+   "ts": "2027-01-01T02:22:18+08:00",
+   "kind": "drop",
+   "title": "Codex ｜ 点数额度充值",
+   "text": "源站降价 ¥64.45 → ¥64.42"
+  },
+  {
+   "ts": "2027-01-01T02:22:18+08:00",
+   "kind": "rise",
+   "title": "Gemini Pro ｜ 独享成品号",
+   "text": "源站涨价 ¥33.92 → ¥36.00"
+  },
   {
    "ts": "2027-01-01T00:22:12+08:00",
    "kind": "restocked",
@@ -361,36 +383,6 @@
    "kind": "drop",
    "title": "GitHub Copilot Max（99刀）· 自助充值 CDK（渠道2，需要账密上号充值）",
    "text": "源站降价 ¥600.00 → ¥598.00"
-  },
-  {
-   "ts": "2026-12-31T20:22:16+08:00",
-   "kind": "drop",
-   "title": "Claude MAX5x/20x IOS 渠道官方订阅到你账号【 cdk自动充值】",
-   "text": "源站降价 ¥778.00 → ¥768.00"
-  },
-  {
-   "ts": "2026-12-31T20:22:16+08:00",
-   "kind": "drop",
-   "title": "Grok·X·Cursor 三合一订阅 200美刀 Ultra 月卡",
-   "text": "源站降价 ¥1288.00 → ¥1268.00"
-  },
-  {
-   "ts": "2026-12-31T20:22:16+08:00",
-   "kind": "delisted",
-   "title": "Gemini Plus ｜ 激活链接 / 试用",
-   "text": "已下架"
-  },
-  {
-   "ts": "2026-12-31T20:22:16+08:00",
-   "kind": "rise",
-   "title": "CapCut（国际剪映）个人版 pro 账号 1 个月会员",
-   "text": "源站涨价 ¥10.00 → ¥14.00"
-  },
-  {
-   "ts": "2026-12-31T18:22:06+08:00",
-   "kind": "low_stock",
-   "title": "ChatGPT Plus ｜ 代充 / 卡密",
-   "text": "库存告急 · 库存 4 件"
   }
  ]
 }
