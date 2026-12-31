@@ -132,36 +132,35 @@
    "unverified": []
   }
  },
- "last_stock_watch_iso": "2026-12-31T06:22:02+08:00",
+ "last_stock_watch_iso": "2026-12-31T08:22:27+08:00",
  "stock_watch_summary": {
-  "checked_at": "2026-12-31T06:22:02+08:00",
-  "total_offers": 167,
-  "targets": 167,
-  "answered": 87,
-  "unknown": 80,
+  "checked_at": "2026-12-31T08:22:27+08:00",
+  "total_offers": 168,
+  "targets": 168,
+  "answered": 92,
+  "unknown": 76,
   "active_by_stock_kind": {
-   "level": 16,
-   "exact": 18,
+   "level": 19,
+   "exact": 16,
    "listed": 84,
-   "unverified": 37
+   "unverified": 38
   },
   "events": {
-   "ok": 85,
-   "still_out": 2,
-   "unknown": 80
+   "ok": 89,
+   "unknown": 76,
+   "still_out": 3
   },
   "per_source_route": {
    "wzyp 商品接口": {
     "unknown": 5
    },
    "16688 商品接口": {
-    "unknown": 10,
-    "exact": 8,
-    "out": 1
+    "exact": 9,
+    "unknown": 6,
+    "out": 3
    },
    "商家库存接口（库存等级）": {
-    "level": 15,
-    "out": 1
+    "level": 18
    },
    "wzyp 熔断保护": {
     "unknown": 54
@@ -191,11 +190,17 @@
     "listed": 13
    }
   },
-  "duration_seconds": 432.8,
+  "duration_seconds": 232.2,
   "budget_cutoff": false,
   "dry_run": false
  },
  "stock_watch_recent": [
+  {
+   "ts": "2026-12-31T08:22:27+08:00",
+   "kind": "rise",
+   "title": "Gemini Pro ｜ 家庭组车位",
+   "text": "源站涨价 ¥18.50 → ¥20.00"
+  },
   {
    "ts": "2026-12-31T02:22:10+08:00",
    "kind": "delisted",
@@ -369,12 +374,6 @@
    "kind": "restocked",
    "title": "Muse AI ｜ 大额 token 成品号",
    "text": "补货上架 · 现货可下单（人工发货）"
-  },
-  {
-   "ts": "2026-12-29T20:22:07+08:00",
-   "kind": "delisted",
-   "title": "Gemini ulrta20x官方代开通（5x已下架）",
-   "text": "已售罄"
   }
  ]
 }
