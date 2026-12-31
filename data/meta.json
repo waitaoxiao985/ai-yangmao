@@ -1,9 +1,9 @@
 {
- "last_collect_iso": "2026-12-31T11:57:19+08:00",
+ "last_collect_iso": "2026-12-31T16:56:55+08:00",
  "last_collect_date_cn": "2026-12-31",
  "sources": {
   "jiayl": {
-   "count": 3,
+   "count": 2,
    "error": null
   },
   "parity": {
@@ -11,8 +11,8 @@
    "error": "robots"
   },
   "ai_melody": {
-   "count": 0,
-   "error": "RemoteDisconnected: Remote end closed connection without response"
+   "count": 24,
+   "error": null
   },
   "suzhe": {
    "count": 0,
@@ -23,7 +23,7 @@
    "error": "parse-zero"
   },
   "aiapiprice": {
-   "count": 47,
+   "count": 46,
    "error": null
   },
   "gpthubs_mirror": {
@@ -49,38 +49,60 @@
  },
  "last_changes": {
   "added": [
-   "95dcd7f68d40",
-   "1af48814c99a"
+   "26098ed8a1b0",
+   "004a27942db6",
+   "cb91b410068f",
+   "dfdc30c62740",
+   "6b583e64e40e",
+   "2b6260867bac",
+   "49e2370e5b8a",
+   "70766173d5c1",
+   "2af54986cc58",
+   "5d63c148b240",
+   "acd1ad86e7a0",
+   "ef6c9c89b4d5"
   ],
-  "price_changed": [],
+  "price_changed": [
+   "60c722b90f86",
+   "a638b63d5339",
+   "9ab972a08eff",
+   "86691076bed0",
+   "028d10f7ba92"
+  ],
   "revived": [],
-  "wzyp_new_dropped": 0,
-  "pruned": []
+  "wzyp_new_dropped": 24,
+  "pruned": [
+   "1af48814c99a"
+  ]
  },
  "stock_reports": {
   "jiayl": {
-   "checked": 7,
-   "kept": 3,
-   "removed": 1,
-   "errors": 3,
+   "checked": 5,
+   "kept": 2,
+   "removed": 3,
+   "errors": 0,
    "reasons": {
-    "network_error": 3,
-    "merchant_not_exists": 1,
-    "ok": 3
+    "merchant_not_exists": 3,
+    "ok": 2
+   }
+  },
+  "ai_melody": {
+   "checked": 24,
+   "kept": 24,
+   "removed": 0,
+   "errors": 0,
+   "reasons": {
+    "ok": 24
    }
   }
  },
  "link_reports": {
   "aiapiprice": {
-   "checked": 47,
-   "kept": 47,
+   "checked": 46,
+   "kept": 46,
    "removed": 0,
    "dead_urls": [],
-   "unverified": [
-    "https://www.16688.com.cn/shop/S323867",
-    "https://www.16688.com.cn/shop/S556321",
-    "https://www.16688.com.cn/shop/S974686"
-   ]
+   "unverified": []
   },
   "gpthubs_mirror": {
    "checked": 3,
