@@ -1,9 +1,9 @@
 {
- "last_collect_iso": "2027-01-01T16:56:18+08:00",
+ "last_collect_iso": "2027-01-01T23:58:33+08:00",
  "last_collect_date_cn": "2027-01-01",
  "sources": {
   "jiayl": {
-   "count": 7,
+   "count": 4,
    "error": null
   },
   "parity": {
@@ -11,8 +11,8 @@
    "error": "robots"
   },
   "ai_melody": {
-   "count": 0,
-   "error": "RemoteDisconnected: Remote end closed connection without response"
+   "count": 21,
+   "error": null
   },
   "suzhe": {
    "count": 0,
@@ -49,27 +49,40 @@
  },
  "last_changes": {
   "added": [
-   "129e992bfb40",
-   "e13473d2435f"
+   "94898327319a"
   ],
-  "price_changed": [
-   "0a8cf0738f0d"
-  ],
+  "price_changed": [],
   "revived": [],
   "wzyp_new_dropped": 24,
   "pruned": [
-   "95dcd7f68d40",
-   "e57c5fec0be5"
+   "9f4aebd0b36b",
+   "a638b63d5339",
+   "140a3a987641",
+   "cb91b410068f",
+   "da18212f2c63",
+   "fc0eff11ae1f",
+   "0a8cf0738f0d",
+   "129e992bfb40"
   ]
  },
  "stock_reports": {
   "jiayl": {
    "checked": 7,
-   "kept": 7,
+   "kept": 4,
+   "removed": 0,
+   "errors": 3,
+   "reasons": {
+    "ok": 4,
+    "network_error": 3
+   }
+  },
+  "ai_melody": {
+   "checked": 21,
+   "kept": 21,
    "removed": 0,
    "errors": 0,
    "reasons": {
-    "ok": 7
+    "ok": 21
    }
   }
  },
@@ -79,7 +92,9 @@
    "kept": 46,
    "removed": 0,
    "dead_urls": [],
-   "unverified": []
+   "unverified": [
+    "https://www.16688.com.cn/shop/S340751"
+   ]
   },
   "gpthubs_mirror": {
    "checked": 3,
