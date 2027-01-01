@@ -132,25 +132,24 @@
    "unverified": []
   }
  },
- "last_stock_watch_iso": "2027-01-02T02:22:36+08:00",
+ "last_stock_watch_iso": "2027-01-02T04:22:10+08:00",
  "stock_watch_summary": {
-  "checked_at": "2027-01-02T02:22:36+08:00",
+  "checked_at": "2027-01-02T04:22:10+08:00",
   "total_offers": 180,
   "targets": 172,
   "answered": 110,
   "unknown": 62,
   "active_by_stock_kind": {
-   "level": 21,
+   "level": 22,
    "exact": 19,
    "listed": 80,
    "unverified": 37
   },
   "events": {
-   "ok": 102,
-   "delisted": 2,
-   "unknown": 62,
+   "ok": 103,
    "revived": 1,
-   "still_out": 5
+   "unknown": 62,
+   "still_out": 6
   },
   "per_source_route": {
    "wzyp 商品接口": {
@@ -162,8 +161,7 @@
     "level": 1
    },
    "商家库存接口（库存等级）": {
-    "level": 20,
-    "out": 1
+    "level": 21
    },
    "wzyp 熔断保护": {
     "unknown": 48
@@ -190,11 +188,47 @@
     "listed": 17
    }
   },
-  "duration_seconds": 274.9,
+  "duration_seconds": 299.9,
   "budget_cutoff": false,
   "dry_run": false
  },
  "stock_watch_recent": [
+  {
+   "ts": "2027-01-02T04:22:10+08:00",
+   "kind": "rise",
+   "title": "GPT PLUS【官方直充｜月卡｜质保30天订阅】",
+   "text": "源站涨价 ¥107.00 → ¥109.00"
+  },
+  {
+   "ts": "2027-01-02T04:22:10+08:00",
+   "kind": "rise",
+   "title": "ChatGPT 5X 100 美刀官方充值",
+   "text": "源站涨价 ¥590.00 → ¥598.00"
+  },
+  {
+   "ts": "2027-01-02T04:22:10+08:00",
+   "kind": "rise",
+   "title": "ChatGPT 200 美刀官方充值",
+   "text": "源站涨价 ¥975.00 → ¥995.00"
+  },
+  {
+   "ts": "2027-01-02T04:22:10+08:00",
+   "kind": "rise",
+   "title": "最新ChatGPT 50X 500 美刀官方充值",
+   "text": "源站涨价 ¥2918.00 → ¥2968.00"
+  },
+  {
+   "ts": "2027-01-02T04:22:10+08:00",
+   "kind": "restocked",
+   "title": "ChatGPT的Codex 点数充值（下单后卡密自助充值）",
+   "text": "补货上架 · 库存非常多"
+  },
+  {
+   "ts": "2027-01-02T04:22:10+08:00",
+   "kind": "rise",
+   "title": "ChatGPT 年PLUS会员 官方代充值",
+   "text": "源站涨价 ¥1203.00 → ¥1285.00"
+  },
   {
    "ts": "2027-01-02T02:22:36+08:00",
    "kind": "delisted",
@@ -338,42 +372,6 @@
    "kind": "drop",
    "title": "GPT PLUS【官方直充｜月卡｜质保30天订阅】",
    "text": "源站降价 ¥108.00 → ¥107.00"
-  },
-  {
-   "ts": "2027-01-01T02:22:18+08:00",
-   "kind": "drop",
-   "title": "ChatGPT 5X 100 美刀官方充值",
-   "text": "源站降价 ¥598.00 → ¥590.00"
-  },
-  {
-   "ts": "2027-01-01T02:22:18+08:00",
-   "kind": "drop",
-   "title": "ChatGPT 200 美刀官方充值",
-   "text": "源站降价 ¥983.00 → ¥975.00"
-  },
-  {
-   "ts": "2027-01-01T02:22:18+08:00",
-   "kind": "drop",
-   "title": "Codex ｜ 点数额度充值",
-   "text": "源站降价 ¥64.45 → ¥64.42"
-  },
-  {
-   "ts": "2027-01-01T02:22:18+08:00",
-   "kind": "rise",
-   "title": "Gemini Pro ｜ 独享成品号",
-   "text": "源站涨价 ¥33.92 → ¥36.00"
-  },
-  {
-   "ts": "2027-01-01T00:22:12+08:00",
-   "kind": "restocked",
-   "title": "Gemini Pro 充值与代充",
-   "text": "补货上架 · 库存 82 件"
-  },
-  {
-   "ts": "2027-01-01T00:22:12+08:00",
-   "kind": "drop",
-   "title": "Codex ｜ 点数额度充值",
-   "text": "源站降价 ¥66.46 → ¥64.45"
   }
  ]
 }
