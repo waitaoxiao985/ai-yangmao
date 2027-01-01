@@ -1,5 +1,5 @@
 {
- "last_collect_iso": "2027-01-01T11:56:37+08:00",
+ "last_collect_iso": "2027-01-01T16:56:18+08:00",
  "last_collect_date_cn": "2027-01-01",
  "sources": {
   "jiayl": {
@@ -49,30 +49,27 @@
  },
  "last_changes": {
   "added": [
-   "da18212f2c63",
-   "fc0eff11ae1f",
-   "95dcd7f68d40",
-   "0a8cf0738f0d",
-   "f0cce2550cd7",
-   "e57c5fec0be5",
-   "0779d373080c"
+   "129e992bfb40",
+   "e13473d2435f"
   ],
-  "price_changed": [],
+  "price_changed": [
+   "0a8cf0738f0d"
+  ],
   "revived": [],
   "wzyp_new_dropped": 24,
   "pruned": [
-   "188a82ea358e"
+   "95dcd7f68d40",
+   "e57c5fec0be5"
   ]
  },
  "stock_reports": {
   "jiayl": {
-   "checked": 8,
+   "checked": 7,
    "kept": 7,
-   "removed": 1,
+   "removed": 0,
    "errors": 0,
    "reasons": {
-    "ok": 7,
-    "merchant_out_of_stock": 1
+    "ok": 7
    }
   }
  },
