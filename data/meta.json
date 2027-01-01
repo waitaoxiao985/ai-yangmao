@@ -117,46 +117,44 @@
    "unverified": []
   }
  },
- "last_stock_watch_iso": "2027-01-01T20:22:08+08:00",
+ "last_stock_watch_iso": "2027-01-01T22:22:16+08:00",
  "stock_watch_summary": {
-  "checked_at": "2027-01-01T20:22:08+08:00",
+  "checked_at": "2027-01-01T22:22:16+08:00",
   "total_offers": 187,
   "targets": 179,
-  "answered": 117,
-  "unknown": 62,
+  "answered": 103,
+  "unknown": 76,
   "active_by_stock_kind": {
-   "level": 25,
-   "exact": 23,
+   "level": 24,
+   "exact": 22,
    "listed": 80,
    "unverified": 37
   },
   "events": {
-   "ok": 111,
-   "delisted": 2,
-   "unknown": 62,
-   "still_out": 4
+   "ok": 98,
+   "still_out": 3,
+   "unknown": 76,
+   "delisted": 2
   },
   "per_source_route": {
    "wzyp 商品接口": {
     "unknown": 5
    },
    "16688 商品接口": {
-    "exact": 20,
+    "unknown": 13,
+    "exact": 9,
     "level": 1,
-    "out": 5
+    "out": 3
    },
    "商家库存接口（库存等级）": {
-    "level": 24,
-    "out": 1
+    "level": 23,
+    "out": 2
    },
    "wzyp 熔断保护": {
     "unknown": 48
    },
-   "16688 店铺接口（待核）": {
-    "unknown": 7
-   },
    "16688 店铺接口": {
-    "unknown": 2
+    "unknown": 9
    },
    "源站库存数字": {
     "exact": 3
@@ -174,14 +172,27 @@
     "listed": 34
    },
    "外链可达性": {
-    "listed": 17
+    "listed": 16,
+    "unknown": 1
    }
   },
-  "duration_seconds": 277.2,
+  "duration_seconds": 466.9,
   "budget_cutoff": false,
   "dry_run": false
  },
  "stock_watch_recent": [
+  {
+   "ts": "2027-01-01T22:22:16+08:00",
+   "kind": "delisted",
+   "title": "X premiun 一年 （旧版不是最新三合一）纯粹蓝v会员和权益（用不了 grok和cursor）",
+   "text": "已售罄"
+  },
+  {
+   "ts": "2027-01-01T22:22:16+08:00",
+   "kind": "delisted",
+   "title": "Gemini Pro ｜ 独享成品号",
+   "text": "已售罄"
+  },
   {
    "ts": "2027-01-01T20:22:08+08:00",
    "kind": "delisted",
@@ -349,18 +360,6 @@
    "kind": "drop",
    "title": "GROK 专属普号（没有会员的普通号 适合用来开通 grok 会员）",
    "text": "源站降价 ¥5.80 → ¥5.30"
-  },
-  {
-   "ts": "2026-12-31T22:22:09+08:00",
-   "kind": "drop",
-   "title": "Grok·X·Cursor 三合一订阅 30美刀 Premium 月卡",
-   "text": "源站降价 ¥207.00 → ¥205.00"
-  },
-  {
-   "ts": "2026-12-31T22:22:09+08:00",
-   "kind": "drop",
-   "title": "Claude MAX5x/20x IOS 渠道官方订阅到你账号【 cdk自动充值】",
-   "text": "源站降价 ¥768.00 → ¥758.00"
   }
  ]
 }
