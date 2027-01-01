@@ -1,18 +1,18 @@
 {
- "last_collect_iso": "2027-01-01T08:00:55+08:00",
+ "last_collect_iso": "2027-01-01T11:56:37+08:00",
  "last_collect_date_cn": "2027-01-01",
  "sources": {
   "jiayl": {
-   "count": 0,
-   "error": "IncompleteRead: IncompleteRead(368583 bytes read)"
+   "count": 7,
+   "error": null
   },
   "parity": {
    "count": 0,
    "error": "robots"
   },
   "ai_melody": {
-   "count": 25,
-   "error": null
+   "count": 0,
+   "error": "RemoteDisconnected: Remote end closed connection without response"
   },
   "suzhe": {
    "count": 0,
@@ -49,25 +49,30 @@
  },
  "last_changes": {
   "added": [
-   "b6b4b15516fb"
+   "da18212f2c63",
+   "fc0eff11ae1f",
+   "95dcd7f68d40",
+   "0a8cf0738f0d",
+   "f0cce2550cd7",
+   "e57c5fec0be5",
+   "0779d373080c"
   ],
-  "price_changed": [
-   "d0bcc38378c4",
-   "3f6c8a43c14f",
-   "e6462838d839"
-  ],
+  "price_changed": [],
   "revived": [],
   "wzyp_new_dropped": 24,
-  "pruned": []
+  "pruned": [
+   "188a82ea358e"
+  ]
  },
  "stock_reports": {
-  "ai_melody": {
-   "checked": 25,
-   "kept": 25,
-   "removed": 0,
+  "jiayl": {
+   "checked": 8,
+   "kept": 7,
+   "removed": 1,
    "errors": 0,
    "reasons": {
-    "ok": 25
+    "ok": 7,
+    "merchant_out_of_stock": 1
    }
   }
  },
