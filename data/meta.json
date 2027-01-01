@@ -132,32 +132,33 @@
    "unverified": []
   }
  },
- "last_stock_watch_iso": "2027-01-02T04:22:10+08:00",
+ "last_stock_watch_iso": "2027-01-02T06:22:13+08:00",
  "stock_watch_summary": {
-  "checked_at": "2027-01-02T04:22:10+08:00",
+  "checked_at": "2027-01-02T06:22:13+08:00",
   "total_offers": 180,
   "targets": 172,
-  "answered": 110,
-  "unknown": 62,
+  "answered": 101,
+  "unknown": 71,
   "active_by_stock_kind": {
    "level": 22,
-   "exact": 19,
+   "exact": 18,
    "listed": 80,
    "unverified": 37
   },
   "events": {
-   "ok": 103,
-   "revived": 1,
-   "unknown": 62,
-   "still_out": 6
+   "ok": 98,
+   "unknown": 71,
+   "still_out": 2,
+   "delisted": 1
   },
   "per_source_route": {
    "wzyp 商品接口": {
     "unknown": 5
    },
    "16688 商品接口": {
-    "exact": 16,
-    "out": 6,
+    "exact": 10,
+    "unknown": 9,
+    "out": 3,
     "level": 1
    },
    "商家库存接口（库存等级）": {
@@ -166,7 +167,7 @@
    "wzyp 熔断保护": {
     "unknown": 48
    },
-   "16688 店铺接口（待核）": {
+   "16688 店铺接口": {
     "unknown": 9
    },
    "源站库存数字": {
@@ -188,11 +189,17 @@
     "listed": 17
    }
   },
-  "duration_seconds": 299.9,
+  "duration_seconds": 453.9,
   "budget_cutoff": false,
   "dry_run": false
  },
  "stock_watch_recent": [
+  {
+   "ts": "2027-01-02T06:22:13+08:00",
+   "kind": "delisted",
+   "title": "反重力成品号与账号购买",
+   "text": "已下架"
+  },
   {
    "ts": "2027-01-02T04:22:10+08:00",
    "kind": "rise",
@@ -366,12 +373,6 @@
    "kind": "drop",
    "title": "Codex ｜ 点数额度充值",
    "text": "源站降价 ¥64.42 → ¥64.39"
-  },
-  {
-   "ts": "2027-01-01T02:22:18+08:00",
-   "kind": "drop",
-   "title": "GPT PLUS【官方直充｜月卡｜质保30天订阅】",
-   "text": "源站降价 ¥108.00 → ¥107.00"
   }
  ]
 }
