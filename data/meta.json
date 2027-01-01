@@ -132,44 +132,46 @@
    "unverified": []
   }
  },
- "last_stock_watch_iso": "2027-01-01T22:22:16+08:00",
+ "last_stock_watch_iso": "2027-01-02T00:22:05+08:00",
  "stock_watch_summary": {
-  "checked_at": "2027-01-01T22:22:16+08:00",
-  "total_offers": 187,
-  "targets": 179,
-  "answered": 103,
-  "unknown": 76,
+  "checked_at": "2027-01-02T00:22:05+08:00",
+  "total_offers": 180,
+  "targets": 172,
+  "answered": 100,
+  "unknown": 72,
   "active_by_stock_kind": {
-   "level": 24,
-   "exact": 22,
+   "level": 22,
+   "exact": 18,
    "listed": 80,
-   "unverified": 37
+   "unverified": 38
   },
   "events": {
-   "ok": 98,
-   "still_out": 3,
-   "unknown": 76,
-   "delisted": 2
+   "ok": 96,
+   "unknown": 72,
+   "delisted": 1,
+   "still_out": 3
   },
   "per_source_route": {
    "wzyp 商品接口": {
     "unknown": 5
    },
    "16688 商品接口": {
-    "unknown": 13,
-    "exact": 9,
-    "level": 1,
-    "out": 3
+    "exact": 8,
+    "out": 4,
+    "unknown": 10,
+    "level": 1
    },
    "商家库存接口（库存等级）": {
-    "level": 23,
-    "out": 2
+    "level": 21
    },
    "wzyp 熔断保护": {
     "unknown": 48
    },
    "16688 店铺接口": {
-    "unknown": 9
+    "unknown": 8
+   },
+   "16688 店铺接口（待核）": {
+    "unknown": 1
    },
    "源站库存数字": {
     "exact": 3
@@ -187,15 +189,26 @@
     "listed": 34
    },
    "外链可达性": {
-    "listed": 16,
-    "unknown": 1
+    "listed": 17
    }
   },
-  "duration_seconds": 466.9,
+  "duration_seconds": 483.2,
   "budget_cutoff": false,
   "dry_run": false
  },
  "stock_watch_recent": [
+  {
+   "ts": "2027-01-02T00:22:05+08:00",
+   "kind": "delisted",
+   "title": "ChatGPT Plus ｜ 代充 / 卡密",
+   "text": "已下架"
+  },
+  {
+   "ts": "2027-01-02T00:22:05+08:00",
+   "kind": "drop",
+   "title": "反重力成品号与账号购买",
+   "text": "源站降价 ¥25.00 → ¥22.50"
+  },
   {
    "ts": "2027-01-01T22:22:16+08:00",
    "kind": "delisted",
@@ -363,18 +376,6 @@
    "kind": "low_stock",
    "title": "Google AI Pixel Pro 成品号（27年5月到期）｜带RT·实测可用反重力",
    "text": "库存告急 · 库存 5 件"
-  },
-  {
-   "ts": "2026-12-31T22:22:09+08:00",
-   "kind": "drop",
-   "title": "Claude pro【官方直充｜月卡｜风控变低，但请看清楚商品介绍】",
-   "text": "源站降价 ¥142.00 → ¥138.00"
-  },
-  {
-   "ts": "2026-12-31T22:22:09+08:00",
-   "kind": "drop",
-   "title": "GROK 专属普号（没有会员的普通号 适合用来开通 grok 会员）",
-   "text": "源站降价 ¥5.80 → ¥5.30"
   }
  ]
 }
