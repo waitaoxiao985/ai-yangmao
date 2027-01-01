@@ -120,46 +120,42 @@
    "unverified": []
   }
  },
- "last_stock_watch_iso": "2027-01-01T10:23:38+08:00",
+ "last_stock_watch_iso": "2027-01-01T12:22:13+08:00",
  "stock_watch_summary": {
-  "checked_at": "2027-01-01T10:23:38+08:00",
-  "total_offers": 181,
-  "targets": 173,
-  "answered": 110,
-  "unknown": 63,
+  "checked_at": "2027-01-01T12:22:13+08:00",
+  "total_offers": 187,
+  "targets": 179,
+  "answered": 81,
+  "unknown": 98,
   "active_by_stock_kind": {
    "level": 26,
-   "exact": 17,
+   "exact": 21,
    "listed": 80,
-   "unverified": 37
+   "unverified": 40
   },
   "events": {
-   "ok": 105,
-   "unknown": 63,
-   "still_out": 4,
-   "delisted": 1
+   "unknown": 98,
+   "ok": 78,
+   "still_out": 3
   },
   "per_source_route": {
    "wzyp 商品接口": {
     "unknown": 5
    },
    "16688 商品接口": {
-    "exact": 13,
+    "exact": 11,
+    "unknown": 11,
     "level": 1,
-    "out": 5,
-    "unknown": 1
+    "out": 3
    },
-   "商家库存接口（库存等级）": {
-    "level": 25
+   "ai_melody 接口": {
+    "unknown": 25
    },
    "wzyp 熔断保护": {
     "unknown": 48
    },
-   "16688 店铺接口（待核）": {
-    "unknown": 8
-   },
    "16688 店铺接口": {
-    "unknown": 1
+    "unknown": 9
    },
    "源站库存数字": {
     "exact": 3
@@ -180,11 +176,17 @@
     "listed": 17
    }
   },
-  "duration_seconds": 405.1,
+  "duration_seconds": 403.4,
   "budget_cutoff": false,
   "dry_run": false
  },
  "stock_watch_recent": [
+  {
+   "ts": "2027-01-01T12:22:13+08:00",
+   "kind": "low_stock",
+   "title": "Gemini Pro 1-3个月成品号 网页版",
+   "text": "库存告急 · 库存 3 件"
+  },
   {
    "ts": "2027-01-01T10:23:38+08:00",
    "kind": "drop",
@@ -358,12 +360,6 @@
    "kind": "drop",
    "title": "Gemini ulrta20x官方代开通（5x已下架）",
    "text": "源站降价 ¥1328.00 → ¥1290.00"
-  },
-  {
-   "ts": "2026-12-31T22:22:09+08:00",
-   "kind": "drop",
-   "title": "GPT GO 官方直充月卡【真实付费开通！保证正规充值】",
-   "text": "源站降价 ¥35.00 → ¥34.50"
   }
  ]
 }
