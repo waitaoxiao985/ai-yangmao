@@ -117,22 +117,22 @@
    "unverified": []
   }
  },
- "last_stock_watch_iso": "2027-01-01T16:22:41+08:00",
+ "last_stock_watch_iso": "2027-01-01T18:22:30+08:00",
  "stock_watch_summary": {
-  "checked_at": "2027-01-01T16:22:41+08:00",
+  "checked_at": "2027-01-01T18:22:30+08:00",
   "total_offers": 187,
   "targets": 179,
-  "answered": 92,
-  "unknown": 87,
+  "answered": 91,
+  "unknown": 88,
   "active_by_stock_kind": {
    "level": 26,
-   "exact": 24,
+   "exact": 23,
    "listed": 80,
-   "unverified": 37
+   "unverified": 38
   },
   "events": {
-   "unknown": 87,
-   "ok": 88,
+   "unknown": 88,
+   "ok": 87,
    "still_out": 4
   },
   "per_source_route": {
@@ -140,9 +140,10 @@
     "unknown": 5
    },
    "16688 商品接口": {
-    "exact": 21,
+    "exact": 20,
     "level": 1,
-    "out": 4
+    "out": 4,
+    "unknown": 1
    },
    "ai_melody 接口": {
     "unknown": 25
@@ -172,11 +173,29 @@
     "listed": 17
    }
   },
-  "duration_seconds": 301.0,
+  "duration_seconds": 409.5,
   "budget_cutoff": false,
   "dry_run": false
  },
  "stock_watch_recent": [
+  {
+   "ts": "2027-01-01T18:22:30+08:00",
+   "kind": "low_stock",
+   "title": "ChatGPT Plus ｜ 代充 / 卡密",
+   "text": "库存告急 · 库存 4 件"
+  },
+  {
+   "ts": "2027-01-01T18:22:30+08:00",
+   "kind": "drop",
+   "title": "Gemini Pro 充值与代充",
+   "text": "源站降价 ¥95.00 → ¥94.00"
+  },
+  {
+   "ts": "2027-01-01T18:22:30+08:00",
+   "kind": "drop",
+   "title": "【gemini谷歌成品pro】支持网页版gemini antigravity封禁或者未开通验证不是反重力成品 不质保订阅3/6月会员|质保首登 （活动会员有可能掉订阅介意勿拍）",
+   "text": "源站降价 ¥49.50 → ¥44.00"
+  },
   {
    "ts": "2027-01-01T16:22:41+08:00",
    "kind": "drop",
@@ -338,24 +357,6 @@
    "kind": "drop",
    "title": "Grok·X·Cursor 三合一订阅 100美刀 Super 月卡",
    "text": "源站降价 ¥668.00 → ¥653.00"
-  },
-  {
-   "ts": "2026-12-31T22:22:09+08:00",
-   "kind": "drop",
-   "title": "最新ChatGPT 50X 500 美刀官方充值",
-   "text": "源站降价 ¥2968.00 → ¥2918.00"
-  },
-  {
-   "ts": "2026-12-31T22:22:09+08:00",
-   "kind": "drop",
-   "title": "Grok·X·Cursor 三合一订阅 200美刀 Ultra 月卡",
-   "text": "源站降价 ¥1268.00 → ¥1258.00"
-  },
-  {
-   "ts": "2026-12-31T22:22:09+08:00",
-   "kind": "drop",
-   "title": "ChatGPT 年PLUS会员 官方代充值",
-   "text": "源站降价 ¥1208.00 → ¥1203.00"
   }
  ]
 }
