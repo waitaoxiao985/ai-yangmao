@@ -115,36 +115,35 @@
    "unverified": []
   }
  },
- "last_stock_watch_iso": "2027-01-01T06:22:12+08:00",
+ "last_stock_watch_iso": "2027-01-01T08:22:08+08:00",
  "stock_watch_summary": {
-  "checked_at": "2027-01-01T06:22:12+08:00",
-  "total_offers": 180,
-  "targets": 172,
-  "answered": 108,
-  "unknown": 64,
+  "checked_at": "2027-01-01T08:22:08+08:00",
+  "total_offers": 181,
+  "targets": 173,
+  "answered": 111,
+  "unknown": 62,
   "active_by_stock_kind": {
-   "level": 25,
+   "level": 26,
    "exact": 18,
    "listed": 80,
    "unverified": 37
   },
   "events": {
-   "ok": 105,
-   "unknown": 64,
-   "still_out": 3
+   "ok": 107,
+   "unknown": 62,
+   "still_out": 4
   },
   "per_source_route": {
    "wzyp 商品接口": {
     "unknown": 5
    },
    "16688 商品接口": {
-    "exact": 14,
-    "unknown": 2,
+    "exact": 15,
     "level": 1,
-    "out": 3
+    "out": 4
    },
    "商家库存接口（库存等级）": {
-    "level": 24
+    "level": 25
    },
    "wzyp 熔断保护": {
     "unknown": 48
@@ -171,11 +170,17 @@
     "listed": 17
    }
   },
-  "duration_seconds": 344.2,
+  "duration_seconds": 312.9,
   "budget_cutoff": false,
   "dry_run": false
  },
  "stock_watch_recent": [
+  {
+   "ts": "2027-01-01T08:22:08+08:00",
+   "kind": "drop",
+   "title": "Codex ｜ 点数额度充值",
+   "text": "源站降价 ¥64.35 → ¥64.32"
+  },
   {
    "ts": "2027-01-01T06:22:12+08:00",
    "kind": "drop",
@@ -349,12 +354,6 @@
    "kind": "drop",
    "title": "CapCut（国际剪映）个人版 pro 账号 1 个月会员",
    "text": "源站降价 ¥14.00 → ¥12.00"
-  },
-  {
-   "ts": "2026-12-31T22:22:09+08:00",
-   "kind": "drop",
-   "title": "grok 一个月 plus 成品账号（质保7天）",
-   "text": "源站降价 ¥43.00 → ¥41.00"
   }
  ]
 }
