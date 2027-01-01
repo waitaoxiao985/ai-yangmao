@@ -1,17 +1,17 @@
 {
- "last_collect_iso": "2027-01-01T00:00:04+08:00",
+ "last_collect_iso": "2027-01-01T08:00:55+08:00",
  "last_collect_date_cn": "2027-01-01",
  "sources": {
   "jiayl": {
-   "count": 1,
-   "error": null
+   "count": 0,
+   "error": "IncompleteRead: IncompleteRead(368583 bytes read)"
   },
   "parity": {
    "count": 0,
    "error": "robots"
   },
   "ai_melody": {
-   "count": 24,
+   "count": 25,
    "error": null
   },
   "suzhe": {
@@ -49,54 +49,25 @@
  },
  "last_changes": {
   "added": [
-   "188a82ea358e"
+   "b6b4b15516fb"
   ],
   "price_changed": [
-   "d89a7c9d44c5",
-   "812da6bb95c8",
-   "26098ed8a1b0",
-   "7112ac9bd4e4",
-   "707aea5433bd",
-   "004a27942db6",
-   "140a3a987641",
-   "cb91b410068f",
-   "dfdc30c62740",
-   "6b583e64e40e",
-   "142aa72b2930",
-   "e0e435b292a5",
-   "e6462838d839",
-   "a877039f6795",
-   "e6ae4fa19430",
-   "8f19f3ef7a86",
-   "785deca8892e",
-   "60c722b90f86",
-   "a638b63d5339"
+   "d0bcc38378c4",
+   "3f6c8a43c14f",
+   "e6462838d839"
   ],
   "revived": [],
   "wzyp_new_dropped": 24,
-  "pruned": [
-   "0a8cf0738f0d",
-   "95dcd7f68d40"
-  ]
+  "pruned": []
  },
  "stock_reports": {
-  "jiayl": {
-   "checked": 3,
-   "kept": 1,
-   "removed": 2,
-   "errors": 0,
-   "reasons": {
-    "merchant_not_exists": 2,
-    "ok": 1
-   }
-  },
   "ai_melody": {
-   "checked": 24,
-   "kept": 24,
+   "checked": 25,
+   "kept": 25,
    "removed": 0,
    "errors": 0,
    "reasons": {
-    "ok": 24
+    "ok": 25
    }
   }
  },
