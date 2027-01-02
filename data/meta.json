@@ -134,33 +134,31 @@
    "unverified": []
   }
  },
- "last_stock_watch_iso": "2027-01-02T06:22:13+08:00",
+ "last_stock_watch_iso": "2027-01-02T08:22:21+08:00",
  "stock_watch_summary": {
-  "checked_at": "2027-01-02T06:22:13+08:00",
-  "total_offers": 180,
-  "targets": 172,
-  "answered": 101,
-  "unknown": 71,
+  "checked_at": "2027-01-02T08:22:21+08:00",
+  "total_offers": 183,
+  "targets": 175,
+  "answered": 114,
+  "unknown": 61,
   "active_by_stock_kind": {
    "level": 22,
-   "exact": 18,
+   "exact": 22,
    "listed": 80,
-   "unverified": 37
+   "unverified": 36
   },
   "events": {
-   "ok": 98,
-   "unknown": 71,
-   "still_out": 2,
-   "delisted": 1
+   "ok": 107,
+   "unknown": 61,
+   "still_out": 7
   },
   "per_source_route": {
    "wzyp 商品接口": {
     "unknown": 5
    },
    "16688 商品接口": {
-    "exact": 10,
-    "unknown": 9,
-    "out": 3,
+    "exact": 18,
+    "out": 7,
     "level": 1
    },
    "商家库存接口（库存等级）": {
@@ -169,8 +167,11 @@
    "wzyp 熔断保护": {
     "unknown": 48
    },
-   "16688 店铺接口": {
-    "unknown": 9
+   "16688 店铺接口（待核）": {
+    "unknown": 8
+   },
+   "16688 店铺商品接口": {
+    "exact": 1
    },
    "源站库存数字": {
     "exact": 3
@@ -191,11 +192,23 @@
     "listed": 17
    }
   },
-  "duration_seconds": 453.9,
+  "duration_seconds": 203.0,
   "budget_cutoff": false,
   "dry_run": false
  },
  "stock_watch_recent": [
+  {
+   "ts": "2027-01-02T08:22:21+08:00",
+   "kind": "low_stock",
+   "title": "【独家渠道・个人邮箱不带2FA】保1H首登丨Gemini Pro成品号丨轻松使用Pro4A最新模型（不可用反重力）更稳定不易跳人机（不包谷歌全家桶）",
+   "text": "库存告急 · 库存 2 件"
+  },
+  {
+   "ts": "2027-01-02T08:22:21+08:00",
+   "kind": "low_stock",
+   "title": "Gemini Pro 2-3个月成品号 网页版",
+   "text": "库存告急 · 库存 3 件"
+  },
   {
    "ts": "2027-01-02T06:22:13+08:00",
    "kind": "delisted",
@@ -363,18 +376,6 @@
    "kind": "drop",
    "title": "Codex ｜ 点数额度充值",
    "text": "源站降价 ¥64.35 → ¥64.32"
-  },
-  {
-   "ts": "2027-01-01T06:22:12+08:00",
-   "kind": "drop",
-   "title": "Codex ｜ 点数额度充值",
-   "text": "源站降价 ¥64.39 → ¥64.35"
-  },
-  {
-   "ts": "2027-01-01T04:22:13+08:00",
-   "kind": "drop",
-   "title": "Codex ｜ 点数额度充值",
-   "text": "源站降价 ¥64.42 → ¥64.39"
   }
  ]
 }
