@@ -1,9 +1,9 @@
 {
- "last_collect_iso": "2027-01-02T08:01:12+08:00",
+ "last_collect_iso": "2027-01-02T11:56:54+08:00",
  "last_collect_date_cn": "2027-01-02",
  "sources": {
   "jiayl": {
-   "count": 7,
+   "count": 6,
    "error": null
   },
   "parity": {
@@ -11,7 +11,7 @@
    "error": "robots"
   },
   "ai_melody": {
-   "count": 21,
+   "count": 23,
    "error": null
   },
   "suzhe": {
@@ -49,44 +49,34 @@
  },
  "last_changes": {
   "added": [
-   "da18212f2c63",
-   "d6a139d27090",
-   "0a8cf0738f0d",
-   "129e992bfb40",
-   "e57c5fec0be5"
+   "140a3a987641",
+   "a638b63d5339"
   ],
-  "price_changed": [
-   "d0bcc38378c4",
-   "3f6c8a43c14f",
-   "e6462838d839",
-   "e6ae4fa19430",
-   "60c722b90f86",
-   "25573a075ac5"
-  ],
+  "price_changed": [],
   "revived": [],
   "wzyp_new_dropped": 24,
   "pruned": [
-   "0779d373080c",
-   "e13473d2435f"
+   "da18212f2c63"
   ]
  },
  "stock_reports": {
   "jiayl": {
    "checked": 7,
-   "kept": 7,
-   "removed": 0,
+   "kept": 6,
+   "removed": 1,
    "errors": 0,
    "reasons": {
-    "ok": 7
+    "ok": 6,
+    "merchant_not_exists": 1
    }
   },
   "ai_melody": {
-   "checked": 21,
-   "kept": 21,
+   "checked": 23,
+   "kept": 23,
    "removed": 0,
    "errors": 0,
    "reasons": {
-    "ok": 21
+    "ok": 23
    }
   }
  },
