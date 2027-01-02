@@ -124,50 +124,42 @@
    "unverified": []
   }
  },
- "last_stock_watch_iso": "2027-01-02T14:22:03+08:00",
+ "last_stock_watch_iso": "2027-01-02T16:22:19+08:00",
  "stock_watch_summary": {
-  "checked_at": "2027-01-02T14:22:03+08:00",
+  "checked_at": "2027-01-02T16:22:19+08:00",
   "total_offers": 184,
   "targets": 176,
-  "answered": 166,
-  "unknown": 10,
+  "answered": 115,
+  "unknown": 61,
   "active_by_stock_kind": {
    "level": 24,
-   "exact": 21,
+   "exact": 23,
    "listed": 104,
    "unverified": 7
   },
   "events": {
-   "ok": 148,
-   "still_out": 13,
-   "unknown": 10,
-   "delisted": 5
+   "ok": 107,
+   "unknown": 61,
+   "still_out": 6,
+   "revived": 2
   },
   "per_source_route": {
    "wzyp 商品接口": {
-    "unknown": 1,
-    "out": 6
+    "unknown": 5
    },
    "16688 商品接口": {
-    "exact": 17,
-    "unknown": 2,
-    "out": 7,
+    "exact": 20,
+    "out": 6,
     "level": 1
    },
    "商家库存接口（库存等级）": {
     "level": 23
    },
-   "wzyp 商品接口 货不对板检测": {
-    "mismatch": 5
-   },
-   "wzyp 商品接口 status=1": {
-    "listed": 41
+   "wzyp 熔断保护": {
+    "unknown": 48
    },
    "16688 店铺接口（待核）": {
-    "unknown": 6
-   },
-   "16688 店铺接口": {
-    "unknown": 1
+    "unknown": 7
    },
    "源站库存数字": {
     "exact": 3
@@ -185,14 +177,39 @@
     "listed": 34
    },
    "外链可达性": {
-    "listed": 17
+    "listed": 16,
+    "unknown": 1
    }
   },
-  "duration_seconds": 436.5,
+  "duration_seconds": 273.9,
   "budget_cutoff": false,
   "dry_run": false
  },
  "stock_watch_recent": [
+  {
+   "ts": "2027-01-02T16:22:19+08:00",
+   "kind": "restocked",
+   "title": "Muse AI ｜ 大额 token 成品号",
+   "text": "补货上架 · 库存 530 件"
+  },
+  {
+   "ts": "2027-01-02T16:22:19+08:00",
+   "kind": "drop",
+   "title": "Gemini Pro 充值与代充",
+   "text": "源站降价 ¥99.34 → ¥97.98"
+  },
+  {
+   "ts": "2027-01-02T16:22:19+08:00",
+   "kind": "low_stock",
+   "title": "反重力成品号与账号购买",
+   "text": "库存告急 · 库存 5 件"
+  },
+  {
+   "ts": "2027-01-02T16:22:19+08:00",
+   "kind": "restocked",
+   "title": "Gemini Pro 2-3个月成品号 网页版",
+   "text": "补货上架 · 库存 2 件"
+  },
   {
    "ts": "2027-01-02T14:22:03+08:00",
    "kind": "delisted",
@@ -348,30 +365,6 @@
    "kind": "low_stock",
    "title": "Gemini Pro ｜ 独享成品号",
    "text": "库存告急 · 库存 2 件"
-  },
-  {
-   "ts": "2027-01-01T20:22:08+08:00",
-   "kind": "delisted",
-   "title": "Gemini Pro 2-3个月成品号 网页版",
-   "text": "已售罄"
-  },
-  {
-   "ts": "2027-01-01T18:22:30+08:00",
-   "kind": "low_stock",
-   "title": "ChatGPT Plus ｜ 代充 / 卡密",
-   "text": "库存告急 · 库存 4 件"
-  },
-  {
-   "ts": "2027-01-01T18:22:30+08:00",
-   "kind": "drop",
-   "title": "Gemini Pro 充值与代充",
-   "text": "源站降价 ¥95.00 → ¥94.00"
-  },
-  {
-   "ts": "2027-01-01T18:22:30+08:00",
-   "kind": "drop",
-   "title": "【gemini谷歌成品pro】支持网页版gemini antigravity封禁或者未开通验证不是反重力成品 不质保订阅3/6月会员|质保首登 （活动会员有可能掉订阅介意勿拍）",
-   "text": "源站降价 ¥49.50 → ¥44.00"
   }
  ]
 }
