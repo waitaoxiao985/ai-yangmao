@@ -1,9 +1,9 @@
 {
- "last_collect_iso": "2027-01-01T23:58:33+08:00",
- "last_collect_date_cn": "2027-01-01",
+ "last_collect_iso": "2027-01-02T08:01:12+08:00",
+ "last_collect_date_cn": "2027-01-02",
  "sources": {
   "jiayl": {
-   "count": 4,
+   "count": 7,
    "error": null
   },
   "parity": {
@@ -49,31 +49,35 @@
  },
  "last_changes": {
   "added": [
-   "94898327319a"
+   "da18212f2c63",
+   "d6a139d27090",
+   "0a8cf0738f0d",
+   "129e992bfb40",
+   "e57c5fec0be5"
   ],
-  "price_changed": [],
+  "price_changed": [
+   "d0bcc38378c4",
+   "3f6c8a43c14f",
+   "e6462838d839",
+   "e6ae4fa19430",
+   "60c722b90f86",
+   "25573a075ac5"
+  ],
   "revived": [],
   "wzyp_new_dropped": 24,
   "pruned": [
-   "9f4aebd0b36b",
-   "a638b63d5339",
-   "140a3a987641",
-   "cb91b410068f",
-   "da18212f2c63",
-   "fc0eff11ae1f",
-   "0a8cf0738f0d",
-   "129e992bfb40"
+   "0779d373080c",
+   "e13473d2435f"
   ]
  },
  "stock_reports": {
   "jiayl": {
    "checked": 7,
-   "kept": 4,
+   "kept": 7,
    "removed": 0,
-   "errors": 3,
+   "errors": 0,
    "reasons": {
-    "ok": 4,
-    "network_error": 3
+    "ok": 7
    }
   },
   "ai_melody": {
@@ -92,9 +96,7 @@
    "kept": 46,
    "removed": 0,
    "dead_urls": [],
-   "unverified": [
-    "https://www.16688.com.cn/shop/S340751"
-   ]
+   "unverified": []
   },
   "gpthubs_mirror": {
    "checked": 3,
