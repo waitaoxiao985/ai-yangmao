@@ -137,33 +137,31 @@
    "unverified": []
   }
  },
- "last_stock_watch_iso": "2027-01-02T18:22:39+08:00",
+ "last_stock_watch_iso": "2027-01-02T20:22:22+08:00",
  "stock_watch_summary": {
-  "checked_at": "2027-01-02T18:22:39+08:00",
+  "checked_at": "2027-01-02T20:22:22+08:00",
   "total_offers": 185,
   "targets": 177,
-  "answered": 106,
-  "unknown": 71,
+  "answered": 117,
+  "unknown": 60,
   "active_by_stock_kind": {
    "level": 24,
-   "exact": 19,
+   "exact": 21,
    "listed": 108,
-   "unverified": 9
+   "unverified": 7
   },
   "events": {
-   "ok": 101,
-   "unknown": 71,
-   "still_out": 4,
-   "revived": 1
+   "ok": 112,
+   "unknown": 60,
+   "still_out": 5
   },
   "per_source_route": {
    "wzyp 商品接口": {
     "unknown": 5
    },
    "16688 商品接口": {
-    "unknown": 9,
-    "exact": 8,
-    "out": 4,
+    "exact": 16,
+    "out": 5,
     "level": 1
    },
    "商家库存接口（库存等级）": {
@@ -172,8 +170,11 @@
    "wzyp 熔断保护": {
     "unknown": 48
    },
-   "16688 店铺接口": {
-    "unknown": 9
+   "16688 店铺接口（待核）": {
+    "unknown": 7
+   },
+   "16688 店铺商品接口": {
+    "exact": 2
    },
    "源站库存数字": {
     "exact": 3
@@ -194,11 +195,29 @@
     "listed": 21
    }
   },
-  "duration_seconds": 322.6,
+  "duration_seconds": 336.7,
   "budget_cutoff": false,
   "dry_run": false
  },
  "stock_watch_recent": [
+  {
+   "ts": "2027-01-02T20:22:22+08:00",
+   "kind": "drop",
+   "title": "Codex ｜ 点数额度充值",
+   "text": "源站降价 ¥64.30 → ¥64.28"
+  },
+  {
+   "ts": "2027-01-02T20:22:22+08:00",
+   "kind": "drop",
+   "title": "Gemini Pro 充值与代充",
+   "text": "源站降价 ¥97.98 → ¥97.76"
+  },
+  {
+   "ts": "2027-01-02T20:22:22+08:00",
+   "kind": "rise",
+   "title": "ChatGPT Plus ｜ 官方直充",
+   "text": "源站涨价 ¥51.00 → ¥61.00"
+  },
   {
    "ts": "2027-01-02T18:22:39+08:00",
    "kind": "drop",
@@ -360,24 +379,6 @@
    "kind": "delisted",
    "title": "ChatGPT Plus ｜ 代充 / 卡密",
    "text": "已下架"
-  },
-  {
-   "ts": "2027-01-02T00:22:05+08:00",
-   "kind": "drop",
-   "title": "反重力成品号与账号购买",
-   "text": "源站降价 ¥25.00 → ¥22.50"
-  },
-  {
-   "ts": "2027-01-01T22:22:16+08:00",
-   "kind": "delisted",
-   "title": "X premiun 一年 （旧版不是最新三合一）纯粹蓝v会员和权益（用不了 grok和cursor）",
-   "text": "已售罄"
-  },
-  {
-   "ts": "2027-01-01T22:22:16+08:00",
-   "kind": "delisted",
-   "title": "Gemini Pro ｜ 独享成品号",
-   "text": "已售罄"
   }
  ]
 }
