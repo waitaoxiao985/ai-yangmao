@@ -124,46 +124,50 @@
    "unverified": []
   }
  },
- "last_stock_watch_iso": "2027-01-02T10:22:24+08:00",
+ "last_stock_watch_iso": "2027-01-02T12:22:10+08:00",
  "stock_watch_summary": {
-  "checked_at": "2027-01-02T10:22:24+08:00",
-  "total_offers": 183,
-  "targets": 175,
-  "answered": 98,
-  "unknown": 77,
+  "checked_at": "2027-01-02T12:22:10+08:00",
+  "total_offers": 184,
+  "targets": 176,
+  "answered": 116,
+  "unknown": 60,
   "active_by_stock_kind": {
-   "level": 22,
-   "exact": 21,
+   "level": 24,
+   "exact": 22,
    "listed": 80,
-   "unverified": 36
+   "unverified": 35
   },
   "events": {
-   "ok": 93,
-   "unknown": 77,
-   "still_out": 4,
-   "delisted": 1
+   "ok": 109,
+   "unknown": 60,
+   "still_out": 7
   },
   "per_source_route": {
    "wzyp 商品接口": {
     "unknown": 5
    },
    "16688 商品接口": {
-    "exact": 8,
-    "unknown": 13,
-    "level": 1,
-    "out": 5
+    "exact": 18,
+    "out": 7,
+    "level": 1
    },
    "商家库存接口（库存等级）": {
-    "level": 21
+    "level": 23
    },
    "wzyp 熔断保护": {
     "unknown": 48
    },
-   "16688 店铺接口": {
-    "unknown": 8
+   "16688 店铺接口（待核）": {
+    "unknown": 6
    },
-   "gpthubs_mirror 列表": {
-    "unknown": 3
+   "16688 店铺接口": {
+    "unknown": 1
+   },
+   "16688 店铺商品接口": {
+    "exact": 1
+   },
+   "源站库存数字": {
+    "exact": 3
    },
    "gpthubs_recharge 列表在架": {
     "listed": 3
@@ -181,7 +185,7 @@
     "listed": 17
    }
   },
-  "duration_seconds": 287.7,
+  "duration_seconds": 462.0,
   "budget_cutoff": false,
   "dry_run": false
  },
