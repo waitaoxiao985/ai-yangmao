@@ -137,32 +137,33 @@
    "unverified": []
   }
  },
- "last_stock_watch_iso": "2027-01-02T16:22:19+08:00",
+ "last_stock_watch_iso": "2027-01-02T18:22:39+08:00",
  "stock_watch_summary": {
-  "checked_at": "2027-01-02T16:22:19+08:00",
-  "total_offers": 184,
-  "targets": 176,
-  "answered": 115,
-  "unknown": 61,
+  "checked_at": "2027-01-02T18:22:39+08:00",
+  "total_offers": 185,
+  "targets": 177,
+  "answered": 106,
+  "unknown": 71,
   "active_by_stock_kind": {
    "level": 24,
-   "exact": 23,
-   "listed": 104,
-   "unverified": 7
+   "exact": 19,
+   "listed": 108,
+   "unverified": 9
   },
   "events": {
-   "ok": 107,
-   "unknown": 61,
-   "still_out": 6,
-   "revived": 2
+   "ok": 101,
+   "unknown": 71,
+   "still_out": 4,
+   "revived": 1
   },
   "per_source_route": {
    "wzyp 商品接口": {
     "unknown": 5
    },
    "16688 商品接口": {
-    "exact": 20,
-    "out": 6,
+    "unknown": 9,
+    "exact": 8,
+    "out": 4,
     "level": 1
    },
    "商家库存接口（库存等级）": {
@@ -171,8 +172,8 @@
    "wzyp 熔断保护": {
     "unknown": 48
    },
-   "16688 店铺接口（待核）": {
-    "unknown": 7
+   "16688 店铺接口": {
+    "unknown": 9
    },
    "源站库存数字": {
     "exact": 3
@@ -190,15 +191,26 @@
     "listed": 34
    },
    "外链可达性": {
-    "listed": 16,
-    "unknown": 1
+    "listed": 21
    }
   },
-  "duration_seconds": 273.9,
+  "duration_seconds": 322.6,
   "budget_cutoff": false,
   "dry_run": false
  },
  "stock_watch_recent": [
+  {
+   "ts": "2027-01-02T18:22:39+08:00",
+   "kind": "drop",
+   "title": "Muse AI ｜ 大额 token 成品号",
+   "text": "源站降价 ¥0.70 → ¥0.58"
+  },
+  {
+   "ts": "2027-01-02T18:22:39+08:00",
+   "kind": "restocked",
+   "title": "Gemini Pro ｜ 独享成品号",
+   "text": "补货上架 · 库存 19 件"
+  },
   {
    "ts": "2027-01-02T16:22:19+08:00",
    "kind": "restocked",
@@ -366,18 +378,6 @@
    "kind": "delisted",
    "title": "Gemini Pro ｜ 独享成品号",
    "text": "已售罄"
-  },
-  {
-   "ts": "2027-01-01T20:22:08+08:00",
-   "kind": "delisted",
-   "title": "🔥Gemini正规充值pro1个月成品账号（ 反重力封禁可换，可用最新模型）",
-   "text": "已售罄"
-  },
-  {
-   "ts": "2027-01-01T20:22:08+08:00",
-   "kind": "low_stock",
-   "title": "Gemini Pro ｜ 独享成品号",
-   "text": "库存告急 · 库存 2 件"
   }
  ]
 }
