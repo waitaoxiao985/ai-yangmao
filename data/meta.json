@@ -124,47 +124,50 @@
    "unverified": []
   }
  },
- "last_stock_watch_iso": "2027-01-02T12:22:10+08:00",
+ "last_stock_watch_iso": "2027-01-02T14:22:03+08:00",
  "stock_watch_summary": {
-  "checked_at": "2027-01-02T12:22:10+08:00",
+  "checked_at": "2027-01-02T14:22:03+08:00",
   "total_offers": 184,
   "targets": 176,
-  "answered": 116,
-  "unknown": 60,
+  "answered": 166,
+  "unknown": 10,
   "active_by_stock_kind": {
    "level": 24,
-   "exact": 22,
-   "listed": 80,
-   "unverified": 35
+   "exact": 21,
+   "listed": 104,
+   "unverified": 7
   },
   "events": {
-   "ok": 109,
-   "unknown": 60,
-   "still_out": 7
+   "ok": 148,
+   "still_out": 13,
+   "unknown": 10,
+   "delisted": 5
   },
   "per_source_route": {
    "wzyp 商品接口": {
-    "unknown": 5
+    "unknown": 1,
+    "out": 6
    },
    "16688 商品接口": {
-    "exact": 18,
+    "exact": 17,
+    "unknown": 2,
     "out": 7,
     "level": 1
    },
    "商家库存接口（库存等级）": {
     "level": 23
    },
-   "wzyp 熔断保护": {
-    "unknown": 48
+   "wzyp 商品接口 货不对板检测": {
+    "mismatch": 5
+   },
+   "wzyp 商品接口 status=1": {
+    "listed": 41
    },
    "16688 店铺接口（待核）": {
     "unknown": 6
    },
    "16688 店铺接口": {
     "unknown": 1
-   },
-   "16688 店铺商品接口": {
-    "exact": 1
    },
    "源站库存数字": {
     "exact": 3
@@ -185,11 +188,53 @@
     "listed": 17
    }
   },
-  "duration_seconds": 462.0,
+  "duration_seconds": 436.5,
   "budget_cutoff": false,
   "dry_run": false
  },
  "stock_watch_recent": [
+  {
+   "ts": "2027-01-02T14:22:03+08:00",
+   "kind": "delisted",
+   "title": "ChatGPT Go ｜ 官方轻量订阅",
+   "text": "链接商品不符"
+  },
+  {
+   "ts": "2027-01-02T14:22:03+08:00",
+   "kind": "delisted",
+   "title": "短时号 ｜ 日抛·速刷·天卡·周卡·体验卡",
+   "text": "已下架"
+  },
+  {
+   "ts": "2027-01-02T14:22:03+08:00",
+   "kind": "delisted",
+   "title": "ChatGPT Pro 10X ｜ 官方代充（200刀档）",
+   "text": "已下架"
+  },
+  {
+   "ts": "2027-01-02T14:22:03+08:00",
+   "kind": "delisted",
+   "title": "Gemini ｜ 5x/10x 团队轮转车",
+   "text": "已下架"
+  },
+  {
+   "ts": "2027-01-02T14:22:03+08:00",
+   "kind": "low_stock",
+   "title": "ChatGPT Plus ｜ 官方直充",
+   "text": "库存告急 · 库存 3 件"
+  },
+  {
+   "ts": "2027-01-02T14:22:03+08:00",
+   "kind": "rise",
+   "title": "【gemini谷歌成品pro】支持网页版gemini antigravity封禁或者未开通验证不是反重力成品 不质保订阅3/6月会员|质保首登 （活动会员有可能掉订阅介意勿拍）",
+   "text": "源站涨价 ¥44.00 → ¥49.50"
+  },
+  {
+   "ts": "2027-01-02T14:22:03+08:00",
+   "kind": "delisted",
+   "title": "Gemini Pro 2-3个月成品号 网页版",
+   "text": "已下架"
+  },
   {
    "ts": "2027-01-02T10:22:24+08:00",
    "kind": "delisted",
@@ -327,48 +372,6 @@
    "kind": "drop",
    "title": "【gemini谷歌成品pro】支持网页版gemini antigravity封禁或者未开通验证不是反重力成品 不质保订阅3/6月会员|质保首登 （活动会员有可能掉订阅介意勿拍）",
    "text": "源站降价 ¥49.50 → ¥44.00"
-  },
-  {
-   "ts": "2027-01-01T16:22:41+08:00",
-   "kind": "drop",
-   "title": "Codex ｜ 点数额度充值",
-   "text": "源站降价 ¥64.31 → ¥64.30"
-  },
-  {
-   "ts": "2027-01-01T14:22:10+08:00",
-   "kind": "low_stock",
-   "title": "反重力成品号与账号购买",
-   "text": "库存告急 · 库存 5 件"
-  },
-  {
-   "ts": "2027-01-01T14:22:10+08:00",
-   "kind": "low_stock",
-   "title": "【独家渠道・个人邮箱不带2FA】保1H首登丨Gemini Pro成品号丨轻松使用Pro4A最新模型（不可用反重力）更稳定不易跳人机（不包谷歌全家桶）",
-   "text": "库存告急 · 库存 2 件"
-  },
-  {
-   "ts": "2027-01-01T12:22:13+08:00",
-   "kind": "low_stock",
-   "title": "Gemini Pro 1-3个月成品号 网页版",
-   "text": "库存告急 · 库存 3 件"
-  },
-  {
-   "ts": "2027-01-01T10:23:38+08:00",
-   "kind": "drop",
-   "title": "Gemini Pro ｜ 家庭组车位",
-   "text": "源站降价 ¥20.00 → ¥18.00"
-  },
-  {
-   "ts": "2027-01-01T10:23:38+08:00",
-   "kind": "drop",
-   "title": "Codex ｜ 点数额度充值",
-   "text": "源站降价 ¥64.32 → ¥64.31"
-  },
-  {
-   "ts": "2027-01-01T10:23:38+08:00",
-   "kind": "delisted",
-   "title": "Google AI Pixel Pro 成品号（27年5月到期）｜带RT·实测可用反重力",
-   "text": "已售罄"
   }
  ]
 }

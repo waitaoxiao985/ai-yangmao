@@ -35,13 +35,13 @@
   "stock_qty": null,
   "stock_text": "即将售罄",
   "stock_source": "商家库存接口（库存等级）",
-  "stock_checked_at": "2027-01-02T12:22:10+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
   "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0,
   "live_price": 138.0,
-  "live_price_at": "2027-01-02T12:22:10+08:00",
+  "live_price_at": "2027-01-02T14:22:03+08:00",
   "price_prev": 142.0
  },
  {
@@ -87,13 +87,13 @@
   "stock_qty": null,
   "stock_text": "库存非常多",
   "stock_source": "商家库存接口（库存等级）",
-  "stock_checked_at": "2027-01-02T12:22:10+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
   "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0,
   "live_price": 109.0,
-  "live_price_at": "2027-01-02T12:22:10+08:00",
+  "live_price_at": "2027-01-02T14:22:03+08:00",
   "price_prev": 107.0
  },
  {
@@ -132,13 +132,13 @@
   "stock_qty": null,
   "stock_text": "库存非常多",
   "stock_source": "商家库存接口（库存等级）",
-  "stock_checked_at": "2027-01-02T12:22:10+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
   "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0,
   "live_price": 5.3,
-  "live_price_at": "2027-01-02T12:22:10+08:00",
+  "live_price_at": "2027-01-02T14:22:03+08:00",
   "price_prev": 5.8
  },
  {
@@ -177,13 +177,13 @@
   "stock_qty": null,
   "stock_text": "库存充足",
   "stock_source": "商家库存接口（库存等级）",
-  "stock_checked_at": "2027-01-02T12:22:10+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
   "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0,
   "live_price": 205.0,
-  "live_price_at": "2027-01-02T12:22:10+08:00",
+  "live_price_at": "2027-01-02T14:22:03+08:00",
   "price_prev": 207.0
  },
  {
@@ -221,13 +221,13 @@
   "stock_qty": null,
   "stock_text": "即将售罄",
   "stock_source": "商家库存接口（库存等级）",
-  "stock_checked_at": "2027-01-02T12:22:10+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
   "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0,
   "live_price": 758.0,
-  "live_price_at": "2027-01-02T12:22:10+08:00",
+  "live_price_at": "2027-01-02T14:22:03+08:00",
   "price_prev": 768.0
  },
  {
@@ -270,13 +270,13 @@
   "stock_qty": null,
   "stock_text": "库存非常多",
   "stock_source": "商家库存接口（库存等级）",
-  "stock_checked_at": "2027-01-02T12:22:10+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
   "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0,
   "live_price": 598.0,
-  "live_price_at": "2027-01-02T12:22:10+08:00",
+  "live_price_at": "2027-01-02T14:22:03+08:00",
   "price_prev": 590.0
  },
  {
@@ -315,13 +315,13 @@
   "stock_qty": null,
   "stock_text": "库存非常多",
   "stock_source": "商家库存接口（库存等级）",
-  "stock_checked_at": "2027-01-02T12:22:10+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
   "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0,
   "live_price": 108.0,
-  "live_price_at": "2027-01-02T12:22:10+08:00",
+  "live_price_at": "2027-01-02T14:22:03+08:00",
   "unlisted": false,
   "price_prev": 110.0
  },
@@ -365,13 +365,13 @@
   "stock_qty": null,
   "stock_text": "库存非常多",
   "stock_source": "商家库存接口（库存等级）",
-  "stock_checked_at": "2027-01-02T12:22:10+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
   "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0,
   "live_price": 995.0,
-  "live_price_at": "2027-01-02T12:22:10+08:00",
+  "live_price_at": "2027-01-02T14:22:03+08:00",
   "price_prev": 975.0
  },
  {
@@ -410,13 +410,13 @@
   "stock_qty": null,
   "stock_text": "库存充足",
   "stock_source": "商家库存接口（库存等级）",
-  "stock_checked_at": "2027-01-02T12:22:10+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
   "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0,
   "live_price": 653.0,
-  "live_price_at": "2027-01-02T12:22:10+08:00",
+  "live_price_at": "2027-01-02T14:22:03+08:00",
   "price_prev": 668.0
  },
  {
@@ -459,13 +459,13 @@
   "stock_qty": null,
   "stock_text": "库存非常多",
   "stock_source": "商家库存接口（库存等级）",
-  "stock_checked_at": "2027-01-02T12:22:10+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
   "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0,
   "live_price": 2968.0,
-  "live_price_at": "2027-01-02T12:22:10+08:00",
+  "live_price_at": "2027-01-02T14:22:03+08:00",
   "price_prev": 2918.0
  },
  {
@@ -504,13 +504,13 @@
   "stock_qty": null,
   "stock_text": "库存充足",
   "stock_source": "商家库存接口（库存等级）",
-  "stock_checked_at": "2027-01-02T12:22:10+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
   "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0,
   "live_price": 1258.0,
-  "live_price_at": "2027-01-02T12:22:10+08:00",
+  "live_price_at": "2027-01-02T14:22:03+08:00",
   "price_prev": 1268.0
  },
  {
@@ -549,13 +549,13 @@
   "stock_qty": null,
   "stock_text": "库存非常多",
   "stock_source": "商家库存接口（库存等级）",
-  "stock_checked_at": "2027-01-02T12:22:10+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
   "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0,
   "live_price": 82.5,
-  "live_price_at": "2027-01-02T12:22:10+08:00",
+  "live_price_at": "2027-01-02T14:22:03+08:00",
   "unlisted": false,
   "price_prev": 90.0
  },
@@ -590,14 +590,14 @@
   "stock_qty": 1015,
   "stock_text": "库存 1015 件",
   "stock_source": "16688 商品接口",
-  "stock_checked_at": "2027-01-02T12:22:10+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
   "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0,
   "merchant_goods_no": "G33418493",
   "live_price": 0.06,
-  "live_price_at": "2027-01-02T12:22:10+08:00"
+  "live_price_at": "2027-01-02T14:22:03+08:00"
  },
  {
   "title": "ChatGPT Go ｜ 官方轻量订阅",
@@ -630,9 +630,9 @@
   "stock_qty": null,
   "stock_text": "链接商品不符",
   "stock_source": "wzyp 商品接口 货不对板检测",
-  "stock_checked_at": "2026-12-25T23:41:42+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
-  "stock_unverified": true,
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
+  "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0,
   "live_price": 11.5,
@@ -671,9 +671,9 @@
   "stock_qty": null,
   "stock_text": "链接商品不符",
   "stock_source": "wzyp 商品接口 货不对板检测",
-  "stock_checked_at": "2026-12-25T23:41:42+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
-  "stock_unverified": true,
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
+  "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0,
   "live_price": 19.9,
@@ -752,13 +752,13 @@
   "stock_qty": 26,
   "stock_text": "库存 26 件",
   "stock_source": "16688 商品接口",
-  "stock_checked_at": "2027-01-02T12:22:10+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
   "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0,
   "live_price": 61.0,
-  "live_price_at": "2027-01-02T12:22:10+08:00",
+  "live_price_at": "2027-01-02T14:22:03+08:00",
   "merchant_goods_no": "G90499303",
   "price_prev": 53.0
  },
@@ -831,9 +831,9 @@
   "stock_qty": null,
   "stock_text": "已下架",
   "stock_source": "wzyp 商品接口",
-  "stock_checked_at": "2026-12-25T23:41:42+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
-  "stock_unverified": true,
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
+  "stock_unverified": false,
   "delist_reason": "源站接口：商品未上架，如有疑问请联系商家",
   "delist_pending": false,
   "delist_misses": 0
@@ -869,13 +869,13 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "wzyp 商品接口 status=1",
-  "stock_checked_at": "2026-12-25T23:41:42+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
-  "stock_unverified": true,
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
+  "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0,
   "live_price": 385.0,
-  "live_price_at": "2026-12-25T23:41:42+08:00"
+  "live_price_at": "2027-01-02T14:22:03+08:00"
  },
  {
   "title": "ChatGPT Pro ｜ 5X/10X/25X 成品号",
@@ -908,13 +908,13 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "wzyp 商品接口 status=1",
-  "stock_checked_at": "2026-12-25T23:41:42+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
-  "stock_unverified": true,
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
+  "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0,
   "live_price": 450.0,
-  "live_price_at": "2026-12-25T23:41:42+08:00"
+  "live_price_at": "2027-01-02T14:22:03+08:00"
  },
  {
   "title": "ChatGPT Pro 10X ｜ 官方代充（200刀档）",
@@ -947,9 +947,9 @@
   "stock_qty": null,
   "stock_text": "链接商品不符",
   "stock_source": "wzyp 商品接口 货不对板检测",
-  "stock_checked_at": "2026-12-25T23:41:42+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
-  "stock_unverified": true,
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
+  "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0,
   "live_price": 480.0,
@@ -988,9 +988,9 @@
   "stock_qty": null,
   "stock_text": "链接商品不符",
   "stock_source": "wzyp 商品接口 货不对板检测",
-  "stock_checked_at": "2026-12-25T23:41:42+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
-  "stock_unverified": true,
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
+  "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0,
   "live_price": 1275.99,
@@ -1026,17 +1026,17 @@
    }
   ],
   "stock_kind": "exact",
-  "stock_qty": 289,
-  "stock_text": "库存 289 件",
+  "stock_qty": 287,
+  "stock_text": "库存 287 件",
   "stock_source": "16688 商品接口",
-  "stock_checked_at": "2027-01-02T12:22:10+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
   "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0,
   "merchant_goods_no": "G66228581",
   "live_price": 1.7,
-  "live_price_at": "2027-01-02T12:22:10+08:00"
+  "live_price_at": "2027-01-02T14:22:03+08:00"
  },
  {
   "title": "Claude Pro ｜ 独享成品号",
@@ -1069,8 +1069,8 @@
   "stock_qty": null,
   "stock_text": "源站可达·未标库存数",
   "stock_source": "外链可达性",
-  "stock_checked_at": "2027-01-02T12:22:10+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
   "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0
@@ -1106,13 +1106,13 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "wzyp 商品接口 status=1",
-  "stock_checked_at": "2026-12-25T23:41:42+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
-  "stock_unverified": true,
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
+  "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0,
   "live_price": 127.0,
-  "live_price_at": "2026-12-25T23:41:42+08:00"
+  "live_price_at": "2027-01-02T14:22:03+08:00"
  },
  {
   "title": "Claude Max 5X ｜ 成品号",
@@ -1145,13 +1145,13 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "wzyp 商品接口 status=1",
-  "stock_checked_at": "2026-12-25T23:41:42+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
-  "stock_unverified": true,
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
+  "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0,
   "live_price": 490.0,
-  "live_price_at": "2026-12-25T23:41:42+08:00"
+  "live_price_at": "2027-01-02T14:22:03+08:00"
  },
  {
   "title": "Claude Max 20X ｜ 官方代充（200刀档）",
@@ -1184,13 +1184,13 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "wzyp 商品接口 status=1",
-  "stock_checked_at": "2026-12-25T23:41:42+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
-  "stock_unverified": true,
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
+  "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0,
   "live_price": 700.0,
-  "live_price_at": "2026-12-25T23:41:42+08:00"
+  "live_price_at": "2027-01-02T14:22:03+08:00"
  },
  {
   "title": "Claude Max 5X ｜ 官方代充（100刀档）",
@@ -1223,14 +1223,14 @@
   "stock_qty": 62,
   "stock_text": "库存 62 件",
   "stock_source": "16688 商品接口",
-  "stock_checked_at": "2027-01-02T12:22:10+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
   "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0,
   "merchant_goods_no": "G12416427",
   "live_price": 720.0,
-  "live_price_at": "2027-01-02T12:22:10+08:00"
+  "live_price_at": "2027-01-02T14:22:03+08:00"
  },
  {
   "title": "Claude Max 20X ｜ 成品号",
@@ -1263,13 +1263,13 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "wzyp 商品接口 status=1",
-  "stock_checked_at": "2026-12-25T23:41:42+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
-  "stock_unverified": true,
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
+  "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0,
   "live_price": 800.0,
-  "live_price_at": "2026-12-25T23:41:42+08:00"
+  "live_price_at": "2027-01-02T14:22:03+08:00"
  },
  {
   "title": "Claude Team ｜ 独享席位 / 6.25x",
@@ -1302,13 +1302,13 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "wzyp 商品接口 status=1",
-  "stock_checked_at": "2026-12-25T23:41:42+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
-  "stock_unverified": true,
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
+  "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0,
   "live_price": 1058.0,
-  "live_price_at": "2026-12-25T23:41:42+08:00"
+  "live_price_at": "2027-01-02T14:22:03+08:00"
  },
  {
   "title": "Gemini Pro ｜ 家庭组车位",
@@ -1350,8 +1350,8 @@
   "stock_text": "库存 18 件",
   "stock_source": "16688 商品接口",
   "stock_checked_at": "2027-01-02T12:22:10+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
-  "stock_unverified": false,
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
+  "stock_unverified": true,
   "delist_pending": false,
   "delist_misses": 0,
   "merchant_goods_no": "G31657421",
@@ -1431,9 +1431,9 @@
   "stock_qty": null,
   "stock_text": "已下架",
   "stock_source": "wzyp 商品接口",
-  "stock_checked_at": "2026-12-25T23:41:42+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
-  "stock_unverified": true,
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
+  "stock_unverified": false,
   "delist_reason": "源站接口：商品未上架，如有疑问请联系商家",
   "delist_pending": false,
   "delist_misses": 0
@@ -1469,8 +1469,8 @@
   "stock_qty": null,
   "stock_text": "源站可达·未标库存数",
   "stock_source": "外链可达性",
-  "stock_checked_at": "2027-01-02T12:22:10+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
   "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0
@@ -1495,7 +1495,7 @@
   "id": "d1dfb29a8c99",
   "first_seen": "2026-12-25",
   "last_seen": "2026-12-27",
-  "status": "stale",
+  "status": "active",
   "price_history": [
    {
     "date": "2026-12-25",
@@ -1506,13 +1506,13 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "wzyp 商品接口 status=1",
-  "stock_checked_at": "2026-12-25T23:41:42+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
-  "stock_unverified": true,
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
+  "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0,
   "live_price": 50.0,
-  "live_price_at": "2026-12-25T23:41:42+08:00"
+  "live_price_at": "2027-01-02T14:22:03+08:00"
  },
  {
   "title": "Gemini Pro 充值与代充",
@@ -1545,8 +1545,8 @@
   "stock_qty": null,
   "stock_text": "已售罄",
   "stock_source": "16688 商品接口",
-  "stock_checked_at": "2027-01-02T12:22:10+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
   "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0,
@@ -1577,7 +1577,7 @@
   "id": "ccdd30d420c7",
   "first_seen": "2026-12-25",
   "last_seen": "2026-12-29",
-  "status": "stale",
+  "status": "active",
   "price_history": [
    {
     "date": "2026-12-25",
@@ -1588,13 +1588,13 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "wzyp 商品接口 status=1",
-  "stock_checked_at": "2026-12-25T23:41:42+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
-  "stock_unverified": true,
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
+  "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0,
   "live_price": 200.0,
-  "live_price_at": "2026-12-25T23:41:42+08:00"
+  "live_price_at": "2027-01-02T14:22:03+08:00"
  },
  {
   "title": "Gemini Ultra 20x 拼车与代充",
@@ -1655,7 +1655,7 @@
   "id": "47c2b0208cb3",
   "first_seen": "2026-12-25",
   "last_seen": "2026-12-27",
-  "status": "stale",
+  "status": "active",
   "price_history": [
    {
     "date": "2026-12-25",
@@ -1666,13 +1666,13 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "wzyp 商品接口 status=1",
-  "stock_checked_at": "2026-12-25T23:41:42+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
-  "stock_unverified": true,
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
+  "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0,
   "live_price": 567.0,
-  "live_price_at": "2026-12-25T23:41:42+08:00"
+  "live_price_at": "2027-01-02T14:22:03+08:00"
  },
  {
   "title": "Google AI / Gemini ｜ 母号（可开组）",
@@ -1740,13 +1740,13 @@
     "price": 0.05
    }
   ],
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
   "stock_unverified": false,
   "stock_kind": "listed",
   "stock_qty": null,
   "stock_text": "源站可达·未标库存数",
   "stock_source": "外链可达性",
-  "stock_checked_at": "2027-01-02T12:22:10+08:00",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
   "delist_pending": false,
   "delist_misses": 0
  },
@@ -1785,8 +1785,8 @@
   "stock_qty": null,
   "stock_text": "源站可达·未标库存数",
   "stock_source": "外链可达性",
-  "stock_checked_at": "2027-01-02T12:22:10+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
   "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0
@@ -1850,7 +1850,7 @@
   "id": "395dc53bb5aa",
   "first_seen": "2026-12-25",
   "last_seen": "2026-12-27",
-  "status": "stale",
+  "status": "active",
   "price_history": [
    {
     "date": "2026-12-25",
@@ -1861,13 +1861,13 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "wzyp 商品接口 status=1",
-  "stock_checked_at": "2026-12-25T23:41:42+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
-  "stock_unverified": true,
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
+  "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0,
   "live_price": 280.0,
-  "live_price_at": "2026-12-25T23:41:42+08:00"
+  "live_price_at": "2027-01-02T14:22:03+08:00"
  },
  {
   "title": "Grok Ultra ｜ 200 刀档（原 Heavy）",
@@ -1900,13 +1900,13 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "wzyp 商品接口 status=1",
-  "stock_checked_at": "2026-12-25T23:41:42+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
-  "stock_unverified": true,
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
+  "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0,
   "live_price": 558.0,
-  "live_price_at": "2026-12-25T23:41:42+08:00"
+  "live_price_at": "2027-01-02T14:22:03+08:00"
  },
  {
   "title": "Codex ｜ 点数额度充值",
@@ -1940,17 +1940,17 @@
    }
   ],
   "stock_kind": "exact",
-  "stock_qty": 411,
-  "stock_text": "库存 411 件",
+  "stock_qty": 410,
+  "stock_text": "库存 410 件",
   "stock_source": "16688 商品接口",
-  "stock_checked_at": "2027-01-02T12:22:10+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
   "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0,
   "merchant_goods_no": "G90436841",
   "live_price": 64.3,
-  "live_price_at": "2027-01-02T12:22:10+08:00",
+  "live_price_at": "2027-01-02T14:22:03+08:00",
   "price_prev": 64.31
  },
  {
@@ -1984,13 +1984,13 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "wzyp 商品接口 status=1",
-  "stock_checked_at": "2026-12-25T23:41:42+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
-  "stock_unverified": true,
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
+  "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0,
   "live_price": 8.88,
-  "live_price_at": "2026-12-25T23:41:42+08:00"
+  "live_price_at": "2027-01-02T14:22:03+08:00"
  },
  {
   "title": "Cursor ｜ 共享额度 / 插件计费",
@@ -2023,13 +2023,13 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "wzyp 商品接口 status=1",
-  "stock_checked_at": "2026-12-25T23:41:42+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
-  "stock_unverified": true,
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
+  "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0,
   "live_price": 27.0,
-  "live_price_at": "2026-12-25T23:41:42+08:00"
+  "live_price_at": "2027-01-02T14:22:03+08:00"
  },
  {
   "title": "Cursor Pro ｜ 独享月卡现号",
@@ -2062,8 +2062,8 @@
   "stock_qty": null,
   "stock_text": "源站可达·未标库存数",
   "stock_source": "外链可达性",
-  "stock_checked_at": "2027-01-02T12:22:10+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
   "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0
@@ -2099,13 +2099,13 @@
   "stock_qty": null,
   "stock_text": "现货可下单（人工发货）",
   "stock_source": "16688 商品接口",
-  "stock_checked_at": "2027-01-02T12:22:10+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
   "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0,
   "live_price": 21.2,
-  "live_price_at": "2027-01-02T12:22:10+08:00",
+  "live_price_at": "2027-01-02T14:22:03+08:00",
   "merchant_goods_no": "G43511146"
  },
  {
@@ -2139,14 +2139,14 @@
   "stock_qty": 400,
   "stock_text": "库存 400 件",
   "stock_source": "16688 商品接口",
-  "stock_checked_at": "2027-01-02T12:22:10+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
   "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0,
   "merchant_goods_no": "G17731703",
   "live_price": 0.63,
-  "live_price_at": "2027-01-02T12:22:10+08:00",
+  "live_price_at": "2027-01-02T14:22:03+08:00",
   "unlisted": false,
   "price_prev": 0.65
  },
@@ -2218,13 +2218,13 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "wzyp 商品接口 status=1",
-  "stock_checked_at": "2026-12-25T23:41:42+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
-  "stock_unverified": true,
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
+  "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0,
   "live_price": 200.0,
-  "live_price_at": "2026-12-25T23:41:42+08:00"
+  "live_price_at": "2027-01-02T14:22:03+08:00"
  },
  {
   "title": "Muse AI ｜ 大额 token 成品号",
@@ -2257,8 +2257,8 @@
   "stock_qty": null,
   "stock_text": "已售罄",
   "stock_source": "16688 商品接口",
-  "stock_checked_at": "2027-01-02T12:22:10+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
   "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0,
@@ -2339,13 +2339,13 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "wzyp 商品接口 status=1",
-  "stock_checked_at": "2026-12-25T23:41:42+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
-  "stock_unverified": true,
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
+  "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0,
   "live_price": 1.0,
-  "live_price_at": "2026-12-25T23:41:42+08:00"
+  "live_price_at": "2027-01-02T14:22:03+08:00"
  },
  {
   "title": "多模态创作 ｜ 即梦 / 可灵 / Runway / MJ / Suno",
@@ -2367,7 +2367,7 @@
   "id": "30952b8b6b67",
   "first_seen": "2026-12-25",
   "last_seen": "2026-12-27",
-  "status": "stale",
+  "status": "active",
   "price_history": [
    {
     "date": "2026-12-25",
@@ -2378,13 +2378,13 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "wzyp 商品接口 status=1",
-  "stock_checked_at": "2026-12-25T23:41:42+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
-  "stock_unverified": true,
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
+  "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0,
   "live_price": 36.0,
-  "live_price_at": "2026-12-25T23:41:42+08:00"
+  "live_price_at": "2027-01-02T14:22:03+08:00"
  },
  {
   "title": "CapCut / 剪映会员 ｜ Pro 成品号 / 代充",
@@ -2418,9 +2418,9 @@
   "stock_qty": null,
   "stock_text": "已下架",
   "stock_source": "wzyp 商品接口",
-  "stock_checked_at": "2026-12-25T23:41:42+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
-  "stock_unverified": true,
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
+  "stock_unverified": false,
   "delist_reason": "源站接口：商品未上架，如有疑问请联系商家",
   "delist_pending": false,
   "delist_misses": 0
@@ -2456,8 +2456,8 @@
   "stock_qty": 20,
   "stock_text": "库存 20 件",
   "stock_source": "源站库存数字",
-  "stock_checked_at": "2027-01-02T12:22:10+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
   "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0
@@ -2493,8 +2493,8 @@
   "stock_qty": 30,
   "stock_text": "库存 30 件",
   "stock_source": "源站库存数字",
-  "stock_checked_at": "2027-01-02T12:22:10+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
   "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0
@@ -2530,8 +2530,8 @@
   "stock_qty": 3,
   "stock_text": "库存 3 件",
   "stock_source": "源站库存数字",
-  "stock_checked_at": "2027-01-02T12:22:10+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
   "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0
@@ -2565,8 +2565,8 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "gpthubs_recharge 列表在架",
-  "stock_checked_at": "2027-01-02T12:22:10+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
   "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0
@@ -2600,8 +2600,8 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "gpthubs_recharge 列表在架",
-  "stock_checked_at": "2027-01-02T12:22:10+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
   "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0
@@ -2635,8 +2635,8 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "gpthubs_recharge 列表在架",
-  "stock_checked_at": "2027-01-02T12:22:10+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
   "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0
@@ -2670,8 +2670,8 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "mygpt_plans 列表在架",
-  "stock_checked_at": "2027-01-02T12:22:10+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
   "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0,
@@ -2706,8 +2706,8 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "mygpt_plans 列表在架",
-  "stock_checked_at": "2027-01-02T12:22:10+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
   "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0,
@@ -2742,8 +2742,8 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "mygpt_plans 列表在架",
-  "stock_checked_at": "2027-01-02T12:22:10+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
   "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0,
@@ -2778,8 +2778,8 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "mygpt_plans 列表在架",
-  "stock_checked_at": "2027-01-02T12:22:10+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
   "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0,
@@ -2814,8 +2814,8 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "mygpt_plans 列表在架",
-  "stock_checked_at": "2027-01-02T12:22:10+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
   "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0,
@@ -2850,8 +2850,8 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "mygpt_plans 列表在架",
-  "stock_checked_at": "2027-01-02T12:22:10+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
   "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0
@@ -2885,8 +2885,8 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "mygpt_gemini 列表在架",
-  "stock_checked_at": "2027-01-02T12:22:10+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
   "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0,
@@ -2921,8 +2921,8 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "mygpt_gemini 列表在架",
-  "stock_checked_at": "2027-01-02T12:22:10+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
   "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0,
@@ -2957,8 +2957,8 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "mygpt_gemini 列表在架",
-  "stock_checked_at": "2027-01-02T12:22:10+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
   "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0,
@@ -2993,8 +2993,8 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "xychai 列表在架",
-  "stock_checked_at": "2027-01-02T12:22:10+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
   "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0,
@@ -3029,8 +3029,8 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "xychai 列表在架",
-  "stock_checked_at": "2027-01-02T12:22:10+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
   "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0,
@@ -3065,8 +3065,8 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "xychai 列表在架",
-  "stock_checked_at": "2027-01-02T12:22:10+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
   "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0,
@@ -3101,8 +3101,8 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "xychai 列表在架",
-  "stock_checked_at": "2027-01-02T12:22:10+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
   "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0,
@@ -3137,8 +3137,8 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "xychai 列表在架",
-  "stock_checked_at": "2027-01-02T12:22:10+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
   "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0,
@@ -3173,8 +3173,8 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "xychai 列表在架",
-  "stock_checked_at": "2027-01-02T12:22:10+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
   "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0,
@@ -3209,8 +3209,8 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "xychai 列表在架",
-  "stock_checked_at": "2027-01-02T12:22:10+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
   "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0,
@@ -3245,8 +3245,8 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "xychai 列表在架",
-  "stock_checked_at": "2027-01-02T12:22:10+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
   "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0,
@@ -3281,8 +3281,8 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "xychai 列表在架",
-  "stock_checked_at": "2027-01-02T12:22:10+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
   "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0,
@@ -3317,8 +3317,8 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "xychai 列表在架",
-  "stock_checked_at": "2027-01-02T12:22:10+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
   "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0,
@@ -3353,8 +3353,8 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "xychai 列表在架",
-  "stock_checked_at": "2027-01-02T12:22:10+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
   "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0,
@@ -3389,8 +3389,8 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "xychai 列表在架",
-  "stock_checked_at": "2027-01-02T12:22:10+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
   "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0,
@@ -3425,8 +3425,8 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "xychai 列表在架",
-  "stock_checked_at": "2027-01-02T12:22:10+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
   "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0,
@@ -3461,8 +3461,8 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "xychai 列表在架",
-  "stock_checked_at": "2027-01-02T12:22:10+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
   "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0,
@@ -3497,8 +3497,8 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "xychai 列表在架",
-  "stock_checked_at": "2027-01-02T12:22:10+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
   "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0,
@@ -3533,8 +3533,8 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "xychai 列表在架",
-  "stock_checked_at": "2027-01-02T12:22:10+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
   "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0,
@@ -3569,8 +3569,8 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "xychai 列表在架",
-  "stock_checked_at": "2027-01-02T12:22:10+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
   "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0,
@@ -3605,8 +3605,8 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "xychai 列表在架",
-  "stock_checked_at": "2027-01-02T12:22:10+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
   "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0,
@@ -3641,8 +3641,8 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "xychai 列表在架",
-  "stock_checked_at": "2027-01-02T12:22:10+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
   "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0,
@@ -3677,8 +3677,8 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "xychai 列表在架",
-  "stock_checked_at": "2027-01-02T12:22:10+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
   "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0,
@@ -3713,8 +3713,8 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "xychai 列表在架",
-  "stock_checked_at": "2027-01-02T12:22:10+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
   "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0,
@@ -3749,8 +3749,8 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "xychai 列表在架",
-  "stock_checked_at": "2027-01-02T12:22:10+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
   "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0,
@@ -3785,8 +3785,8 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "xychai 列表在架",
-  "stock_checked_at": "2027-01-02T12:22:10+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
   "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0,
@@ -3821,8 +3821,8 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "xychai 列表在架",
-  "stock_checked_at": "2027-01-02T12:22:10+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
   "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0,
@@ -3857,8 +3857,8 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "xychai 列表在架",
-  "stock_checked_at": "2027-01-02T12:22:10+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
   "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0,
@@ -3893,8 +3893,8 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "xychai 列表在架",
-  "stock_checked_at": "2027-01-02T12:22:10+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
   "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0,
@@ -3929,8 +3929,8 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "xychai 列表在架",
-  "stock_checked_at": "2027-01-02T12:22:10+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
   "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0,
@@ -3965,8 +3965,8 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "xychai 列表在架",
-  "stock_checked_at": "2027-01-02T12:22:10+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
   "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0,
@@ -4001,8 +4001,8 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "xychai 列表在架",
-  "stock_checked_at": "2027-01-02T12:22:10+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
   "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0,
@@ -4037,8 +4037,8 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "xychai 列表在架",
-  "stock_checked_at": "2027-01-02T12:22:10+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
   "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0,
@@ -4073,8 +4073,8 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "xychai 列表在架",
-  "stock_checked_at": "2027-01-02T12:22:10+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
   "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0,
@@ -4109,8 +4109,8 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "xychai 列表在架",
-  "stock_checked_at": "2027-01-02T12:22:10+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
   "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0,
@@ -4145,8 +4145,8 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "xychai 列表在架",
-  "stock_checked_at": "2027-01-02T12:22:10+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
   "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0,
@@ -4181,8 +4181,8 @@
   "stock_qty": null,
   "stock_text": "源站在售·未标库存数",
   "stock_source": "xychai 列表在架",
-  "stock_checked_at": "2027-01-02T12:22:10+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
   "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0,
@@ -4208,15 +4208,24 @@
   "id": "890250ce35da",
   "first_seen": "2026-12-26",
   "last_seen": "2026-12-27",
-  "status": "stale",
+  "status": "archived",
   "price_history": [
    {
     "date": "2026-12-26",
     "price": 9.9
    }
   ],
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
-  "stock_unverified": true
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
+  "stock_unverified": false,
+  "unlisted": true,
+  "stock_kind": "out",
+  "stock_qty": null,
+  "stock_text": "链接商品不符",
+  "stock_source": "wzyp 商品接口 货不对板检测",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "delist_reason": "链接实售「Go支付协议机-打野-注册-登录」与标题不符（疑似协议机类非订阅商品）",
+  "delist_pending": false,
+  "delist_misses": 0
  },
  {
   "title": "ChatGPT Plus ｜ 拼车车位",
@@ -4238,15 +4247,24 @@
   "id": "8a5b95a70659",
   "first_seen": "2026-12-26",
   "last_seen": "2026-12-27",
-  "status": "stale",
+  "status": "active",
   "price_history": [
    {
     "date": "2026-12-26",
     "price": 21.1
    }
   ],
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
-  "stock_unverified": true
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
+  "stock_unverified": false,
+  "stock_kind": "listed",
+  "stock_qty": null,
+  "stock_text": "源站在售·未标库存数",
+  "stock_source": "wzyp 商品接口 status=1",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "delist_pending": false,
+  "delist_misses": 0,
+  "live_price": 7.5,
+  "live_price_at": "2027-01-02T14:22:03+08:00"
  },
  {
   "title": "ChatGPT Plus 成品号",
@@ -4268,15 +4286,24 @@
   "id": "c8a0e638aa0d",
   "first_seen": "2026-12-26",
   "last_seen": "2026-12-27",
-  "status": "stale",
+  "status": "active",
   "price_history": [
    {
     "date": "2026-12-26",
     "price": 28.0
    }
   ],
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
-  "stock_unverified": true
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
+  "stock_unverified": false,
+  "stock_kind": "listed",
+  "stock_qty": null,
+  "stock_text": "源站在售·未标库存数",
+  "stock_source": "wzyp 商品接口 status=1",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "delist_pending": false,
+  "delist_misses": 0,
+  "live_price": 23.0,
+  "live_price_at": "2027-01-02T14:22:03+08:00"
  },
  {
   "title": "ChatGPT Plus ｜ 代充 / 卡密",
@@ -4298,15 +4325,24 @@
   "id": "81f5b96acbaa",
   "first_seen": "2026-12-26",
   "last_seen": "2026-12-27",
-  "status": "stale",
+  "status": "active",
   "price_history": [
    {
     "date": "2026-12-26",
     "price": 43.84
    }
   ],
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
-  "stock_unverified": true
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
+  "stock_unverified": false,
+  "stock_kind": "listed",
+  "stock_qty": null,
+  "stock_text": "源站在售·未标库存数",
+  "stock_source": "wzyp 商品接口 status=1",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "delist_pending": false,
+  "delist_misses": 0,
+  "live_price": 39.04,
+  "live_price_at": "2027-01-02T14:22:03+08:00"
  },
  {
   "title": "ChatGPT Plus ｜ 官方直充",
@@ -4340,8 +4376,8 @@
   "stock_text": "已下架",
   "stock_source": "16688 商品接口",
   "stock_checked_at": "2027-01-02T12:22:10+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
-  "stock_unverified": false,
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
+  "stock_unverified": true,
   "delist_pending": false,
   "delist_misses": 0,
   "live_price": 53.33,
@@ -4381,8 +4417,17 @@
     "price": 180.0
    }
   ],
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
-  "stock_unverified": true
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
+  "stock_unverified": false,
+  "stock_kind": "listed",
+  "stock_qty": null,
+  "stock_text": "源站在售·未标库存数",
+  "stock_source": "wzyp 商品接口 status=1",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "delist_pending": false,
+  "delist_misses": 0,
+  "live_price": 180.0,
+  "live_price_at": "2027-01-02T14:22:03+08:00"
  },
  {
   "title": "Gemini ｜ 5x/10x 团队轮转车",
@@ -4411,7 +4456,7 @@
     "price": 16.5
    }
   ],
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
   "stock_unverified": true
  },
  {
@@ -4441,7 +4486,7 @@
     "price": 18.75
    }
   ],
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
   "stock_unverified": true
  },
  {
@@ -4464,15 +4509,24 @@
   "id": "f66f73f485db",
   "first_seen": "2026-12-26",
   "last_seen": "2026-12-27",
-  "status": "stale",
+  "status": "active",
   "price_history": [
    {
     "date": "2026-12-26",
     "price": 35.0
    }
   ],
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
-  "stock_unverified": true
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
+  "stock_unverified": false,
+  "stock_kind": "listed",
+  "stock_qty": null,
+  "stock_text": "源站在售·未标库存数",
+  "stock_source": "wzyp 商品接口 status=1",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "delist_pending": false,
+  "delist_misses": 0,
+  "live_price": 35.0,
+  "live_price_at": "2027-01-02T14:22:03+08:00"
  },
  {
   "title": "Gemini Pro 充值与代充",
@@ -4502,16 +4556,16 @@
    }
   ],
   "stock_kind": "exact",
-  "stock_qty": 282,
-  "stock_text": "库存 282 件",
+  "stock_qty": 232,
+  "stock_text": "库存 232 件",
   "stock_source": "16688 商品接口",
-  "stock_checked_at": "2027-01-02T12:22:10+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
   "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0,
   "live_price": 99.34,
-  "live_price_at": "2027-01-02T12:22:10+08:00",
+  "live_price_at": "2027-01-02T14:22:03+08:00",
   "merchant_goods_no": "G23297715",
   "price_prev": 100.34,
   "unlisted": false
@@ -4536,7 +4590,7 @@
   "id": "de675c352ef6",
   "first_seen": "2026-12-26",
   "last_seen": "2026-12-29",
-  "status": "stale",
+  "status": "active",
   "price_history": [
    {
     "date": "2026-12-26",
@@ -4547,8 +4601,17 @@
     "price": 160.0
    }
   ],
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
-  "stock_unverified": true
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
+  "stock_unverified": false,
+  "stock_kind": "listed",
+  "stock_qty": null,
+  "stock_text": "源站在售·未标库存数",
+  "stock_source": "wzyp 商品接口 status=1",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "delist_pending": false,
+  "delist_misses": 0,
+  "live_price": 200.0,
+  "live_price_at": "2027-01-02T14:22:03+08:00"
  },
  {
   "title": "Gemini Ultra 20x 拼车与代充",
@@ -4570,15 +4633,24 @@
   "id": "474f05779066",
   "first_seen": "2026-12-26",
   "last_seen": "2026-12-27",
-  "status": "stale",
+  "status": "active",
   "price_history": [
    {
     "date": "2026-12-26",
     "price": 395.0
    }
   ],
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
-  "stock_unverified": true
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
+  "stock_unverified": false,
+  "stock_kind": "listed",
+  "stock_qty": null,
+  "stock_text": "源站在售·未标库存数",
+  "stock_source": "wzyp 商品接口 status=1",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "delist_pending": false,
+  "delist_misses": 0,
+  "live_price": 395.0,
+  "live_price_at": "2027-01-02T14:22:03+08:00"
  },
  {
   "title": "Grok Premium ｜ 30 刀档（原 SuperGrok）",
@@ -4607,8 +4679,17 @@
     "price": 49.9
    }
   ],
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
-  "stock_unverified": true
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
+  "stock_unverified": false,
+  "stock_kind": "listed",
+  "stock_qty": null,
+  "stock_text": "源站在售·未标库存数",
+  "stock_source": "wzyp 商品接口 status=1",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "delist_pending": false,
+  "delist_misses": 0,
+  "live_price": 49.9,
+  "live_price_at": "2027-01-02T14:22:03+08:00"
  },
  {
   "title": "反重力成品号与账号购买",
@@ -4637,17 +4718,17 @@
     "price": 24.0
    }
   ],
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
   "stock_unverified": false,
   "stock_kind": "exact",
   "stock_qty": 6,
   "stock_text": "库存 6 件",
   "stock_source": "16688 商品接口",
-  "stock_checked_at": "2027-01-02T12:22:10+08:00",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
   "delist_pending": false,
   "delist_misses": 0,
   "live_price": 22.5,
-  "live_price_at": "2027-01-02T12:22:10+08:00",
+  "live_price_at": "2027-01-02T14:22:03+08:00",
   "merchant_goods_no": "G56868256",
   "price_prev": 25.0
  },
@@ -4682,13 +4763,13 @@
   "stock_qty": 10,
   "stock_text": "库存 10 件",
   "stock_source": "16688 商品接口",
-  "stock_checked_at": "2027-01-02T12:22:10+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
   "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0,
   "live_price": 5.4,
-  "live_price_at": "2027-01-02T12:22:10+08:00",
+  "live_price_at": "2027-01-02T14:22:03+08:00",
   "merchant_goods_no": "G71485656"
  },
  {
@@ -4711,15 +4792,24 @@
   "id": "6c39e3dfce20",
   "first_seen": "2026-12-26",
   "last_seen": "2026-12-27",
-  "status": "stale",
+  "status": "archived",
   "price_history": [
    {
     "date": "2026-12-26",
     "price": 66.0
    }
   ],
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
-  "stock_unverified": true
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
+  "stock_unverified": false,
+  "unlisted": true,
+  "stock_kind": "out",
+  "stock_qty": null,
+  "stock_text": "已下架",
+  "stock_source": "wzyp 商品接口",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "delist_reason": "源站接口：商品未上架，如有疑问请联系商家",
+  "delist_pending": false,
+  "delist_misses": 0
  },
  {
   "title": "CapCut / 剪映会员 ｜ Pro 成品号 / 代充",
@@ -4760,8 +4850,8 @@
   "stock_qty": null,
   "stock_text": "源站可达·未标库存数",
   "stock_source": "外链可达性",
-  "stock_checked_at": "2027-01-02T12:22:10+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
   "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0
@@ -4810,13 +4900,13 @@
   "stock_qty": null,
   "stock_text": "即将售罄",
   "stock_source": "商家库存接口（库存等级）",
-  "stock_checked_at": "2027-01-02T12:22:10+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
   "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0,
   "live_price": 1285.0,
-  "live_price_at": "2027-01-02T12:22:10+08:00",
+  "live_price_at": "2027-01-02T14:22:03+08:00",
   "price_prev": 1203.0
  },
  {
@@ -4850,8 +4940,8 @@
   "stock_qty": null,
   "stock_text": "源站可达·未标库存数",
   "stock_source": "外链可达性",
-  "stock_checked_at": "2027-01-02T12:22:10+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
   "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0
@@ -4887,8 +4977,8 @@
   "stock_qty": null,
   "stock_text": "源站可达·未标库存数",
   "stock_source": "外链可达性",
-  "stock_checked_at": "2027-01-02T12:22:10+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
   "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0
@@ -4913,15 +5003,24 @@
   "id": "23ade2dfb4c0",
   "first_seen": "2026-12-28",
   "last_seen": "2026-12-29",
-  "status": "stale",
+  "status": "active",
   "price_history": [
    {
     "date": "2026-12-28",
     "price": 21.0
    }
   ],
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
-  "stock_unverified": true
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
+  "stock_unverified": false,
+  "stock_kind": "listed",
+  "stock_qty": null,
+  "stock_text": "源站在售·未标库存数",
+  "stock_source": "wzyp 商品接口 status=1",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "delist_pending": false,
+  "delist_misses": 0,
+  "live_price": 32.2,
+  "live_price_at": "2027-01-02T14:22:03+08:00"
  },
  {
   "title": "ChatGPT Plus 成品号",
@@ -4943,15 +5042,24 @@
   "id": "036f72c3b2be",
   "first_seen": "2026-12-28",
   "last_seen": "2026-12-29",
-  "status": "stale",
+  "status": "active",
   "price_history": [
    {
     "date": "2026-12-28",
     "price": 26.66
    }
   ],
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
-  "stock_unverified": true
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
+  "stock_unverified": false,
+  "stock_kind": "listed",
+  "stock_qty": null,
+  "stock_text": "源站在售·未标库存数",
+  "stock_source": "wzyp 商品接口 status=1",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "delist_pending": false,
+  "delist_misses": 0,
+  "live_price": 20.0,
+  "live_price_at": "2027-01-02T14:22:03+08:00"
  },
  {
   "title": "ChatGPT Plus ｜ 代充 / 卡密",
@@ -4980,8 +5088,17 @@
     "price": 50.55
    }
   ],
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
-  "stock_unverified": true
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
+  "stock_unverified": false,
+  "stock_kind": "listed",
+  "stock_qty": null,
+  "stock_text": "源站在售·未标库存数",
+  "stock_source": "wzyp 商品接口 status=1",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "delist_pending": false,
+  "delist_misses": 0,
+  "live_price": 47.55,
+  "live_price_at": "2027-01-02T14:22:03+08:00"
  },
  {
   "title": "ChatGPT Plus ｜ 官方直充",
@@ -5010,7 +5127,7 @@
     "price": 52.36
    }
   ],
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
   "stock_unverified": true
  },
  {
@@ -5033,15 +5150,24 @@
   "id": "29a5a4278232",
   "first_seen": "2026-12-28",
   "last_seen": "2026-12-29",
-  "status": "stale",
+  "status": "archived",
   "price_history": [
    {
     "date": "2026-12-28",
     "price": 414.4
    }
   ],
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
-  "stock_unverified": true
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
+  "stock_unverified": false,
+  "unlisted": true,
+  "stock_kind": "out",
+  "stock_qty": null,
+  "stock_text": "已下架",
+  "stock_source": "wzyp 商品接口",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "delist_reason": "源站接口：商品未上架，如有疑问请联系商家",
+  "delist_pending": false,
+  "delist_misses": 0
  },
  {
   "title": "Gemini ｜ 5x/10x 团队轮转车",
@@ -5063,15 +5189,24 @@
   "id": "bc4f6a6ee75b",
   "first_seen": "2026-12-28",
   "last_seen": "2026-12-29",
-  "status": "stale",
+  "status": "archived",
   "price_history": [
    {
     "date": "2026-12-28",
     "price": 21.9
    }
   ],
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
-  "stock_unverified": true
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
+  "stock_unverified": false,
+  "unlisted": true,
+  "stock_kind": "out",
+  "stock_qty": null,
+  "stock_text": "已下架",
+  "stock_source": "wzyp 商品接口",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "delist_reason": "源站接口：商品未上架，如有疑问请联系商家",
+  "delist_pending": false,
+  "delist_misses": 0
  },
  {
   "title": "Gemini ｜ API 额度授权",
@@ -5100,8 +5235,17 @@
     "price": 25.2
    }
   ],
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
-  "stock_unverified": true
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
+  "stock_unverified": false,
+  "stock_kind": "listed",
+  "stock_qty": null,
+  "stock_text": "源站在售·未标库存数",
+  "stock_source": "wzyp 商品接口 status=1",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "delist_pending": false,
+  "delist_misses": 0,
+  "live_price": 25.2,
+  "live_price_at": "2027-01-02T14:22:03+08:00"
  },
  {
   "title": "Gemini Plus ｜ 激活链接 / 试用",
@@ -5134,8 +5278,8 @@
   "stock_qty": null,
   "stock_text": "源站可达·未标库存数",
   "stock_source": "外链可达性",
-  "stock_checked_at": "2027-01-02T12:22:10+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
   "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0
@@ -5173,7 +5317,7 @@
   "stock_text": "已售罄",
   "stock_source": "16688 店铺商品接口",
   "stock_checked_at": "2026-12-28T20:22:14+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
   "stock_unverified": true,
   "delist_reason": "商家接口确认库存售罄",
   "delist_pending": false,
@@ -5206,7 +5350,7 @@
     "price": 86.0
    }
   ],
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
   "stock_unverified": true
  },
  {
@@ -5236,8 +5380,17 @@
     "price": 300.0
    }
   ],
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
-  "stock_unverified": true
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
+  "stock_unverified": false,
+  "stock_kind": "listed",
+  "stock_qty": null,
+  "stock_text": "源站在售·未标库存数",
+  "stock_source": "wzyp 商品接口 status=1",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "delist_pending": false,
+  "delist_misses": 0,
+  "live_price": 275.0,
+  "live_price_at": "2027-01-02T14:22:03+08:00"
  },
  {
   "title": "Google AI Ultra ｜ 独享成品号",
@@ -5266,8 +5419,17 @@
     "price": 358.0
    }
   ],
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
-  "stock_unverified": true
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
+  "stock_unverified": false,
+  "stock_kind": "listed",
+  "stock_qty": null,
+  "stock_text": "源站在售·未标库存数",
+  "stock_source": "wzyp 商品接口 status=1",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "delist_pending": false,
+  "delist_misses": 0,
+  "live_price": 358.0,
+  "live_price_at": "2027-01-02T14:22:03+08:00"
  },
  {
   "title": "Grok Plus ｜ 8 刀档（原 Lite）",
@@ -5300,8 +5462,8 @@
   "stock_qty": null,
   "stock_text": "源站可达·未标库存数",
   "stock_source": "外链可达性",
-  "stock_checked_at": "2027-01-02T12:22:10+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
   "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0
@@ -5333,17 +5495,17 @@
     "price": 50.0
    }
   ],
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
   "stock_unverified": false,
   "stock_kind": "exact",
   "stock_qty": 36,
   "stock_text": "库存 36 件",
-  "stock_source": "16688 店铺商品接口",
-  "stock_checked_at": "2027-01-02T12:22:10+08:00",
+  "stock_source": "16688 商品接口",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
   "delist_pending": false,
   "delist_misses": 0,
   "live_price": 50.0,
-  "live_price_at": "2027-01-02T12:22:10+08:00",
+  "live_price_at": "2027-01-02T14:22:03+08:00",
   "merchant_goods_no": "G27496221"
  },
  {
@@ -5377,8 +5539,8 @@
   "stock_qty": null,
   "stock_text": "源站可达·未标库存数",
   "stock_source": "外链可达性",
-  "stock_checked_at": "2027-01-02T12:22:10+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
   "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0
@@ -5403,15 +5565,24 @@
   "id": "471f9a64cfbf",
   "first_seen": "2026-12-28",
   "last_seen": "2026-12-29",
-  "status": "stale",
+  "status": "active",
   "price_history": [
    {
     "date": "2026-12-28",
     "price": 30.0
    }
   ],
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
-  "stock_unverified": true
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
+  "stock_unverified": false,
+  "stock_kind": "listed",
+  "stock_qty": null,
+  "stock_text": "源站在售·未标库存数",
+  "stock_source": "wzyp 商品接口 status=1",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "delist_pending": false,
+  "delist_misses": 0,
+  "live_price": 22.0,
+  "live_price_at": "2027-01-02T14:22:03+08:00"
  },
  {
   "title": "Kiro ｜ AWS 编程助手号",
@@ -5444,8 +5615,17 @@
     "price": 1.28
    }
   ],
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
-  "stock_unverified": true
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
+  "stock_unverified": false,
+  "stock_kind": "listed",
+  "stock_qty": null,
+  "stock_text": "源站在售·未标库存数",
+  "stock_source": "wzyp 商品接口 status=1",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "delist_pending": false,
+  "delist_misses": 0,
+  "live_price": 1.28,
+  "live_price_at": "2027-01-02T14:22:03+08:00"
  },
  {
   "title": "Muse AI ｜ 大额 token 成品号",
@@ -5482,8 +5662,8 @@
   "stock_qty": null,
   "stock_text": "源站可达·未标库存数",
   "stock_source": "外链可达性",
-  "stock_checked_at": "2027-01-02T12:22:10+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
   "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0
@@ -5508,15 +5688,24 @@
   "id": "89612d07e0df",
   "first_seen": "2026-12-28",
   "last_seen": "2026-12-29",
-  "status": "stale",
+  "status": "active",
   "price_history": [
    {
     "date": "2026-12-28",
     "price": 19.0
    }
   ],
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
-  "stock_unverified": true
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
+  "stock_unverified": false,
+  "stock_kind": "listed",
+  "stock_qty": null,
+  "stock_text": "源站在售·未标库存数",
+  "stock_source": "wzyp 商品接口 status=1",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "delist_pending": false,
+  "delist_misses": 0,
+  "live_price": 7.7,
+  "live_price_at": "2027-01-02T14:22:03+08:00"
  },
  {
   "title": "多模态创作 ｜ 即梦 / 可灵 / Runway / MJ / Suno",
@@ -5549,8 +5738,8 @@
   "stock_qty": null,
   "stock_text": "源站可达·未标库存数",
   "stock_source": "外链可达性",
-  "stock_checked_at": "2027-01-02T12:22:10+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
   "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0
@@ -5582,8 +5771,17 @@
     "price": 0.3
    }
   ],
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
-  "stock_unverified": true
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
+  "stock_unverified": false,
+  "stock_kind": "listed",
+  "stock_qty": null,
+  "stock_text": "源站在售·未标库存数",
+  "stock_source": "wzyp 商品接口 status=1",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "delist_pending": false,
+  "delist_misses": 0,
+  "live_price": 0.3,
+  "live_price_at": "2027-01-02T14:22:03+08:00"
  },
  {
   "title": "ChatGPT Plus ｜ 拼车车位",
@@ -5612,7 +5810,7 @@
     "price": 5.5
    }
   ],
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
   "stock_unverified": true
  },
  {
@@ -5642,8 +5840,17 @@
     "price": 26.0
    }
   ],
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
-  "stock_unverified": true
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
+  "stock_unverified": false,
+  "stock_kind": "listed",
+  "stock_qty": null,
+  "stock_text": "源站在售·未标库存数",
+  "stock_source": "wzyp 商品接口 status=1",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "delist_pending": false,
+  "delist_misses": 0,
+  "live_price": 24.7,
+  "live_price_at": "2027-01-02T14:22:03+08:00"
  },
  {
   "title": "ChatGPT Plus ｜ 官方直充",
@@ -5672,17 +5879,17 @@
     "price": 51.0
    }
   ],
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
   "stock_unverified": false,
   "stock_kind": "exact",
-  "stock_qty": 8,
-  "stock_text": "库存 8 件",
+  "stock_qty": 3,
+  "stock_text": "库存 3 件",
   "stock_source": "16688 商品接口",
-  "stock_checked_at": "2027-01-02T12:22:10+08:00",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
   "delist_pending": false,
   "delist_misses": 0,
   "live_price": 51.0,
-  "live_price_at": "2027-01-02T12:22:10+08:00",
+  "live_price_at": "2027-01-02T14:22:03+08:00",
   "merchant_goods_no": "G47296356"
  },
  {
@@ -5717,8 +5924,8 @@
   "stock_qty": null,
   "stock_text": "已下架",
   "stock_source": "16688 商品接口",
-  "stock_checked_at": "2027-01-02T12:22:10+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
   "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0,
@@ -5755,8 +5962,17 @@
     "price": 16.5
    }
   ],
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
-  "stock_unverified": true
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
+  "stock_unverified": false,
+  "stock_kind": "listed",
+  "stock_qty": null,
+  "stock_text": "源站在售·未标库存数",
+  "stock_source": "wzyp 商品接口 status=1",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "delist_pending": false,
+  "delist_misses": 0,
+  "live_price": 11.0,
+  "live_price_at": "2027-01-02T14:22:03+08:00"
  },
  {
   "title": "Gemini Pro ｜ 独享成品号",
@@ -5789,8 +6005,8 @@
   "stock_qty": null,
   "stock_text": "已下架",
   "stock_source": "16688 商品接口",
-  "stock_checked_at": "2027-01-02T12:22:10+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
   "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0,
@@ -5827,8 +6043,17 @@
     "price": 79.9
    }
   ],
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
-  "stock_unverified": true
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
+  "stock_unverified": false,
+  "stock_kind": "listed",
+  "stock_qty": null,
+  "stock_text": "源站在售·未标库存数",
+  "stock_source": "wzyp 商品接口 status=1",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "delist_pending": false,
+  "delist_misses": 0,
+  "live_price": 79.9,
+  "live_price_at": "2027-01-02T14:22:03+08:00"
  },
  {
   "title": "Gemini Pro 充值与代充",
@@ -5857,8 +6082,17 @@
     "price": 96.0
    }
   ],
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
-  "stock_unverified": true
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
+  "stock_unverified": false,
+  "stock_kind": "listed",
+  "stock_qty": null,
+  "stock_text": "源站在售·未标库存数",
+  "stock_source": "wzyp 商品接口 status=1",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "delist_pending": false,
+  "delist_misses": 0,
+  "live_price": 96.0,
+  "live_price_at": "2027-01-02T14:22:03+08:00"
  },
  {
   "title": "Google AI Ultra 5x ｜ 车位 / 代充",
@@ -5887,8 +6121,17 @@
     "price": 180.0
    }
   ],
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
-  "stock_unverified": true
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
+  "stock_unverified": false,
+  "stock_kind": "listed",
+  "stock_qty": null,
+  "stock_text": "源站在售·未标库存数",
+  "stock_source": "wzyp 商品接口 status=1",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "delist_pending": false,
+  "delist_misses": 0,
+  "live_price": 180.0,
+  "live_price_at": "2027-01-02T14:22:03+08:00"
  },
  {
   "title": "反重力成品号与账号购买",
@@ -5917,13 +6160,13 @@
     "price": 19.26
    }
   ],
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
   "stock_unverified": false,
   "stock_kind": "out",
   "stock_qty": null,
   "stock_text": "已下架",
   "stock_source": "16688 商品接口",
-  "stock_checked_at": "2027-01-02T12:22:10+08:00",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
   "delist_pending": false,
   "delist_misses": 0,
   "live_price": 19.26,
@@ -5959,8 +6202,17 @@
     "price": 5.39
    }
   ],
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
-  "stock_unverified": true
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
+  "stock_unverified": false,
+  "stock_kind": "listed",
+  "stock_qty": null,
+  "stock_text": "源站在售·未标库存数",
+  "stock_source": "wzyp 商品接口 status=1",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "delist_pending": false,
+  "delist_misses": 0,
+  "live_price": 5.39,
+  "live_price_at": "2027-01-02T14:22:03+08:00"
  },
  {
   "title": "Muse AI ｜ 大额 token 成品号",
@@ -5989,17 +6241,17 @@
     "price": 0.52
    }
   ],
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
   "stock_unverified": false,
   "stock_kind": "exact",
   "stock_qty": 389,
   "stock_text": "库存 389 件",
   "stock_source": "16688 商品接口",
-  "stock_checked_at": "2027-01-02T12:22:10+08:00",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
   "delist_pending": false,
   "delist_misses": 0,
   "live_price": 0.52,
-  "live_price_at": "2027-01-02T12:22:10+08:00",
+  "live_price_at": "2027-01-02T14:22:03+08:00",
   "merchant_goods_no": "G81019179"
  },
  {
@@ -6029,7 +6281,7 @@
     "price": 21.25
    }
   ],
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
   "stock_unverified": true
  },
  {
@@ -6068,13 +6320,13 @@
   "stock_qty": null,
   "stock_text": "库存非常多",
   "stock_source": "商家库存接口（库存等级）",
-  "stock_checked_at": "2027-01-02T12:22:10+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
   "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0,
   "live_price": 53.0,
-  "live_price_at": "2027-01-02T12:22:10+08:00",
+  "live_price_at": "2027-01-02T14:22:03+08:00",
   "price_prev": 54.0
  },
  {
@@ -6113,13 +6365,13 @@
   "stock_qty": null,
   "stock_text": "库存非常多",
   "stock_source": "商家库存接口（库存等级）",
-  "stock_checked_at": "2027-01-02T12:22:10+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
   "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0,
   "live_price": 34.5,
-  "live_price_at": "2027-01-02T12:22:10+08:00",
+  "live_price_at": "2027-01-02T14:22:03+08:00",
   "price_prev": 35.0
  },
  {
@@ -6158,13 +6410,13 @@
   "stock_qty": null,
   "stock_text": "即将售罄",
   "stock_source": "商家库存接口（库存等级）",
-  "stock_checked_at": "2027-01-02T12:22:10+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
   "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0,
   "live_price": 5.8,
-  "live_price_at": "2027-01-02T12:22:10+08:00",
+  "live_price_at": "2027-01-02T14:22:03+08:00",
   "price_prev": 7.8
  },
  {
@@ -6203,13 +6455,13 @@
   "stock_qty": null,
   "stock_text": "即将售罄",
   "stock_source": "商家库存接口（库存等级）",
-  "stock_checked_at": "2027-01-02T12:22:10+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
   "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0,
   "live_price": 12.0,
-  "live_price_at": "2027-01-02T12:22:10+08:00",
+  "live_price_at": "2027-01-02T14:22:03+08:00",
   "price_prev": 14.0
  },
  {
@@ -6248,13 +6500,13 @@
   "stock_qty": null,
   "stock_text": "即将售罄",
   "stock_source": "商家库存接口（库存等级）",
-  "stock_checked_at": "2027-01-02T12:22:10+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
   "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0,
   "live_price": 265.0,
-  "live_price_at": "2027-01-02T12:22:10+08:00",
+  "live_price_at": "2027-01-02T14:22:03+08:00",
   "price_prev": 270.0
  },
  {
@@ -6293,13 +6545,13 @@
   "stock_qty": null,
   "stock_text": "库存一般",
   "stock_source": "商家库存接口（库存等级）",
-  "stock_checked_at": "2027-01-02T12:22:10+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
   "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0,
   "live_price": 598.0,
-  "live_price_at": "2027-01-02T12:22:10+08:00",
+  "live_price_at": "2027-01-02T14:22:03+08:00",
   "price_prev": 600.0
  },
  {
@@ -6334,13 +6586,13 @@
   "stock_qty": null,
   "stock_text": "库存一般",
   "stock_source": "商家库存接口（库存等级）",
-  "stock_checked_at": "2027-01-02T12:22:10+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
   "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0,
   "live_price": 70.0,
-  "live_price_at": "2027-01-02T12:22:10+08:00"
+  "live_price_at": "2027-01-02T14:22:03+08:00"
  },
  {
   "title": "ChatGPT Plus ｜ 官方直充",
@@ -6373,8 +6625,8 @@
   "stock_qty": null,
   "stock_text": "源站可达·未标库存数",
   "stock_source": "外链可达性",
-  "stock_checked_at": "2027-01-02T12:22:10+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
   "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0
@@ -6406,7 +6658,7 @@
     "price": 156.25
    }
   ],
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
   "stock_unverified": true
  },
  {
@@ -6440,8 +6692,8 @@
   "stock_qty": null,
   "stock_text": "源站可达·未标库存数",
   "stock_source": "外链可达性",
-  "stock_checked_at": "2027-01-02T12:22:10+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
   "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0
@@ -6477,8 +6729,8 @@
   "stock_qty": null,
   "stock_text": "已售罄",
   "stock_source": "16688 商品接口",
-  "stock_checked_at": "2027-01-02T12:22:10+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
   "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0,
@@ -6520,8 +6772,8 @@
   "stock_qty": null,
   "stock_text": "源站可达·未标库存数",
   "stock_source": "外链可达性",
-  "stock_checked_at": "2027-01-02T12:22:10+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
   "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0
@@ -6557,8 +6809,8 @@
   "stock_qty": null,
   "stock_text": "源站可达·未标库存数",
   "stock_source": "外链可达性",
-  "stock_checked_at": "2027-01-02T12:22:10+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
   "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0
@@ -6595,13 +6847,13 @@
   "stock_qty": null,
   "stock_text": "即将售罄",
   "stock_source": "商家库存接口（库存等级）",
-  "stock_checked_at": "2027-01-02T12:22:10+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
   "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0,
   "live_price": 153.5,
-  "live_price_at": "2027-01-02T12:22:10+08:00"
+  "live_price_at": "2027-01-02T14:22:03+08:00"
  },
  {
   "title": "Gemini Pro 3 个月丨真机订阅丨稳定成品号",
@@ -6631,17 +6883,17 @@
     "price": 51.5
    }
   ],
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
   "stock_unverified": false,
   "stock_kind": "exact",
   "stock_qty": 26,
   "stock_text": "库存 26 件",
   "stock_source": "16688 商品接口",
-  "stock_checked_at": "2027-01-02T12:22:10+08:00",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
   "delist_pending": false,
   "delist_misses": 0,
   "live_price": 51.5,
-  "live_price_at": "2027-01-02T12:22:10+08:00"
+  "live_price_at": "2027-01-02T14:22:03+08:00"
  },
  {
   "title": "【100%包过】Antigravity反重力登录扫码【界面提示有扫码+手机拍双选项版】",
@@ -6670,17 +6922,17 @@
     "price": 16.5
    }
   ],
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
   "stock_unverified": false,
   "stock_kind": "exact",
   "stock_qty": 34,
   "stock_text": "库存 34 件",
   "stock_source": "16688 商品接口",
-  "stock_checked_at": "2027-01-02T12:22:10+08:00",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
   "delist_pending": false,
   "delist_misses": 0,
   "live_price": 16.5,
-  "live_price_at": "2027-01-02T12:22:10+08:00"
+  "live_price_at": "2027-01-02T14:22:03+08:00"
  },
  {
   "title": "Gemini Pro 1个月成品号 | 不质保订阅｜不可用反重力【质保2H内首登】",
@@ -6710,16 +6962,16 @@
    }
   ],
   "stock_kind": "exact",
-  "stock_qty": 48,
-  "stock_text": "库存 48 件",
+  "stock_qty": 46,
+  "stock_text": "库存 46 件",
   "stock_source": "16688 商品接口",
-  "stock_checked_at": "2027-01-02T12:22:10+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
   "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0,
   "live_price": 36.3,
-  "live_price_at": "2027-01-02T12:22:10+08:00"
+  "live_price_at": "2027-01-02T14:22:03+08:00"
  },
  {
   "title": "【gemini谷歌成品pro】支持网页版gemini antigravity封禁或者未开通验证不是反重力成品 不质保订阅3/6月会员|质保首登 （活动会员有可能掉订阅介意勿拍）",
@@ -6752,13 +7004,14 @@
   "stock_qty": 15,
   "stock_text": "库存 15 件",
   "stock_source": "16688 商品接口",
-  "stock_checked_at": "2027-01-02T12:22:10+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
   "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0,
-  "live_price": 44.0,
-  "live_price_at": "2027-01-02T12:22:10+08:00"
+  "live_price": 49.5,
+  "live_price_at": "2027-01-02T14:22:03+08:00",
+  "price_prev": 44.0
  },
  {
   "title": "Gemini Pro 2-3个月成品号 网页版",
@@ -6781,24 +7034,26 @@
   "id": "129e992bfb40",
   "first_seen": "2027-01-02",
   "last_seen": "2027-01-02",
-  "status": "active",
+  "status": "archived",
   "price_history": [
    {
     "date": "2027-01-02",
     "price": 52.8
    }
   ],
-  "stock_kind": "exact",
-  "stock_qty": 3,
-  "stock_text": "库存 3 件",
+  "stock_kind": "out",
+  "stock_qty": null,
+  "stock_text": "已下架",
   "stock_source": "16688 商品接口",
-  "stock_checked_at": "2027-01-02T12:22:10+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
   "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0,
   "live_price": 52.8,
-  "live_price_at": "2027-01-02T12:22:10+08:00"
+  "live_price_at": "2027-01-02T12:22:10+08:00",
+  "unlisted": true,
+  "delist_reason": "商家接口：商品不存在"
  },
  {
   "title": "Gemini Pro 1个月会员成品号---质保30天订阅及封号---2年以上老号---无反重力",
@@ -6829,16 +7084,16 @@
    }
   ],
   "stock_kind": "exact",
-  "stock_qty": 20,
-  "stock_text": "库存 20 件",
+  "stock_qty": 18,
+  "stock_text": "库存 18 件",
   "stock_source": "16688 商品接口",
-  "stock_checked_at": "2027-01-02T12:22:10+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
   "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0,
   "live_price": 60.5,
-  "live_price_at": "2027-01-02T12:22:10+08:00"
+  "live_price_at": "2027-01-02T14:22:03+08:00"
  },
  {
   "title": "Gemini ulrta20x官方代开通（5x已下架）",
@@ -6872,13 +7127,13 @@
   "stock_qty": null,
   "stock_text": "库存一般",
   "stock_source": "商家库存接口（库存等级）",
-  "stock_checked_at": "2027-01-02T12:22:10+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
   "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0,
   "live_price": 1290.0,
-  "live_price_at": "2027-01-02T12:22:10+08:00"
+  "live_price_at": "2027-01-02T14:22:03+08:00"
  },
  {
   "title": "X premiun 一年 （旧版不是最新三合一）纯粹蓝v会员和权益（用不了 grok和cursor）",
@@ -6913,12 +7168,12 @@
   "stock_qty": null,
   "stock_text": "库存一般",
   "stock_source": "商家库存接口（库存等级）",
-  "stock_checked_at": "2027-01-02T12:22:10+08:00",
-  "stock_attempt_at": "2027-01-02T12:22:10+08:00",
+  "stock_checked_at": "2027-01-02T14:22:03+08:00",
+  "stock_attempt_at": "2027-01-02T14:22:03+08:00",
   "stock_unverified": false,
   "delist_pending": false,
   "delist_misses": 0,
   "live_price": 347.0,
-  "live_price_at": "2027-01-02T12:22:10+08:00"
+  "live_price_at": "2027-01-02T14:22:03+08:00"
  }
 ]
